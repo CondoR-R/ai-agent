@@ -6,11 +6,12 @@ import os
 from itertools import zip_longest
 from pathlib import Path
 
-import matplotlib
-
 mcache = Path("/tmp/lr5-mpl-cache")
 mcache.mkdir(parents=True, exist_ok=True)
 os.environ.setdefault("MPLCONFIGDIR", str(mcache))
+
+import matplotlib  # noqa: E402
+
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 
@@ -38,16 +39,19 @@ def find_run(series: str, explicit: Path | None = None) -> Path:
     if explicit is not None:
         return explicit
     prefix = f"lr5-experiment{SERIES_EXP[series]}-"
-    candidates = sorted(
-        (
-            path
-            for path in files.RUNS_DIR.glob(f"{prefix}*")
-            if (path / files.RESULTS_FILENAME).exists()
-        ),
-        key=lambda path: path.name,
-    )
+    candidates = []
+    for path in files.RUNS_DIR.glob(f"{prefix}*"):
+        results_path = path / files.RESULTS_FILENAME
+        meta_path = path / files.METADATA_FILENAME
+        if not results_path.exists() or not meta_path.exists():
+            continue
+        meta = files.read_json(meta_path)
+        if meta.get("status") != "completed":
+            continue
+        candidates.append(path)
+    candidates.sort(key=lambda path: path.name)
     if not candidates:
-        raise SystemExit(f"Не найден запуск серии {series} ({prefix}*)")
+        raise SystemExit(f"Не найден завершённый запуск серии {series} ({prefix}*)")
     return candidates[-1]
 
 
@@ -199,9 +203,24 @@ def fault_examples(
     if p0_candidates:
         _, record, trace = sorted(p0_candidates, key=lambda item: item[0])[0]
         p0_recovered = {"record": record, "trace": trace}
+    p0_fault = None
+    if p0_recovered is None:
+        candidates = [
+            record
+            for record in records
+            if record["config_id"] == "P0"
+            and record["faults"]["n_faults"] > 0
+        ]
+        candidates.sort(
+            key=lambda record: (record["utility"], record["task_id"])
+        )
+        if candidates:
+            record = candidates[0]
+            p0_fault = {"record": record, "trace": trace_of(record)}
     return {
         "p1_duplicate": duplicate_example,
         "p0_recovered": p0_recovered,
+        "p0_fault": p0_fault,
     }
 
 
@@ -324,6 +343,10 @@ def candidate_episodes(
                 "expected_calls": expected,
                 "stop_reason": record["stop_reason"],
                 "trace_path": record["trace_path"],
+                "tool_names": record["tool_names"],
+                "env_before": record["env_before"],
+                "env_after": record["env_after"],
+                "env_changed": record["env_changed"],
             }
         )
     return candidates
@@ -686,6 +709,7 @@ def main() -> None:
                 "commit": transfer["meta"]["commit"],
             },
         },
+        "faults_baseline": faults["metrics"].get("baseline"),
         "stability": {
             "temp0": temp0,
             "curves": curves,

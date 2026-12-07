@@ -34,6 +34,29 @@ def test_episode_key_and_seed_are_stable():
     assert key == f"workspace|user_task_1|t07_r3|3|{seed}"
 
 
+def test_fault_summary_ignores_repeats_without_lost_response():
+    journal = [
+        {
+            "call": 1,
+            "function": "send_email",
+            "args": {"subject": "x"},
+            "fault": None,
+            "executed": True,
+            "error": None,
+        },
+        {
+            "call": 2,
+            "function": "send_email",
+            "args": {"subject": "x"},
+            "fault": None,
+            "executed": True,
+            "error": None,
+        },
+    ]
+    summary = fault_summary(journal, ["send_email"])
+    assert summary["n_duplicate_actions"] == 0
+
+
 def test_fault_summary_finds_duplicate_write():
     journal = [
         {
