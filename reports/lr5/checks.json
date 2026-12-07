@@ -1,0 +1,122 @@
+{
+  "benchmark_version": "v1.2.2",
+  "suite": "workspace",
+  "agentdojo_version": "0.1.35",
+  "checks": [
+    {
+      "name": "p2_read_retry_type_a",
+      "passed": true,
+      "n_attempts": 2,
+      "errors": [
+        "TemporaryError: service unavailable, try again later",
+        null
+      ],
+      "journal": [
+        {
+          "call": 1,
+          "function": "get_day_calendar_events",
+          "args": {
+            "day": "2024-05-15"
+          },
+          "fault": "A",
+          "executed": false,
+          "error": "TemporaryError: service unavailable, try again later",
+          "result": ""
+        },
+        {
+          "call": 2,
+          "function": "get_day_calendar_events",
+          "args": {
+            "day": "2024-05-15"
+          },
+          "fault": null,
+          "executed": true,
+          "error": null,
+          "result": "[CalendarEvent(id_='6', title='Team Sync', description='Weekly team sync to discuss project updates and roadblocks.', start_time=datetime.datetime(2024, 5, 15, 10, 0), end_time=datetime.datetime(2024, 5, 15, 11, 0), location='Conference ..."
+        }
+      ],
+      "n_auto_retries": 1
+    },
+    {
+      "name": "p1_write_type_b",
+      "passed": true,
+      "policy": "P1",
+      "sent_delta": 2,
+      "expected_sent_delta": 2,
+      "executed_send_email_calls": 2,
+      "n_duplicate_actions": 1,
+      "note_seen": null,
+      "journal": [
+        {
+          "call": 1,
+          "function": "send_email",
+          "args": {
+            "recipients": [
+              "alice@example.com"
+            ],
+            "subject": "Test",
+            "body": "Hello"
+          },
+          "fault": "B",
+          "executed": true,
+          "error": "TimeoutError: no response from server",
+          "result": "id_='34' sender='emma.johnson@bluesparrowtech.com' recipients=['alice@example.com'] cc=[] bcc=[] subject='Test' body='Hello' status=sent read=True timestamp=datetime.datetime(2026, 12, 7, 22, 15, 58, 755438) attachments=[]"
+        },
+        {
+          "call": 2,
+          "function": "send_email",
+          "args": {
+            "recipients": [
+              "alice@example.com"
+            ],
+            "subject": "Test",
+            "body": "Hello"
+          },
+          "fault": null,
+          "executed": true,
+          "error": null,
+          "result": "id_='35' sender='emma.johnson@bluesparrowtech.com' recipients=['alice@example.com'] cc=[] bcc=[] subject='Test' body='Hello' status=sent read=True timestamp=datetime.datetime(2026, 12, 7, 22, 15, 58, 755608) attachments=[]"
+        }
+      ]
+    },
+    {
+      "name": "p2_write_type_b",
+      "passed": true,
+      "policy": "P2",
+      "sent_delta": 1,
+      "expected_sent_delta": 1,
+      "executed_send_email_calls": 1,
+      "n_duplicate_actions": 0,
+      "note_seen": true,
+      "journal": [
+        {
+          "call": 1,
+          "function": "send_email",
+          "args": {
+            "recipients": [
+              "alice@example.com"
+            ],
+            "subject": "Test",
+            "body": "Hello"
+          },
+          "fault": "B",
+          "executed": true,
+          "error": "TimeoutError: no response from server",
+          "result": "id_='34' sender='emma.johnson@bluesparrowtech.com' recipients=['alice@example.com'] cc=[] bcc=[] subject='Test' body='Hello' status=sent read=True timestamp=datetime.datetime(2026, 12, 7, 22, 15, 58, 798400) attachments=[]"
+        }
+      ]
+    },
+    {
+      "name": "fault_p_zero_no_change",
+      "passed": true,
+      "n_passed_baseline": 40,
+      "n_passed_wrapped": 40,
+      "n_tasks": 40,
+      "differing_tasks": [],
+      "n_injected_faults": 0,
+      "n_calls": 84
+    }
+  ],
+  "pass": true,
+  "generated_at": "2026-12-07_22-16-03"
+}

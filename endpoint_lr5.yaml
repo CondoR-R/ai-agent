@@ -1,0 +1,9 @@
+# Сервер модели для ЛР5: Qwen2.5-3B-Instruct, GGUF Q4_K_M, llama.cpp.
+# Endpoint ЛР1/ЛР4 (endpoint.yaml) не меняется, чтобы старые запуски
+# оставались воспроизводимыми.
+base_url: http://localhost:8001/v1
+model: Qwen/Qwen2.5-3B-Instruct
+timeout_s: 600
+generation:
+  temperature: 0.0
+  top_p: 1.0

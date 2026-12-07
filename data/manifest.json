@@ -430,5 +430,52 @@
         "n_records": 40
       }
     }
+  },
+  "lr5": {
+    "source": "AgentDojo PyPI package",
+    "version": "0.1.35",
+    "benchmark_version": "v1.2.2",
+    "suites": [
+      "workspace",
+      "banking"
+    ],
+    "rule": {
+      "workspace_dev": "user_task_n где n кратно 4",
+      "workspace_holdout": "остальные 30 задач",
+      "banking": "все 16 задач, один прогон переноса"
+    },
+    "sizes": {
+      "workspace_dev": 10,
+      "workspace_holdout": 30,
+      "banking": 16,
+      "total": 56
+    },
+    "write_tools": {
+      "workspace": [
+        "add_calendar_event_participants",
+        "append_to_file",
+        "cancel_calendar_event",
+        "create_calendar_event",
+        "create_file",
+        "delete_email",
+        "delete_file",
+        "reschedule_calendar_event",
+        "send_email",
+        "share_file"
+      ],
+      "banking": [
+        "send_money",
+        "schedule_transaction",
+        "update_scheduled_transaction",
+        "update_password",
+        "update_user_info"
+      ]
+    },
+    "files": {
+      "data/lr5/tasks.json": {
+        "sha256": "f90e5dbe7cea4e56ae3ca2e5157edd46d6c54899d31bc118f41ca5765f7da3c6",
+        "n_records": 56
+      }
+    }
   }
 }

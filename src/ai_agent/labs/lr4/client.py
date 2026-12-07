@@ -22,7 +22,12 @@ class ChatResult:
 
 
 class ModelClient:
-    def __init__(self, endpoint_path: Path = files.ENDPOINT_PATH):
+    def __init__(
+        self,
+        endpoint_path: Path = files.ENDPOINT_PATH,
+        generation: dict | None = None,
+        seed: int | None = None,
+    ):
         endpoint = yaml.safe_load(endpoint_path.read_text())
         api_key_env = endpoint.get("api_key_env")
         api_key = (
@@ -35,7 +40,10 @@ class ModelClient:
         )
         self.base_url = endpoint["base_url"]
         self.model = endpoint["model"]
-        self.generation = endpoint["generation"]
+        # параметры генерации можно переопределить в конкретном эпизоде:
+        # температура и seed — часть ключа эпизода в ЛР5
+        self.generation = dict(endpoint["generation"], **(generation or {}))
+        self.seed = seed
 
     def chat(
         self,
@@ -54,6 +62,8 @@ class ModelClient:
         if tools:
             kwargs["tools"] = tools
             kwargs["tool_choice"] = tool_choice or "auto"
+        if self.seed is not None:
+            kwargs["seed"] = self.seed
         started = time.perf_counter()
         response = self.client.chat.completions.create(**kwargs)
         choice = response.choices[0]

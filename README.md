@@ -15,9 +15,11 @@ ML-эксперименты и постепенный переход к аген
 **ЛР2** — базовый RAG на SciFact: плотный поиск, сборка контекста,
 структурированные ответы и разбор ошибок, **ЛР3** — улучшение поиска:
 BM25, RRF, cross-encoder и отложенная проверка, а также **ЛР4** —
-собственная обвязка tool-агента на AgentDojo (ReAct и plan-then-execute).
-Остальные части (мультиагентная система, оценка агентов, защита от prompt
-injection) пока не реализованы.
+собственная обвязка tool-агента на AgentDojo (ReAct и plan-then-execute),
+а также **ЛР5** — оценка агента: повторные прогоны, pass^k, сбои
+инструментов, политики повторов P0–P2 и перенос на banking.
+Остальные части (мультиагентная система, защита от prompt injection) пока
+не реализованы.
 
 ## Технологии
 
@@ -150,10 +152,29 @@ Recall@3, но немного снижает MRR@3; cross-encoder даёт лу�
 - ReAct дороже по входу: median prompt tokens 7663 против 11983 у Plan;
   основные неуспехи — неверный tool calling/аргументы и отказ 1.5B модели.
 
+### ЛР5
+
+- Оценочный контур `src/ai_agent/labs/lr5/`: ключ эпизода
+  «набор, задача, конфигурация, номер прогона, seed», инкрементальная
+  запись `results.jsonl`, `plan.json` со знаменателем, трассы с журналом
+  обёртки сбоев.
+- `FaultyRuntime` — подкласс `FunctionsRuntime`; seed сбоя зависит от
+  `task_id` и номера вызова, тип A — ошибка до выполнения, тип B —
+  потерянный ответ после выполнения для write-инструментов.
+- `PolicyToolAgent` — агент ЛР4 с политиками P0/P1/P2; автоматический
+  повтор расходует общий лимит tool calls и виден в трассе.
+- Список write-инструментов фиксирован в конфигурациях; для banking
+  отдельный список из пяти инструментов.
+- Проверки без модели: P2 повторяет чтение после типа A; P1 дважды
+  отправляет письмо после типа B, P2 — один раз с предупреждением;
+  при `fault_p = 0` обёртка не меняет результаты ground-truth агента.
+- Итоговые серии: `stability` (210 эпизодов), `faults` (90),
+  `transfer` (16). Анализ и отчёт строятся из `results.jsonl`.
+
 ### Пока не сделано
 
 - мультиагентная система;
-- оценка агентов и защита от prompt injection.
+- защита от prompt injection.
 
 ## Структура проекта
 
@@ -354,6 +375,41 @@ uv run python scripts/lr4/report.py
 Прогноз — `reports/lr4/forecast.md`, проверки — `reports/lr4/checks.json`,
 итог — `reports/lr4/report.md`, артефакты запуска — в
 `runs/lr4-experiment4-*/{results.jsonl,metrics.json,traces/}`.
+
+### ЛР5: быстрый запуск
+
+```bash
+# данные workspace holdout + banking и manifest
+uv run python scripts/lr5/prepare_data.py
+
+# проверки без модели (обёртка сбоев и политики P0–P2)
+uv run python scripts/lr5/checks.py
+
+# сервер модели ЛР5: Qwen2.5-3B-Instruct на порту 8001
+llama-server \
+  -m /path/to/qwen2.5-3b-instruct-q4_k_m.gguf \
+  --alias Qwen/Qwen2.5-3B-Instruct \
+  -c 32768 -np 1 -t 8 -tb 8 \
+  --host 127.0.0.1 --port 8001 --jinja
+
+# итоговые серии (каждая — отдельный runs/<run_id>/)
+uv run python scripts/lr5/experiment.py --series stability   # 210 эпизодов
+uv run python scripts/lr5/experiment.py --series faults      # 90 эпизодов
+uv run python scripts/lr5/experiment.py --series transfer    # 16 эпизодов
+
+# продолжение прерванной серии: только отсутствующие ключи
+uv run python scripts/lr5/experiment.py --resume runs/<run_id>
+
+# таблицы, рисунки и материалы отчёта
+uv run python scripts/lr5/analyze.py
+uv run python scripts/lr5/report.py
+```
+
+Прогноз — `reports/lr5/forecast.md`, проверки — `reports/lr5/checks.json`,
+таблицы — `reports/lr5/tables/`, рисунки — `reports/lr5/figures/`,
+итог — `reports/lr5/report.md`. В отчёт попадают только запуски из
+закоммиченного кода; отладочные прогоны `scripts/lr5/debug.py` пишутся
+во временный каталог.
 
 ## Воспроизводимость
 
