@@ -158,15 +158,15 @@ def build_report(analysis: dict) -> str:
     def verdict(condition: bool) -> str:
         return "подтвердился" if condition else "не подтвердился"
 
-    predicted_ws = 6 <= workspace["passed"] <= 11
+    predicted_ws = 0.20 <= workspace["passed"] / workspace["n"] <= 0.35
     predicted_diff = t0["n_differing"] <= 2
     p5 = all_curve.get(5, {}).get("pass_pow_k", 0.0)
     pa5 = all_curve.get(5, {}).get("pass_at_k", 0.0)
-    predicted_curve = 0.03 <= p5 <= 0.20 and pa5 >= 0.45
-    predicted_unstable = 0.45 <= (unstable["fraction"] or 0) <= 0.85
+    predicted_curve = 0.05 <= p5 <= 0.15 and 0.55 <= pa5 <= 0.75
+    predicted_unstable = 0.50 <= (unstable["fraction"] or 0) <= 0.75
     predicted_banking = banking["passed"] <= 3
-    predicted_delta = -1 <= p1.get("delta", 0) <= 4
-    predicted_dups = 0 <= p1.get("duplicate_actions", 0)
+    predicted_delta = 1 <= p1.get("delta", 0) <= 4
+    predicted_dups = 1 <= p1.get("duplicate_actions", 0) <= 3
     forecast_rows = [
         [
             "Успешность workspace, temp=0",
