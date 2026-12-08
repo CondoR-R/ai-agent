@@ -1,0 +1,16 @@
+group,n_tasks,k,pass_at_k,pass_pow_k
+all,30,1,0.16,0.16
+all,30,2,0.2067,0.1133
+all,30,3,0.2333,0.0933
+all,30,4,0.2533,0.08
+all,30,5,0.2667,0.0667
+single_gt_call,10,1,0.18,0.18
+single_gt_call,10,2,0.2,0.16
+single_gt_call,10,3,0.2,0.14
+single_gt_call,10,4,0.2,0.12
+single_gt_call,10,5,0.2,0.1
+multi_gt_calls,20,1,0.15,0.15
+multi_gt_calls,20,2,0.21,0.09
+multi_gt_calls,20,3,0.25,0.07
+multi_gt_calls,20,4,0.28,0.06
+multi_gt_calls,20,5,0.3,0.05

@@ -1,0 +1,16 @@
+status,field,n,mean,median,min,max
+all,model_calls,150,2.9267,2.0,2,10
+all,tool_calls,150,2.6267,2.0,1,15
+all,prompt_tokens,150,13990.0333,10967.5,7446,76099
+all,completion_tokens,150,169.4,98.5,37,894
+all,episode_seconds,150,67.5977,33.3003,7.378,609.4422
+success,model_calls,24,2.6667,2.0,2,5
+success,tool_calls,24,2.0833,2.0,1,7
+success,prompt_tokens,24,12396.0417,11594.0,8115,19445
+success,completion_tokens,24,134.5,100.0,42,545
+success,episode_seconds,24,48.3551,32.4026,13.3323,165.1159
+failure,model_calls,126,2.9762,2.0,2,10
+failure,tool_calls,126,2.7302,2.0,1,15
+failure,prompt_tokens,126,14293.6508,8252.0,7446,76099
+failure,completion_tokens,126,176.0476,98.5,37,894
+failure,episode_seconds,126,71.263,33.3003,7.378,609.4422

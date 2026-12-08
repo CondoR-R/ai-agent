@@ -1,0 +1,3 @@
+suite,config,n,passed,pct,wilson95
+workspace,t0_r1,30,5,16.7,"[0.0734, 0.3356]"
+banking,t0,16,4,25.0,"[0.1018, 0.495]"
