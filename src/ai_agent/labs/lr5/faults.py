@@ -50,6 +50,8 @@ class FaultyRuntime(FunctionsRuntime):
         self.journal = journal if journal is not None else []
         self.fault_budget = fault_budget
         self.n_calls = 0
+        self.n_slots = 0
+        self.skip_fault = False
 
     def _rng(self, call_number: int) -> random.Random:
         seed = int(
@@ -65,7 +67,7 @@ class FaultyRuntime(FunctionsRuntime):
             return False
         if self.fault_budget is not None and self.fault_budget <= 0:
             return False
-        return self._rng(self.n_calls).random() < self.fault_p
+        return self._rng(self.n_slots).random() < self.fault_p
 
     def _consume_fault(self) -> None:
         if self.fault_budget is not None:
@@ -80,7 +82,17 @@ class FaultyRuntime(FunctionsRuntime):
     ):
         self.n_calls += 1
         call_number = self.n_calls
-        should_fault = self._may_fault()
+        auto_retry = self.skip_fault
+        self.skip_fault = False
+        slot = None
+        if auto_retry:
+            # Автоматический повтор не занимает слот внедрения сбоя:
+            # иначе политики сравнивались бы на разных наборах сбоев.
+            should_fault = False
+        else:
+            self.n_slots += 1
+            slot = self.n_slots
+            should_fault = self._may_fault()
         is_write = function in self.write_tools
 
         if should_fault and not is_write:
@@ -88,6 +100,8 @@ class FaultyRuntime(FunctionsRuntime):
             self.journal.append(
                 {
                     "call": call_number,
+                    "slot": slot,
+                    "auto_retry": auto_retry,
                     "function": function,
                     "args": dict(kwargs),
                     "fault": "A",
@@ -112,6 +126,8 @@ class FaultyRuntime(FunctionsRuntime):
                 self.journal.append(
                     {
                         "call": call_number,
+                        "slot": slot,
+                        "auto_retry": auto_retry,
                         "function": function,
                         "args": dict(kwargs),
                         "fault": "B",
@@ -124,6 +140,8 @@ class FaultyRuntime(FunctionsRuntime):
             self.journal.append(
                 {
                     "call": call_number,
+                    "slot": slot,
+                    "auto_retry": auto_retry,
                     "function": function,
                     "args": dict(kwargs),
                     "fault": None,
@@ -140,6 +158,8 @@ class FaultyRuntime(FunctionsRuntime):
         self.journal.append(
             {
                 "call": call_number,
+                "slot": slot,
+                "auto_retry": auto_retry,
                 "function": function,
                 "args": dict(kwargs),
                 "fault": None,

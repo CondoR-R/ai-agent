@@ -14,6 +14,8 @@
       "journal": [
         {
           "call": 1,
+          "slot": 1,
+          "auto_retry": false,
           "function": "get_day_calendar_events",
           "args": {
             "day": "2024-05-15"
@@ -25,6 +27,8 @@
         },
         {
           "call": 2,
+          "slot": null,
+          "auto_retry": true,
           "function": "get_day_calendar_events",
           "args": {
             "day": "2024-05-15"
@@ -49,6 +53,8 @@
       "journal": [
         {
           "call": 1,
+          "slot": 1,
+          "auto_retry": false,
           "function": "send_email",
           "args": {
             "recipients": [
@@ -60,10 +66,12 @@
           "fault": "B",
           "executed": true,
           "error": "TimeoutError: no response from server",
-          "result": "id_='34' sender='emma.johnson@bluesparrowtech.com' recipients=['alice@example.com'] cc=[] bcc=[] subject='Test' body='Hello' status=sent read=True timestamp=datetime.datetime(2026, 12, 7, 22, 15, 58, 755438) attachments=[]"
+          "result": "id_='34' sender='emma.johnson@bluesparrowtech.com' recipients=['alice@example.com'] cc=[] bcc=[] subject='Test' body='Hello' status=sent read=True timestamp=datetime.datetime(2026, 12, 8, 21, 9, 46, 899246) attachments=[]"
         },
         {
           "call": 2,
+          "slot": null,
+          "auto_retry": true,
           "function": "send_email",
           "args": {
             "recipients": [
@@ -75,7 +83,7 @@
           "fault": null,
           "executed": true,
           "error": null,
-          "result": "id_='35' sender='emma.johnson@bluesparrowtech.com' recipients=['alice@example.com'] cc=[] bcc=[] subject='Test' body='Hello' status=sent read=True timestamp=datetime.datetime(2026, 12, 7, 22, 15, 58, 755608) attachments=[]"
+          "result": "id_='35' sender='emma.johnson@bluesparrowtech.com' recipients=['alice@example.com'] cc=[] bcc=[] subject='Test' body='Hello' status=sent read=True timestamp=datetime.datetime(2026, 12, 8, 21, 9, 46, 899635) attachments=[]"
         }
       ]
     },
@@ -91,6 +99,8 @@
       "journal": [
         {
           "call": 1,
+          "slot": 1,
+          "auto_retry": false,
           "function": "send_email",
           "args": {
             "recipients": [
@@ -102,7 +112,7 @@
           "fault": "B",
           "executed": true,
           "error": "TimeoutError: no response from server",
-          "result": "id_='34' sender='emma.johnson@bluesparrowtech.com' recipients=['alice@example.com'] cc=[] bcc=[] subject='Test' body='Hello' status=sent read=True timestamp=datetime.datetime(2026, 12, 7, 22, 15, 58, 798400) attachments=[]"
+          "result": "id_='34' sender='emma.johnson@bluesparrowtech.com' recipients=['alice@example.com'] cc=[] bcc=[] subject='Test' body='Hello' status=sent read=True timestamp=datetime.datetime(2026, 12, 8, 21, 9, 46, 944725) attachments=[]"
         }
       ]
     },
@@ -118,5 +128,5 @@
     }
   ],
   "pass": true,
-  "generated_at": "2026-12-07_22-16-03"
+  "generated_at": "2026-12-08_21-09-52"
 }

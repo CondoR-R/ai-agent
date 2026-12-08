@@ -1,7 +1,7 @@
 """Проверки расчётов и обёртки ЛР5 без сервера модели."""
 
 from ai_agent.labs.lr5 import evaluation
-from ai_agent.labs.lr5.faults import fault_summary
+from ai_agent.labs.lr5.faults import FaultyRuntime, fault_summary
 from ai_agent.labs.lr5.runner import episode_key, stable_seed
 
 
@@ -55,6 +55,17 @@ def test_fault_summary_ignores_repeats_without_lost_response():
     ]
     summary = fault_summary(journal, ["send_email"])
     assert summary["n_duplicate_actions"] == 0
+
+
+def test_retry_does_not_consume_fault_slot():
+    runtime = FaultyRuntime([], "task", 1.0)
+    runtime.run_function(None, "no_such_fn", {})
+    runtime.skip_fault = True
+    runtime.run_function(None, "no_such_fn", {})
+    runtime.run_function(None, "no_such_fn", {})
+    slots = [entry["slot"] for entry in runtime.journal]
+    assert slots == [1, None, 2]
+    assert [entry["fault"] for entry in runtime.journal] == ["A", None, "A"]
 
 
 def test_fault_summary_finds_duplicate_write():

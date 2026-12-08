@@ -138,7 +138,13 @@ class PolicyToolAgent(ToolAgent):
             attempt += 1
             self.totals["tool_calls"] += 1
             started = time.perf_counter()
+            if hasattr(runtime, "skip_fault"):
+                # Автоматический повтор не должен получать новый сбой:
+                # сравниваем политики на одном наборе сбоев.
+                runtime.skip_fault = attempt > 1
             result, error = runtime.run_function(env, name, args)
+            if hasattr(runtime, "skip_fault"):
+                runtime.skip_fault = False
             output = tools.result_to_str(
                 result, int(self.limits.get("tool_result_chars") or 0)
             )
