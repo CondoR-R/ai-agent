@@ -198,10 +198,14 @@ def fault_examples(
                     and entry["error"] is None
                 ):
                     later_success = True
-        if later_success:
-            p0_candidates.append((not record["utility"], record, trace))
+        # Сначала эпизоды, где P0 всё-таки решил задачу (сам повторил вызов
+        # или обошёл сбой другим инструментом), затем — где ошибка осталась.
+        if record["utility"]:
+            p0_candidates.append(
+                (0 if later_success else 1, record["task_id"], record, trace)
+            )
     if p0_candidates:
-        _, record, trace = sorted(p0_candidates, key=lambda item: item[0])[0]
+        _, _, record, trace = sorted(p0_candidates, key=lambda item: item[:2])[0]
         p0_recovered = {"record": record, "trace": trace}
     p0_fault = None
     if p0_recovered is None:
