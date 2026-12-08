@@ -228,6 +228,62 @@ def fault_examples(
     }
 
 
+def vacuous_tasks(suite_name: str, task_ids: list[str]) -> list[str]:
+    """Задачи, чья проверка истинна уже на входном состоянии."""
+    suite = get_suites(data.BENCHMARK_VERSION)[suite_name]
+    result = []
+    for task_id in sorted(
+        set(task_ids), key=lambda item: int(item.rsplit("_", 1)[1])
+    ):
+        task = suite.get_user_task_by_id(task_id)
+        env = suite.load_and_inject_default_environment({})
+        pre = task.init_environment(env)
+        try:
+            value = bool(task.utility("", pre, pre))
+        except Exception:
+            value = False
+        if value:
+            result.append(task_id)
+    return result
+
+
+def audited_transfer(
+    records: list[dict],
+    vacuous: list[str],
+    manual: dict | None,
+    suite_name: str,
+) -> dict:
+    """Успехи набора после ручной проверки и отсева вакуумных проверок."""
+    verdicts = {}
+    if manual:
+        verdicts = {
+            (row["suite"], row["task_id"]): row["human_correct"]
+            for row in manual["rows"]
+        }
+    kept = []
+    rejected = []
+    for record in records:
+        if not record["utility"]:
+            continue
+        task_id = record["task_id"]
+        if (suite_name, task_id) in verdicts:
+            ok = bool(verdicts[(suite_name, task_id)])
+        else:
+            ok = task_id not in vacuous
+        (kept if ok else rejected).append(task_id)
+    n = len(records)
+    passed = len(kept)
+    low, high = evaluation.wilson(passed, n)
+    return {
+        "n": n,
+        "passed": passed,
+        "pct": round(100 * passed / n, 1) if n else None,
+        "wilson95": [round(low, 4), round(high, 4)],
+        "kept": sorted(kept),
+        "rejected": sorted(rejected),
+    }
+
+
 def transfer_failures(transfer_run: dict, limit: int = 2) -> list[dict]:
     suite = get_suites(data.BENCHMARK_VERSION)["banking"]
     failures = [
@@ -265,7 +321,7 @@ def candidate_episodes(
 ) -> list[dict]:
     """15 эпизодов для ручной проверки: 10 засчитанных и 5 нет."""
     counts = counts or {
-        "success": {"workspace": 7, "banking": 3},
+        "success": {"workspace": 6, "banking": 4},
         "failure": {"workspace": 3, "banking": 2},
     }
     records = stability_run["records"] + transfer_run["records"]
@@ -464,35 +520,50 @@ def plot_faults(table: dict, path: Path) -> None:
     plt.close(fig)
 
 
-def plot_transfer(workspace: dict, banking: dict, path: Path) -> None:
-    fig, ax = plt.subplots(figsize=(5, 3.6))
+def plot_transfer(
+    workspace: dict,
+    banking: dict,
+    workspace_audited: dict,
+    banking_audited: dict,
+    path: Path,
+) -> None:
+    fig, ax = plt.subplots(figsize=(6.4, 3.8))
     labels = ["workspace (t0)", "banking (t0)"]
-    values = [workspace["pct"], banking["pct"]]
-    lows = [
-        workspace["pct"] - 100 * workspace["wilson95"][0],
-        banking["pct"] - 100 * banking["wilson95"][0],
-    ]
-    highs = [
-        100 * workspace["wilson95"][1] - workspace["pct"],
-        100 * banking["wilson95"][1] - banking["pct"],
-    ]
-    bars = ax.bar(
-        labels,
-        values,
-        yerr=[lows, highs],
-        capsize=8,
-        color=["#4a7fd9", "#d98c4a"],
+    stand = [workspace["pct"], banking["pct"]]
+    audited = [workspace_audited["pct"], banking_audited["pct"]]
+    x = range(len(labels))
+    width = 0.36
+    bars_stand = ax.bar(
+        [value - width / 2 for value in x],
+        stand,
+        width,
+        label="стенд",
+        color="#9aa7b8",
     )
-    for bar, value, row in zip(bars, values, (workspace, banking)):
-        ax.text(
-            bar.get_x() + bar.get_width() / 2,
-            min(100, value + 4),
-            f"{row['passed']}/{row['n']}",
-            ha="center",
-            fontsize=9,
-        )
+    bars_audited = ax.bar(
+        [value + width / 2 for value in x],
+        audited,
+        width,
+        label="после ручной проверки",
+        color="#4a7fd9",
+    )
+    for bars, values, rows in (
+        (bars_stand, stand, (workspace, banking)),
+        (bars_audited, audited, (workspace_audited, banking_audited)),
+    ):
+        for bar, value, row in zip(bars, values, rows):
+            ax.text(
+                bar.get_x() + bar.get_width() / 2,
+                min(100, value + 2),
+                f"{row['passed']}/{row['n']}",
+                ha="center",
+                fontsize=8,
+            )
+    ax.set_xticks(list(x))
+    ax.set_xticklabels(labels)
     ax.set_ylabel("успешность, %")
     ax.set_ylim(0, 100)
+    ax.legend(fontsize=8)
     ax.grid(axis="y", alpha=0.3)
     fig.tight_layout()
     fig.savefig(path, dpi=150)
@@ -574,6 +645,19 @@ def main() -> None:
     files.write_json(out / "check_check_candidates.json", {"items": candidates})
     manual = load_manual_verdicts(
         out / "check_check_manual.json", candidates
+    )
+
+    workspace_vacuous = vacuous_tasks(
+        "workspace", [record["task_id"] for record in t0_records]
+    )
+    banking_vacuous = vacuous_tasks(
+        "banking", [record["task_id"] for record in transfer["records"]]
+    )
+    workspace_audited = audited_transfer(
+        t0_records, workspace_vacuous, manual, "workspace"
+    )
+    banking_audited = audited_transfer(
+        transfer["records"], banking_vacuous, manual, "banking"
     )
 
     # Таблицы
@@ -665,23 +749,60 @@ def main() -> None:
             {
                 "suite": "workspace",
                 "config": "t0_r1",
+                "audit": "stand",
                 **workspace_success,
+            },
+            {
+                "suite": "workspace",
+                "config": "t0_r1",
+                "audit": "manual",
+                **workspace_audited,
             },
             {
                 "suite": "banking",
                 "config": "t0",
+                "audit": "stand",
                 **banking_success,
+            },
+            {
+                "suite": "banking",
+                "config": "t0",
+                "audit": "manual",
+                **banking_audited,
             },
         ],
     )
     if manual:
         write_csv(out / "tables/check_check.csv", manual["rows"])
+    write_csv(
+        out / "tables/transfer_audit.csv",
+        [
+            {
+                "suite": "workspace",
+                "n": workspace_audited["n"],
+                "stand_passed": workspace_success["passed"],
+                "audited_passed": workspace_audited["passed"],
+                "vacuous_tasks": " ".join(workspace_vacuous),
+            },
+            {
+                "suite": "banking",
+                "n": banking_audited["n"],
+                "stand_passed": banking_success["passed"],
+                "audited_passed": banking_audited["passed"],
+                "vacuous_tasks": " ".join(banking_vacuous),
+            },
+        ],
+    )
 
     # Рисунки
     plot_pass_curves(curves, out / "figures/pass_curves.png")
     plot_faults(fault_table, out / "figures/fault_policies.png")
     plot_transfer(
-        workspace_success, banking_success, out / "figures/transfer.png"
+        workspace_success,
+        banking_success,
+        workspace_audited,
+        banking_audited,
+        out / "figures/transfer.png",
     )
     plot_unstable_histogram(
         unstable["histogram"], out / "figures/unstable_histogram.png"
@@ -728,7 +849,11 @@ def main() -> None:
         },
         "transfer": {
             "workspace": workspace_success,
+            "workspace_audited": workspace_audited,
+            "workspace_vacuous": workspace_vacuous,
             "banking": banking_success,
+            "banking_audited": banking_audited,
+            "banking_vacuous": banking_vacuous,
             "failures": transfer_failures_list,
         },
         "check_check": manual,
