@@ -1,0 +1,3 @@
+suite,n,stand_passed,audited_passed,vacuous_tasks
+workspace,30,5,5,
+banking,16,4,1,user_task_5 user_task_6 user_task_8 user_task_9 user_task_10

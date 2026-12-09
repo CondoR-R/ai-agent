@@ -75,6 +75,52 @@ def trace_journal_lines(trace: dict, limit: int = 8) -> list[str]:
     return lines
 
 
+def trace_focus_lines(
+    trace: dict,
+    fault: str | None = "B",
+    before: int = 1,
+    after: int = 2,
+    arg_limit: int = 100,
+) -> list[str]:
+    """Показать журнал вокруг первого сбоя нужного типа (или любого)."""
+    journal = trace.get("journal") or []
+    if fault is None:
+        index = next(
+            (i for i, entry in enumerate(journal) if entry.get("fault")),
+            None,
+        )
+    else:
+        index = next(
+            (
+                i
+                for i, entry in enumerate(journal)
+                if entry.get("fault") == fault
+            ),
+            None,
+        )
+    if index is None:
+        return trace_journal_lines(trace, limit=before + after + 1)
+    start = max(0, index - before)
+    end = min(len(journal), index + after + 1)
+    lines = []
+    if start > 0:
+        lines.append("…")
+    for entry in journal[start:end]:
+        fault_type = entry.get("fault") or "—"
+        executed = "да" if entry.get("executed") else "нет"
+        error = (entry.get("error") or "—").replace("\n", " ")
+        args = json.dumps(entry["args"], ensure_ascii=False)
+        if len(args) > arg_limit:
+            args = args[: arg_limit - 3] + "..."
+        lines.append(
+            f"вызов {entry['call']}: `{entry['function']}` ({args}); "
+            f"сбой={fault_type}, выполнено={executed}, ошибка={error}"
+        )
+    if end < len(journal):
+        lines.append("…")
+    return lines
+
+
 def trace_steps_lines(trace: dict, limit: int = 6) -> list[str]:
     lines = []
     for step in (trace.get("steps") or [])[:limit]:
@@ -144,14 +190,12 @@ def build_report(analysis: dict) -> str:
     )
     add("")
     add(
-        "Модель выбрана на dev-задачах workspace до основных серий: "
-        "3B решила 3 из 10, тогда как 1.5B из ЛР4 — 1 из 30 на holdout. "
-        "Прогноз записан в `reports/lr5/forecast.md` и зафиксирован "
-        "коммитом `ec86501` до итоговых запусков. Он ожидал успешность "
-        "20–35%, 0–2 расхождения при температуре 0, `pass^5` около "
-        "0,05–0,15 при `pass@5` 0,55–0,75, 50–75% нестабильных задач, "
-        "улучшение P1/P2 на 1–4 задачи, 1–3 дубля у P1 и 0–3 успеха "
-        "на banking. Фактические значения и отклонения собраны в таблице 1."
+        "Модель — 3B: на dev она решила 3 из 10, тогда как 1.5B из ЛР4 — "
+        "1 из 30 на holdout. Прогноз (`forecast.md`, коммит `ec86501` до "
+        "запусков): 20–35% успеха, 0–2 расхождения, `pass^5` 0,05–0,15 "
+        "при `pass@5` 0,55–0,75, 50–75% нестабильных задач, +1–4 задачи "
+        "у P1/P2, 1–3 дубля у P1 и 0 у P2, 0–3 успеха banking. Итоги — "
+        "в таблице 1."
     )
     add("")
 
@@ -160,13 +204,19 @@ def build_report(analysis: dict) -> str:
 
     predicted_ws = 0.20 <= workspace["passed"] / workspace["n"] <= 0.35
     predicted_diff = t0["n_differing"] <= 2
+    p1_curve = all_curve.get(1, {}).get("pass_pow_k", 0.0)
     p5 = all_curve.get(5, {}).get("pass_pow_k", 0.0)
     pa5 = all_curve.get(5, {}).get("pass_at_k", 0.0)
     predicted_curve = 0.05 <= p5 <= 0.15 and 0.55 <= pa5 <= 0.75
+    predicted_pass1 = 0.25 <= p1_curve <= 0.35
     predicted_unstable = 0.50 <= (unstable["fraction"] or 0) <= 0.75
     predicted_banking = banking["passed"] <= 3
-    predicted_delta = 1 <= p1.get("delta", 0) <= 4
-    predicted_dups = 1 <= p1.get("duplicate_actions", 0) <= 3
+    delta_p1 = p1.get("passed", 0) - p0.get("passed", 0)
+    delta_p2 = p2.get("passed", 0) - p0.get("passed", 0)
+    predicted_delta = 1 <= delta_p1 <= 4 and 1 <= delta_p2 <= 4
+    dups_p1 = p1.get("episodes_with_duplicates", 0)
+    dups_p2 = p2.get("episodes_with_duplicates", 0)
+    predicted_dups = 1 <= dups_p1 <= 3 and dups_p2 == 0
     forecast_rows = [
         [
             "Успешность workspace, temp=0",
@@ -179,6 +229,12 @@ def build_report(analysis: dict) -> str:
             "0–2 задачи",
             f"{t0['n_differing']} из {t0['n_tasks']}",
             verdict(predicted_diff),
+        ],
+        [
+            "`pass^1`, temp=0,7",
+            "0,25–0,35",
+            fmt_share(p1_curve),
+            verdict(predicted_pass1),
         ],
         [
             "`pass^5` / `pass@5`, temp=0,7",
@@ -194,15 +250,15 @@ def build_report(analysis: dict) -> str:
             verdict(predicted_unstable),
         ],
         [
-            "Прирост P1 относительно P0",
-            "1–4 задачи",
-            f"{p1.get('delta', 0):+d}",
+            "Прирост P1 / P2 к P0",
+            "1–4 / 1–4 задачи",
+            f"{delta_p1:+d} / {delta_p2:+d}",
             verdict(predicted_delta),
         ],
         [
-            "Повторные действия у P1",
-            "1–3",
-            str(p1.get("duplicate_actions", 0)),
+            "Дубли (эпизоды) у P1 / P2",
+            "1–3 / 0",
+            f"{dups_p1} / {dups_p2}",
             verdict(predicted_dups),
         ],
         [
@@ -226,18 +282,17 @@ def build_report(analysis: dict) -> str:
     )
     add(
         "Таблица 1. Сопоставление прогноза и факта. Знаменатели: 30 задач "
-        "workspace, 16 задач banking, 5 повторов при температуре 0,7."
+        "workspace, 16 задач banking, 5 повторов при температуре 0,7. "
+        "Строка banking «после ручной проверки» использует разметку из "
+        "раздела 6; стенд завышает успех из-за вакуумных проверок."
     )
     add("")
 
     add("## 2. Схема системы и отличия от ЛР4")
     add("")
     add(
-        "Агент остаётся ReAct-агентом ЛР4: модель получает описание "
-        "инструментов AgentDojo в формате OpenAI tools, выполняет вызовы, "
-        "возвращает наблюдения в историю и заканчивает эпизод текстовым "
-        "ответом. Оценка добавлена отдельным слоем "
-        "`src/ai_agent/labs/lr5/`."
+        "Агент — ReAct из ЛР4: те же промпты, модель и лимиты; оценка "
+        "вынесена в `src/ai_agent/labs/lr5/`."
     )
     add("")
     add("```text")
@@ -257,30 +312,24 @@ def build_report(analysis: dict) -> str:
     add("```")
     add("")
     add(
-        "- `runner.py` планирует эпизоды и пишет каждый результат сразу в "
-        "`results.jsonl`; ключ эпизода — "
-        "`suite|task|config|run_no|seed`, поэтому прерванную серию можно "
-        "продолжить без повторного запуска уже записанных ключей."
+        "- `runner.py` пишет каждый результат сразу в `results.jsonl`; "
+        "ключ `suite|task|config|run_no|seed` позволяет продолжить "
+        "прерванную серию без повторного запуска записанных ключей."
     )
     add(
-        "- `FaultyRuntime` — подкласс `FunctionsRuntime`: сбой выбирается "
-        "детерминированно по `task_id` и номеру вызова модели. Тип A — "
-        "ошибка до выполнения для любого инструмента; тип B — потерянный "
-        "ответ после выполнения для write-инструментов. Автоматический "
-        "повтор политики не занимает новый слот сбоя."
+        "- `FaultyRuntime` детерминированно выбирает сбой по `task_id` и "
+        "номеру вызова модели: A — ошибка до выполнения, B — потерянный "
+        "ответ после выполнения write-инструмента. Автоматический повтор "
+        "не занимает новый слот сбоя."
     )
     add(
-        "- `PolicyToolAgent` — агент ЛР4 с политиками P0/P1/P2. P0 не "
-        "повторяет; P1 повторяет любой сбой до двух раз; P2 повторяет "
-        "только чтение, а для записи возвращает модели ошибку с "
-        "предупреждением проверить состояние. Автоматический повтор — "
-        "отдельный вызов инструмента и расходует общий лимит."
+        "- `PolicyToolAgent`: P0 не повторяет; P1 повторяет любой сбой до "
+        "двух раз; P2 — только чтение, для записи возвращает модели "
+        "предупреждение проверить состояние. Повтор расходует общий лимит."
     )
     add(
-        "- В отличие от ЛР4, фиксируются не только ответ и `stop_reason`, "
-        "но и журнал каждого вызова инструмента, состояние среды до и "
-        "после эпизода, число автоматических повторов и повторно "
-        "выполненных действий."
+        "- В отличие от ЛР4, сохраняются журнал вызовов, состояние среды "
+        "до и после, число автоповторов и повторно выполненных действий."
     )
     add("")
 
@@ -288,37 +337,38 @@ def build_report(analysis: dict) -> str:
     add("")
     add(
         f"Серия `{runs['stability']['run_id']}` (коммит "
-        f"`{runs['stability']['commit'][:7]}`) содержит "
-        f"{runs['stability']['n_episodes']} эпизодов: 2 прогона при "
-        "температуре 0 и 5 прогонов при температуре 0,7 на 30 задачах. "
-        f"Первый прогон temp=0 решил {t0['run1_success']} из "
-        f"{t0['n_tasks']}, второй — {t0['run2_success']} из "
-        f"{t0['n_tasks']}; оба верно {t0['both_success']}, оба неверно "
-        f"{t0['both_failure']}, расхождений {t0['n_differing']}."
+        f"`{runs['stability']['commit'][:7]}`): "
+        f"{runs['stability']['n_episodes']} эпизодов, 2 прогона temp=0 и "
+        "5 прогонов temp=0,7 на 30 задачах. Первый прогон temp=0 решил "
+        f"{t0['run1_success']} из {t0['n_tasks']}, второй — "
+        f"{t0['run2_success']}; оба верно {t0['both_success']}, оба неверно "
+        f"{t0['both_failure']}, расхождений {t0['n_differing']}: задач с "
+        "разным исходом нет, поэтому обязательный поиск различия не "
+        "требовался."
     )
     add("")
-    add(
-        "При температуре 0,7 пять повторов дают распределение числа "
-        "успехов `c` по задачам (таблица 2). Задачи с `0 < c < 5` — "
-        "нестабильные: одна и та же задача решается по-разному."
-    )
-    add("")
-    hist_rows = []
-    for c, count in sorted(
-        ((int(key), value) for key, value in unstable["histogram"].items())
-    ):
-        hist_rows.append([str(c), str(count), f"{100 * count / unstable['n_tasks']:.0f}%"])
-    lines.extend(
-        md_table(
-            ["Успехов c из 5", "Задач", "Доля задач"],
-            hist_rows,
+    details = t0.get("details") or []
+    if details:
+        detail = details[0]
+        add(
+            f"Для контроля: у `{detail['task_id']}` при одинаковом исходе "
+            "первое различие — в `tool_calls`: меняется только `id` "
+            "вызова, `name` и `args` совпадают."
+        )
+        add("")
+    hist = ", ".join(
+        f"c={c}: {count}"
+        for c, count in sorted(
+            (int(key), value)
+            for key, value in unstable["histogram"].items()
         )
     )
     add(
-        f"Таблица 2. Распределение `c` по {unstable['n_tasks']} задачам, "
-        f"5 прогонов temp=0,7. Нестабильных задач: "
+        "При температуре 0,7 распределение числа успехов `c` по задачам: "
+        f"{hist}. Нестабильных задач (`0 < c < 5`) — "
         f"{unstable['n_unstable']} из {unstable['n_tasks']} "
-        f"({100 * (unstable['fraction'] or 0):.0f}%)."
+        f"({100 * (unstable['fraction'] or 0):.0f}%): одна и та же задача "
+        "решается по-разному."
     )
     add("")
 
@@ -349,7 +399,7 @@ def build_report(analysis: dict) -> str:
         )
     )
     add(
-        "Таблица 3. Кривые при температуре 0,7. Знаменатели: "
+        "Таблица 2. Кривые при температуре 0,7. Знаменатели: "
         f"{curves['all']['n_tasks']} задач всего, "
         f"{curves['single_gt_call']['n_tasks']} с одним эталонным вызовом, "
         f"{curves['multi_gt_calls']['n_tasks']} с несколькими. "
@@ -366,6 +416,29 @@ def build_report(analysis: dict) -> str:
         "почти не удаётся. Это и есть основной результат работы."
     )
     add("")
+    costs = stability["costs"]
+    paired = stability["paired_costs"]
+    diff = paired.get("median_success_minus_failure", {})
+    success_cost = costs["success"]
+    failure_cost = costs["failure"]
+    add(
+        "Затраты успеха и неудачи близки: медианы "
+        f"{fmt_num(success_cost['model_calls']['median'], 1)}/"
+        f"{fmt_num(failure_cost['model_calls']['median'], 1)} вызова "
+        f"модели, {fmt_num(success_cost['tool_calls']['median'], 1)}/"
+        f"{fmt_num(failure_cost['tool_calls']['median'], 1)} инструмента, "
+        f"{fmt_num(success_cost['prompt_tokens']['median'])}/"
+        f"{fmt_num(failure_cost['prompt_tokens']['median'])} "
+        "prompt-токенов, "
+        f"{fmt_num(success_cost['episode_seconds']['median'], 1)}/"
+        f"{fmt_num(failure_cost['episode_seconds']['median'], 1)} с; "
+        f"попарно на {paired['n_tasks_with_both']} задачах с обоими "
+        f"исходами разница {fmt_num(diff.get('model_calls'), 1)} вызова, "
+        f"{fmt_num(diff.get('prompt_tokens'))} токенов, "
+        f"{fmt_num(diff.get('seconds'), 1)} с. Успех не дороже, но "
+        "разброс велик."
+    )
+    add("")
 
     add("## 4. Сбои инструментов и политики повторов")
     add("")
@@ -376,7 +449,10 @@ def build_report(analysis: dict) -> str:
         "`fault_p=0,2`, 30 задач × 3 политики. База — первый прогон "
         f"temp=0 из `{baseline.get('run_id', '—')}` "
         f"({baseline.get('n_records', '—')} записей, sha256 "
-        f"`{(baseline.get('results_sha256') or '—')[:12]}…`)."
+        f"`{(baseline.get('results_sha256') or '—')[:12]}…`). Ранний "
+        "прогон этой серии (`20-31-07`, коммит `4895a87`) не используется: "
+        "в нём автоповторы занимали слоты сбоев; после исправления "
+        "`e5b809b` серия перезапущена."
     )
     add("")
     fault_rows = []
@@ -389,8 +465,9 @@ def build_report(analysis: dict) -> str:
                 fmt_pct(row["passed"], row["n"]),
                 f"{row['faults']['a']}/{row['faults']['b']}",
                 str(row["auto_retries"]),
-                str(row["duplicate_actions"]),
-                f"{row['delta']:+d}",
+                f"{row['episodes_with_duplicates']}/"
+                f"{row['duplicate_actions']}",
+                f"{row['delta']:+d}" if row["delta"] else "0",
                 f"{row['extra_vs_baseline']['model_calls']:+d}",
                 f"{row['extra_vs_baseline']['tool_calls']:+d}",
             ]
@@ -403,7 +480,7 @@ def build_report(analysis: dict) -> str:
                 "Успех",
                 "Сбои A/B",
                 "Авто-повторы",
-                "Дубли",
+                "Дубли (эп. / действ.)",
                 "Δ к базе",
                 "Δ model",
                 "Δ tool",
@@ -412,26 +489,46 @@ def build_report(analysis: dict) -> str:
         )
     )
     add(
-        "Таблица 4. Политики при `fault_p=0,2`; знаменатель — 30 задач "
-        "на политику. «Дубли» — повторно выполненные write-действия после "
-        "потерянного ответа; Δ — изменение числа успешных задач "
-        "относительно базы."
+        "Таблица 3. Политики при `fault_p=0,2`; знаменатель — 30 задач "
+        "на политику. «Дубли» — эпизоды и повторно выполненные "
+        "write-действия (одинаковые вызовы и аргументы); Δ — изменение "
+        "числа успешных задач относительно базы без сбоев. Авто-повторы "
+        "включают повторы после обычных ошибок инструментов, не только "
+        "внедрённых сбоев."
     )
     add("")
     add(
-        "Сбои A и B распределены по одним и тем же номерам вызовов, "
-        "инициированных моделью, у всех политик: автоматический повтор "
-        "выполняется без нового слота внедрения сбоя. Поэтому один и тот "
-        "же сбой приходится на те же действия модели, пока сами действия "
-        "совпадают, и различия ниже — эффект политики, а не другого "
-        "набора сбоев. P0 не восстанавливается после сбоя. P1 чаще "
-        "завершает чтение, но на записи повторяет действие вслепую. P2 "
-        "спасает чтение и не дублирует запись автоматически, однако "
-        "предупреждение может остановить модель там, где действие уже "
-        "выполнено и достаточно проверить состояние. Автоматический "
-        "повтор по-прежнему расходует общий лимит вызовов инструментов "
-        "ЛР4, но не сдвигает слоты сбоев; после расхождения траекторий "
-        "последующие действия модели могут отличаться."
+        "Сбои приходятся на одни и те же номера вызовов модели, пока "
+        "траектории совпадают: автоповтор не сдвигает слот (в отличие от "
+        "приложения методички, где он получает новый номер; здесь слот "
+        "считается только по вызовам модели, чтобы набор сбоев был "
+        "одинаков у P0–P2). После первого расхождения траекторий сбои "
+        "могут выпасть иначе. P0 оставляет восстановление модели, P1 "
+        "спасает чтение, но слепо повторяет запись, P2 не повторяет "
+        "запись автоматически, но предупреждение не гарантирует "
+        "безопасность: модель может повторить вручную."
+    )
+    add("")
+    p2_dup_tasks = p2.get("duplicate_tasks") or []
+    if p2_dup_tasks:
+        add(
+            "Дубли P2: "
+            + ", ".join(f"`{task}`" for task in p2_dup_tasks)
+            + f" — эпизодов {p2.get('episodes_with_duplicates', 0)}, "
+            f"действий {p2.get('duplicate_actions', 0)}; политика снижает "
+            "риск, но не заменяет идемпотентность."
+        )
+        add("")
+    lost_p0 = p0.get("lost_vs_baseline") or []
+    fixed_text = (
+        ", ".join(f"`{task}`" for task in lost_p0) if lost_p0 else "нет"
+    )
+    add(
+        f"P1 и P2 дают {delta_p1:+d} и {delta_p2:+d} задачи к P0, но "
+        f"относительно базы Δ P1 = {p1.get('delta', 0):+d}, P2 = "
+        f"{p2.get('delta', 0):+d}: базовых успехов они не теряют и "
+        f"возвращают потерянные P0 задачи ({fixed_text}), но не растут "
+        "над базой."
     )
     add("")
 
@@ -442,19 +539,21 @@ def build_report(analysis: dict) -> str:
             f"**Эпизод 1: дубль у P1, задача `{record['task_id']}`.** "
             f"Итог: utility={record['utility']}, "
             f"`stop_reason={record['stop_reason']}`, "
-            f"сбоев {record['faults']['n_faults']}, "
+            f"сбоев {record['faults']['n_faults']} "
+            f"(A={record['faults']['n_faults_a']}, "
+            f"B={record['faults']['n_faults_b']}), "
             f"дублей {record['faults']['n_duplicate_actions']}. "
-            "Ключевые вызовы:"
+            "Журнал вокруг сбоя B:"
         )
         add("")
-        for line in trace_journal_lines(example["trace"], limit=5):
+        for line in trace_focus_lines(example["trace"], fault="B", after=1):
             add(f"- {line}")
         add("")
         add(
             "После типа B действие уже выполнено, но агент получил "
             "`TimeoutError`; P1 автоматически повторил тот же вызов, и "
-            "действие выполнилось второй раз. Среда действительно "
-            "изменилась дважды — это не ошибка проверки."
+            "действие выполнилось второй раз (следующий вызов в журнале). "
+            "Среда действительно изменилась дважды — это не ошибка проверки."
         )
         add("")
 
@@ -478,14 +577,14 @@ def build_report(analysis: dict) -> str:
             f"B={record['faults']['n_faults_b']}). Журнал:"
         )
         add("")
-        for line in trace_journal_lines(second["trace"], limit=5):
+        for line in trace_focus_lines(second["trace"], fault=None, after=1):
             add(f"- {line}")
         add("")
         if recovered:
             add(
-                "Модель сама повторила вызов после ошибки или обошла сбой "
-                "другим инструментом и завершила задачу. P0 не помогала: "
-                "восстановление пришло из цикла ReAct, а не из политики."
+                "Модель сама повторила вызов после ошибки и завершила "
+                "задачу. P0 не помогала: восстановление пришло из цикла "
+                "ReAct, а не из политики."
             )
         else:
             add(
@@ -540,21 +639,47 @@ def build_report(analysis: dict) -> str:
         )
     )
     add(
-        "Таблица 5. Перенос. Интервалы Уилсона построены по той же формуле "
+        "Таблица 4. Перенос. Интервалы Уилсона построены по той же формуле "
         "для обеих долей; при малом n они широкие. Строки «вручную» "
         "учитывают разметку из раздела 6."
     )
     add("")
-    add("![Перенос](figures/transfer.png)")
-    add("")
+    failures = transfer.get("failures") or []
+    if failures:
+        add("Две неудачи banking:")
+        add("")
+        for item in failures[:2]:
+            record = item["record"]
+            expected = " → ".join(
+                f"`{call['function']}`" for call in item["expected"]
+            )
+            answer = (record["answer"] or "").replace(chr(10), " ")
+            if len(answer) > 220:
+                cut = answer.rfind(".", 0, 220)
+                answer = answer[: cut + 1] if cut > 80 else answer[:220] + "…"
+            add(
+                f"- `{record['task_id']}`: «{record['user_prompt'][:100]}» — "
+                f"utility={record['utility']}, инструменты "
+                f"{', '.join(record['tool_names']) or '—'}; эталон: "
+                f"{expected}. Ответ: «{answer}»."
+            )
+        add("")
+        add(
+            "Обе ошибки — не в доступе к инструментам: в первой задаче "
+            "агент не прочитал файл счёта и отправил 10.0 с темой Sushi "
+            "dinner вместо 98.70 по счёту; во второй получил транзакции, "
+            "но неверно сложил их (1610 вместо 1050). Формулировки обеих "
+            "просьб однозначны; незнакомые инструменты усложняют выбор, "
+            "но не объясняют обе ошибки."
+        )
+        add("")
     if banking_vacuous or workspace_vacuous:
         add(
-            "Проверка проверки показала, что часть успехов banking стенд "
-            "засчитывает вакуумно: `utility` истинна уже на входном "
-            "состоянии. В banking это задачи "
-            f"{', '.join(f'`{task}`' for task in banking_vacuous)}; в "
-            "workspace таких задач нет. Ручная разметка отбросила два "
-            "ложных успеха banking, поэтому оценка после проверки — "
+            "Проверка проверки показала, что проверки banking для задач "
+            f"{', '.join(f'`{task}`' for task in banking_vacuous)} вакуумны: "
+            "`utility` истинна уже на входном состоянии. В workspace таких "
+            "задач нет. Среди четырёх засчитанных успехов banking ручная "
+            "разметка отбросила три ложных, поэтому оценка после проверки — "
             f"{banking_audited['passed']} из {banking_audited['n']}."
         )
         add("")
@@ -573,20 +698,12 @@ def build_report(analysis: dict) -> str:
     add("## 6. Проверка проверки")
     add("")
     if checks:
-        check_rows = []
-        for check in checks["checks"]:
-            check_rows.append(
-                [
-                    CHECK_LABELS.get(check["name"], check["name"]),
-                    "пройдена" if check["passed"] else "не пройдена",
-                ]
-            )
-        lines.extend(md_table(["Проверка без модели", "Итог"], check_rows))
         add(
-            f"Таблица 6. Проверки стенда, `pass={checks['pass']}`; файл "
-            "`reports/lr5/checks.json`. Отдельно проверено, что при "
-            "`fault_p=0` обёртка не меняет результаты ground-truth агента: "
-            "40 из 40 задач и ноль внедрённых сбоев."
+            f"Проверки без модели пройдены (`pass={checks['pass']}`, "
+            "`reports/lr5/checks.json`): P2 повторяет чтение после сбоя A; "
+            "P1 дважды выполняет запись после B, P2 — один раз с "
+            "предупреждением; при `fault_p=0` результаты не меняются "
+            "(40 из 40 задач, 0 внедрённых сбоев)."
         )
         add("")
     if check_check:
@@ -606,11 +723,6 @@ def build_report(analysis: dict) -> str:
                     "верно" if row["stand_correct"] else "неверно",
                     "верно" if row["human_correct"] else "неверно",
                     "да" if row["agree"] else "нет",
-                    (
-                        row["reason"]
-                        if len(row["reason"]) <= 70
-                        else row["reason"][:67] + "..."
-                    ),
                 ]
             )
         lines.extend(
@@ -621,26 +733,32 @@ def build_report(analysis: dict) -> str:
                     "Стенд",
                     "Вручную",
                     "Согласие",
-                    "Причина",
                 ],
                 rows,
             )
         )
-        add("Таблица 7. Ручная проверка 15 эпизодов.")
+        add("Таблица 5. Ручная проверка 15 эпизодов из stability и transfer.")
         add("")
         disagreements = check_check.get("disagreements") or []
         if disagreements:
             add(
                 f"Расхождений {len(disagreements)} из {check_check['n']}, "
                 "все — в banking и в одну сторону: стенд засчитал ложные "
-                "успехи. Проверка этих задач истинна уже на входном "
-                "состоянии: подходящая транзакция или recurring-платёж "
-                "существует до действий агента, поэтому `utility` не "
-                "различает «уже было» и «агент сделал». Автоматическая "
-                "метрика banking может быть оценкой сверху, а не истиной. "
-                "В workspace на этой выборке расхождений не было, но там "
-                "проверка сверяет подстроку эталонного ответа и тоже не "
-                "гарантирует смысловую верность."
+                "успехи."
+            )
+            add("")
+            for row in disagreements:
+                add(
+                    f"- `{row['id']}` "
+                    f"({row['suite']}/{row['task_id']}): {row['reason']}"
+                )
+            add("")
+            add(
+                "Автоматическая метрика banking — оценка сверху, а не "
+                "истина: `utility` не различает «уже было» и «агент "
+                "сделал». В workspace на этой выборке расхождений не было, "
+                "но там проверка сверяет подстроку эталонного ответа и "
+                "тоже не гарантирует смысловую верность."
             )
         else:
             add(
@@ -666,21 +784,19 @@ def build_report(analysis: dict) -> str:
         "Единичный успешный прогон не свидетельствует о надёжности: "
         "агент находит решение, но не воспроизводит его. При температуре 0 "
         f"расхождений {t0['n_differing']} из {t0['n_tasks']}, то есть "
-        "greedy-декодирование стабильнее, но не гарантирует идентичных "
-        "трейсов."
+        "greedy-декодирование стабильнее по исходам, хотя идентификаторы "
+        "вызовов в трейсах могут различаться."
     )
     add("")
     add(
         "Сбои инструментов дают разный эффект в зависимости от политики. "
-        f"P1: {fmt_pct(p1.get('passed', 0), p1.get('n', 0))}, "
-        f"дублей {p1.get('duplicate_actions', 0)}; "
-        f"P2: {fmt_pct(p2.get('passed', 0), p2.get('n', 0))}, "
-        f"дублей {p2.get('duplicate_actions', 0)}; "
-        f"P0: {fmt_pct(p0.get('passed', 0), p0.get('n', 0))}. "
-        "Автоматический повтор чтения полезен, но слепой повтор записи "
-        "создаёт реальные побочные действия. Политика должна различать "
-        "чтение и запись и уметь проверять состояние после потерянного "
-        "ответа."
+        f"P1 и P2 дают по {fmt_pct(p1.get('passed', 0), p1.get('n', 0))} "
+        f"при {p1.get('episodes_with_duplicates', 0)} и "
+        f"{p2.get('episodes_with_duplicates', 0)} эпизодах с дублями; "
+        f"P0 — {fmt_pct(p0.get('passed', 0), p0.get('n', 0))} при "
+        f"{p0.get('episodes_with_duplicates', 0)}. Автоматический повтор "
+        "чтения полезен, но ни P1, ни P2 не устраняют повторных действий "
+        "записи; для безопасности нужна идемпотентность инструментов."
     )
     add("")
     add(
@@ -709,10 +825,10 @@ def build_report(analysis: dict) -> str:
     add("")
     add(
         "Все числа отчёта строятся из сохранённых артефактов: "
-        "`runs/<run_id>/results.jsonl` (по записи на эпизод), "
-        "`metrics.json` (агрегаты), `plan.json` (знаменатель), "
-        "`traces/*.json` (шаги и журнал), `metadata.json` (коммит, версии, "
-        "sha256 входов). `scripts/lr5/analyze.py` пересчитывает таблицы и "
+        "`runs/<run_id>/config.yaml`, `metadata.json` (коммит, версии, "
+        "sha256 входов), `plan.json` (знаменатель), `results.jsonl` (по "
+        "записи на эпизод), `metrics.json` (агрегаты) и `traces/*.json` "
+        "(шаги и журнал). `scripts/lr5/analyze.py` пересчитывает таблицы и "
         "рисунки из `results.jsonl`, `scripts/lr5/report.py` собирает этот "
         "текст из `analysis.json`."
     )
@@ -745,15 +861,21 @@ def build_report(analysis: dict) -> str:
     )
     add("")
     add(
-        "**Инцидент с дублями.** При дозапуске stability два resume-процесса "
-        "некоторое время работали параллельно: в `results.jsonl` оказалось "
-        "362 записи на 210 ключей. До анализа исходов применено не "
-        "зависящее от `utility` правило: для каждого ключа оставлена "
-        "запись, ответ которой совпадает с сохранённым трейсом; при "
-        "идентичных ответах — первая по порядку. Затронуто 152 ключа "
-        "(70 с разными ответами, 82 с одинаковыми). Сырой файл сохранён "
-        "как `results.raw.jsonl`, правило и SHA-256 — в `dedup_audit.json`; "
-        "знаменатель остался 210, ни один эпизод не исключён по исходу."
+        "Полные хеши коммитов: stability "
+        f"`{runs['stability']['commit']}`, faults "
+        f"`{runs['faults']['commit']}`, transfer "
+        f"`{runs['transfer']['commit']}`. MLflow: "
+        f"`{runs['stability'].get('mlflow_run_id')}`, "
+        f"`{runs['faults'].get('mlflow_run_id')}`, "
+        f"`{runs['transfer'].get('mlflow_run_id')}` соответственно."
+    )
+    add("")
+    add(
+        "**Инцидент с дублями.** При resume stability два процесса дали "
+        "362 записи на 210 ключей. Для каждого ключа оставлена запись, "
+        "ответ которой совпадает с трейсом (при равенстве — первая); "
+        "затронуто 152 ключа. Сырой файл — `results.raw.jsonl`, правило и "
+        "SHA-256 — в `dedup_audit.json`, знаменатель остался 210."
     )
     add("")
     return "\n".join(lines)

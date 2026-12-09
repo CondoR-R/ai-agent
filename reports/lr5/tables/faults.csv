@@ -1,4 +1,4 @@
 policy,n,passed,pct,faults_a,faults_b,executed_faults,model_calls,tool_calls,auto_retries,duplicate_actions,episodes_with_duplicates,extra_model_calls,extra_tool_calls,lost,fixed,delta
-P0,30,3,10.0,13,4,4,94,87,0,3,2,3,3,2,0,-2
-P1,30,5,16.7,24,1,1,90,162,88,2,1,-1,78,0,0,0
-P2,30,5,16.7,25,0,0,94,145,63,0,0,3,61,0,0,0
+P0,30,3,10.0,13,4,4,93,85,0,3,2,2,1,2,0,-2
+P1,30,5,16.7,10,3,3,88,164,90,4,3,-3,80,0,0,0
+P2,30,5,16.7,11,4,4,93,145,63,2,1,2,61,0,0,0

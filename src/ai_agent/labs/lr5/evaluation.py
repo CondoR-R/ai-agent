@@ -318,6 +318,11 @@ def fault_policy_table(
                 bool(record["faults"]["n_duplicate_actions"])
                 for record in selected
             ),
+            "duplicate_tasks": [
+                record["task_id"]
+                for record in selected
+                if record["faults"]["n_duplicate_actions"]
+            ],
             "extra_vs_baseline": {
                 "model_calls": extra_model,
                 "tool_calls": extra_tool,

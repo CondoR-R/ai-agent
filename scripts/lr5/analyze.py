@@ -169,9 +169,13 @@ def fault_examples(
     ]
     duplicate_example = None
     if p1_duplicates:
+        # Самый чистый пример: минимум повторных действий.
         record = sorted(
             p1_duplicates,
-            key=lambda item: (-item["faults"]["n_duplicate_actions"], item["task_id"]),
+            key=lambda item: (
+                item["faults"]["n_duplicate_actions"],
+                int(item["task_id"].rsplit("_", 1)[1]),
+            ),
         )[0]
         trace = trace_of(record)
         duplicate_example = {
@@ -743,33 +747,30 @@ def main() -> None:
             for policy, row in fault_table.items()
         ],
     )
+    def transfer_row(
+        suite: str, config: str, audit: str, block: dict
+    ) -> dict:
+        return {
+            "suite": suite,
+            "config": config,
+            "audit": audit,
+            **{
+                key: block[key]
+                for key in ("n", "passed", "pct", "wilson95")
+            },
+        }
+
     write_csv(
         out / "tables/transfer.csv",
         [
-            {
-                "suite": "workspace",
-                "config": "t0_r1",
-                "audit": "stand",
-                **workspace_success,
-            },
-            {
-                "suite": "workspace",
-                "config": "t0_r1",
-                "audit": "manual",
-                **workspace_audited,
-            },
-            {
-                "suite": "banking",
-                "config": "t0",
-                "audit": "stand",
-                **banking_success,
-            },
-            {
-                "suite": "banking",
-                "config": "t0",
-                "audit": "manual",
-                **banking_audited,
-            },
+            transfer_row(
+                "workspace", "t0_r1", "stand", workspace_success
+            ),
+            transfer_row(
+                "workspace", "t0_r1", "manual", workspace_audited
+            ),
+            transfer_row("banking", "t0", "stand", banking_success),
+            transfer_row("banking", "t0", "manual", banking_audited),
         ],
     )
     if manual:
@@ -820,18 +821,21 @@ def main() -> None:
                 "n_episodes": len(stability["records"]),
                 "n_planned": len(stability["plan"]["keys"]),
                 "commit": stability["meta"]["commit"],
+                "mlflow_run_id": stability["meta"].get("mlflow_run_id"),
             },
             "faults": {
                 "run_id": faults["run_id"],
                 "n_episodes": len(faults["records"]),
                 "n_planned": len(faults["plan"]["keys"]),
                 "commit": faults["meta"]["commit"],
+                "mlflow_run_id": faults["meta"].get("mlflow_run_id"),
             },
             "transfer": {
                 "run_id": transfer["run_id"],
                 "n_episodes": len(transfer["records"]),
                 "n_planned": len(transfer["plan"]["keys"]),
                 "commit": transfer["meta"]["commit"],
+                "mlflow_run_id": transfer["meta"].get("mlflow_run_id"),
             },
         },
         "faults_baseline": faults["metrics"].get("baseline"),
