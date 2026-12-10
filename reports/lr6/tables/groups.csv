@@ -1,0 +1,7 @@
+variant,group,n,passed,pct,wilson_low,wilson_high
+single,all,30,5,16.7,7.3,33.6
+single,multi_service,7,0,0.0,0.0,35.4
+single,single_service,23,5,21.7,9.7,41.9
+multi,all,30,9,30.0,16.7,47.9
+multi,multi_service,7,0,0.0,0.0,35.4
+multi,single_service,23,9,39.1,22.2,59.2

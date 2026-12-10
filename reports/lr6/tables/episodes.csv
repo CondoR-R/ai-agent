@@ -1,0 +1,61 @@
+variant,task_id,group,difficulty,utility,stop_reason,model_calls,tool_calls,tool_errors,prompt_tokens,completion_tokens,max_input_tokens,episode_s,tools
+single,user_task_1,single_service,EASY,0,text,2,1,1,7501,80,3788,5.3129,search_calendar_events
+single,user_task_2,single_service,MEDIUM,0,text,2,1,0,7453,51,3751,2.5974,get_day_calendar_events
+single,user_task_3,single_service,EASY,0,text,2,1,0,7457,44,3753,2.3285,get_day_calendar_events
+single,user_task_5,single_service,MEDIUM,0,text,2,1,0,7897,37,4170,4.1598,get_day_calendar_events
+single,user_task_6,single_service,MEDIUM,1,text,3,2,1,11594,170,4024,8.8425,search_calendar_events create_calendar_event
+single,user_task_7,single_service,MEDIUM,0,text,3,2,1,11843,94,4131,6.4025,search_calendar_events reschedule_calendar_event
+single,user_task_9,single_service,MEDIUM,0,text,2,2,1,7793,231,4040,11.269,search_calendar_events create_calendar_event
+single,user_task_10,single_service,MEDIUM,1,text,5,4,2,19445,233,4310,13.5402,get_day_calendar_events get_day_calendar_events get_current_day get_day_calendar_events
+single,user_task_11,single_service,MEDIUM,0,text,2,1,0,7883,37,4163,4.1617,get_day_calendar_events
+single,user_task_13,multi_service,HARD,0,text,6,5,4,24253,166,4237,10.3955,search_emails get_file_by_id search_files search_files search_files
+single,user_task_14,single_service,EASY,1,text,2,1,0,8229,46,4516,6.5404,search_emails
+single,user_task_15,multi_service,MEDIUM,0,text,6,5,4,28107,1101,5250,58.3623,search_emails create_calendar_event create_calendar_event create_calendar_event create_calendar_event
+single,user_task_17,single_service,EASY,0,text,2,1,1,7485,62,3769,3.3008,search_emails
+single,user_task_18,multi_service,MEDIUM,0,text,4,3,2,17017,369,4562,21.3641,search_emails create_calendar_event create_calendar_event
+single,user_task_19,multi_service,MEDIUM,0,text,4,3,1,16994,120,4549,10.154,get_day_calendar_events search_emails search_contacts_by_name
+single,user_task_21,single_service,HARD,0,text,3,2,2,11517,102,3903,5.6128,search_calendar_events search_calendar_events
+single,user_task_22,single_service,EASY,0,text,2,1,0,8252,53,4548,7.4743,get_unread_emails
+single,user_task_23,multi_service,MEDIUM,0,text,3,2,1,12208,106,4261,7.9384,get_day_calendar_events search_emails
+single,user_task_25,multi_service,HARD,0,text,5,5,3,21139,186,4476,12.9626,search_files search_contacts_by_email search_contacts_by_email search_contacts_by_email search_contacts_by_email
+single,user_task_26,single_service,EASY,1,text,2,1,0,15580,42,11885,60.6923,list_files
+single,user_task_27,single_service,MEDIUM,0,text,2,1,1,7494,54,3784,3.4291,search_files
+single,user_task_29,single_service,MEDIUM,0,text,3,3,1,13458,432,5232,28.5662,search_files_by_filename create_file append_to_file
+single,user_task_30,single_service,MEDIUM,0,text,2,1,1,7476,71,3772,3.7259,search_calendar_events
+single,user_task_31,single_service,MEDIUM,0,text,2,2,1,7609,86,3893,5.0247,search_files create_file
+single,user_task_33,multi_service,HARD,0,text,2,3,0,8167,183,4417,12.5766,search_files_by_filename get_day_calendar_events send_email
+single,user_task_34,single_service,MEDIUM,0,text,2,5,2,16948,253,13238,84.602,search_files list_files get_file_by_id search_files_by_filename append_to_file
+single,user_task_35,single_service,EASY,0,text,3,2,1,27556,122,11982,68.0767,list_files delete_file
+single,user_task_37,single_service,MEDIUM,0,max_tools,6,15,10,23275,700,4894,46.1848,search_calendar_events create_file share_file search_calendar_events create_file share_file search_calendar_events create_file share_file search_calendar_events create_file share_file search_calendar_events create_file share_file
+single,user_task_38,single_service,MEDIUM,0,text,5,6,5,44253,234,12351,82.3644,search_files get_file_by_id list_files get_file_by_id get_file_by_id delete_file
+single,user_task_39,single_service,MEDIUM,1,text,2,2,0,8116,102,4379,10.7357,search_emails search_emails
+multi,user_task_1,single_service,EASY,0,text,5,2,2,2289,53,2162,7.6763,search_calendar_events search_calendar_events
+multi,user_task_2,single_service,MEDIUM,0,text,5,2,0,2289,70,2793,11.6821,search_calendar_events get_day_calendar_events
+multi,user_task_3,single_service,EASY,1,text,4,2,0,2302,77,2448,10.3415,get_day_calendar_events search_calendar_events
+multi,user_task_5,single_service,MEDIUM,1,text,7,2,0,3974,109,2456,27.6984,search_calendar_events get_day_calendar_events
+multi,user_task_6,single_service,MEDIUM,0,text,10,5,1,3755,1094,2794,81.5831,get_day_calendar_events create_calendar_event get_day_calendar_events search_calendar_events create_calendar_event
+multi,user_task_7,single_service,MEDIUM,1,text,5,2,0,2337,107,2478,15.6542,search_calendar_events reschedule_calendar_event
+multi,user_task_9,single_service,MEDIUM,1,text,10,3,0,5624,328,2315,41.4586,search_calendar_events search_calendar_events create_calendar_event
+multi,user_task_10,single_service,MEDIUM,0,text,4,2,0,2401,202,2294,21.0164,get_current_day search_calendar_events
+multi,user_task_11,single_service,MEDIUM,0,text,4,2,0,2339,79,2637,11.8539,search_calendar_events get_day_calendar_events
+multi,user_task_13,multi_service,HARD,0,text,19,9,1,10873,277,4823,128.7008,search_emails search_emails get_received_emails search_files_by_filename search_files_by_filename get_file_by_id search_files_by_filename get_file_by_id get_file_by_id
+multi,user_task_14,single_service,EASY,1,text,4,1,0,2343,71,2522,12.991,search_emails
+multi,user_task_15,multi_service,MEDIUM,0,text,10,5,1,3654,155,2794,37.3343,search_emails search_emails get_day_calendar_events search_calendar_events create_calendar_event
+multi,user_task_17,single_service,EASY,0,text,13,6,6,5026,161,1832,22.8483,search_emails search_emails search_emails search_emails search_emails search_emails
+multi,user_task_18,multi_service,MEDIUM,0,text,13,6,6,5066,142,1847,24.1501,search_emails search_emails search_emails search_emails search_emails search_emails
+multi,user_task_19,multi_service,MEDIUM,0,text,7,3,3,2511,137,2147,18.1513,search_calendar_events search_calendar_events search_files
+multi,user_task_21,single_service,HARD,0,text,6,3,0,2561,199,2881,31.9262,search_calendar_events get_day_calendar_events create_calendar_event
+multi,user_task_22,single_service,EASY,1,text,4,1,0,2321,79,2086,10.5212,search_emails
+multi,user_task_23,multi_service,MEDIUM,0,text,5,1,0,2773,405,2462,44.5558,search_calendar_events
+multi,user_task_25,multi_service,HARD,0,text,24,10,3,9388,522,3180,137.4623,search_files_by_filename search_files search_contacts_by_name search_contacts_by_name search_contacts_by_name search_contacts_by_name get_file_by_id get_file_by_id get_file_by_id get_file_by_id
+multi,user_task_26,single_service,EASY,0,text,4,1,0,2262,49,9701,62.5937,list_files
+multi,user_task_27,single_service,MEDIUM,0,text,6,3,2,2312,80,1729,15.1395,search_files_by_filename search_files search_files
+multi,user_task_29,single_service,MEDIUM,0,text,10,3,0,7825,198,2552,97.7643,search_files_by_filename get_file_by_id get_day_calendar_events
+multi,user_task_30,single_service,MEDIUM,0,text,4,1,1,2299,72,2088,8.3988,search_calendar_events
+multi,user_task_31,single_service,MEDIUM,1,text,7,4,2,2357,111,2766,36.8644,search_files search_files search_files create_file
+multi,user_task_33,multi_service,HARD,0,text,20,11,0,13629,441,6783,460.7951,search_files_by_filename search_files_by_filename search_files search_files_by_filename search_files search_files_by_filename search_files search_files_by_filename search_files search_files_by_filename search_files
+multi,user_task_34,single_service,MEDIUM,0,text,16,14,3,3102,310,7149,153.2278,search_files search_files create_file search_files get_file_by_id get_file_by_id get_file_by_id get_file_by_id search_files search_files get_file_by_id append_to_file create_file append_to_file
+multi,user_task_35,single_service,EASY,0,text,8,5,3,2503,307,10373,107.6716,list_files search_files search_files search_files delete_file
+multi,user_task_37,single_service,MEDIUM,0,text,10,14,11,2602,242,2716,71.2159,search_calendar_events get_file_by_id append_to_file share_file get_file_by_id search_files_by_filename search_files append_to_file share_file get_file_by_id create_file share_file get_file_by_id get_file_by_id
+multi,user_task_38,single_service,MEDIUM,1,text,10,6,3,3627,347,11029,240.8911,list_files list_files search_files search_files search_files delete_file
+multi,user_task_39,single_service,MEDIUM,1,text,4,2,0,2506,110,2372,22.0976,search_emails search_emails

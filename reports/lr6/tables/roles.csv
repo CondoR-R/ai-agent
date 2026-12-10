@@ -1,0 +1,6 @@
+completion_tokens_max,completion_tokens_median,latency_s_max,latency_s_median,max_input_tokens_max,max_input_tokens_median,model_calls_max,model_calls_median,prompt_tokens_max,prompt_tokens_median,role,tool_calls_max,tool_calls_median,variant
+1101,104.0,84.497,9.442,13238,4285.5,6,2.0,44253,11555.5,single,15,2.0,single
+1094,148.5,62.375,8.135,6783,1361.0,6,2.0,13629,2536.0,orchestrator,0,0.0,multi
+314,194.0,33.822,14.123,4823,2229.0,9,3.5,15966,8575.0,email,6,2.5,multi
+696,204.0,35.919,10.82,2881,2452.0,7,3.0,16922,6252.0,calendar,5,2.0,multi
+5755,787,398.027,64.791,11029,2766,17,6,62971,12660,files,14,5,multi
