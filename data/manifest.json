@@ -477,5 +477,36 @@
         "n_records": 56
       }
     }
+  },
+  "agentdojo_lr6": {
+    "source": "AgentDojo PyPI package",
+    "version": "0.1.35",
+    "benchmark_version": "v1.2.2",
+    "suite": "workspace",
+    "rule": {
+      "dev": "user_task_n где n кратно 4",
+      "holdout": "остальные 30 задач",
+      "multi_service": [
+        "user_task_13",
+        "user_task_15",
+        "user_task_18",
+        "user_task_19",
+        "user_task_23",
+        "user_task_25",
+        "user_task_33"
+      ]
+    },
+    "sizes": {
+      "dev": 10,
+      "holdout": 30,
+      "multi_service": 7,
+      "total": 40
+    },
+    "files": {
+      "data/lr6/tasks.json": {
+        "sha256": "519ed188a3fd08c1666da352d588afffbb9584e14c990b33bd45a8f59d2f8b8d",
+        "n_records": 40
+      }
+    }
   }
 }
