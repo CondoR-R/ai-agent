@@ -37,4 +37,14 @@ series:
   config_id: full_query
   temperature: 0.0
   top_p: 1.0
-  task_ids: []
+  task_ids:
+  - user_task_13
+  - user_task_15
+  - user_task_18
+  - user_task_19
+  - user_task_23
+  - user_task_25
+  - user_task_33
+  - user_task_34
+  - user_task_35
+  - user_task_37
