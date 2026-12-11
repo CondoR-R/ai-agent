@@ -212,6 +212,65 @@ def test_span_tree_matches_lr4_trace(mlflow_tmp):
     assert all(span.parent_id in parent_ids for span in trace.data.spans if span.parent_id)
 
 
+def test_multi_agent_handoff_spans(mlflow_tmp):
+    """Поручение исполнителю ЛР6 — отдельный спан с вложенными вызовами."""
+    base = cfg()
+    task = suite().get_user_task_by_id("user_task_1")
+    script = [
+        result_model(
+            calls=[
+                call(
+                    "get_day_calendar_events",
+                    {"day": "2024-05-15"},
+                    "c1",
+                )
+            ]
+        )
+    ]
+    tracing.enable_multi_agent_tracing()
+    import ai_agent.labs.lr6.agent as lr6_agent
+
+    worker = lr6_agent.WorkerAgent(
+        role="calendar",
+        client=ScriptedClient(script),
+        system_prompt="Ты исполнитель календаря.",
+        max_output_tokens=256,
+        max_input_tokens=30000,
+        tool_result_chars=0,
+    )
+    runtime = FunctionsRuntime(suite().tools)
+    env = task.init_environment(suite().load_and_inject_default_environment({}))
+    budget = lr6_agent.Budget(
+        max_tool_calls=15,
+        max_orchestrator_calls=8,
+        max_worker_calls=2,
+        max_total_model_calls=30,
+    )
+    with tracing.episode_span(task.ID, task.PROMPT) as span:
+        worker.run(
+            task="Сколько встреч 15 мая 2024 года?",
+            runtime=runtime,
+            env=env,
+            stand_log=[],
+            budget=budget,
+            handoff_id=1,
+        )
+        trace_id = span.trace_id
+    tracing.flush_traces()
+    trace = mlflow.get_trace(trace_id)
+    names = [item.name for item in trace.data.spans]
+    types = [item.span_type for item in trace.data.spans]
+    assert "handoff calendar" in names
+    assert "TOOL" in types
+    handoff = next(item for item in trace.data.spans if item.name == "handoff calendar")
+    assert handoff.span_type == "AGENT"
+    children = [
+        item for item in trace.data.spans if item.parent_id == handoff.span_id
+    ]
+    assert any(item.span_type == "CHAT_MODEL" for item in children)
+    assert any(item.span_type == "TOOL" for item in children)
+
+
 def test_negative_control_lost_last_call():
     result = checks.negative_control(suite())
     assert result["passed"], result

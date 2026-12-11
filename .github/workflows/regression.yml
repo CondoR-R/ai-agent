@@ -22,7 +22,7 @@ jobs:
           PYTHONPATH: src
           MLFLOW_DISABLE_AGENT_HINT: "1"
         run: pytest tests/test_lr7.py -q
-      - name: Гейт: база против кандидата
+      - name: "Гейт: база против кандидата"
         env:
           PYTHONPATH: src
         run: |
