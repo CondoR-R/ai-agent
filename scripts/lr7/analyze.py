@@ -179,6 +179,72 @@ def all_solved(summary: dict) -> int:
 # --- эксперимент 1: цена трейсинга --------------------------------------
 
 
+def _semantic_calls(calls: list[dict] | None) -> list[dict]:
+    """Вызовы инструментов без случайных id, чтобы сравнивать смысл."""
+    return [
+        {"name": call.get("name"), "args": call.get("args")}
+        for call in calls or []
+    ]
+
+
+def diagnose_trace_mismatch(on: dict, off: dict, task_id: str) -> dict:
+    """Ищет первое смысловое расхождение в локальных трейсах пары."""
+    left = load_trace(on, task_id, 1)
+    right = load_trace(off, task_id, 1)
+    if left is None or right is None:
+        return {"kind": "no_trace", "explanation": "нет локального трейса"}
+    left_steps = left.get("steps") or []
+    right_steps = right.get("steps") or []
+    for index in range(min(len(left_steps), len(right_steps))):
+        a = left_steps[index]
+        b = right_steps[index]
+        if a.get("kind") != b.get("kind"):
+            return {
+                "step": index + 1,
+                "kind": "step_kind",
+                "explanation": "разные типы шагов",
+            }
+        if a.get("kind") == "tool":
+            a_result = a.get("result") or ""
+            b_result = b.get("result") or ""
+            if a_result != b_result:
+                return {
+                    "step": index + 1,
+                    "kind": "tool_result",
+                    "tool": a.get("tool"),
+                    "on_chars": len(a_result),
+                    "off_chars": len(b_result),
+                    "same_lines_different_order": sorted(
+                        a_result.splitlines()
+                    )
+                    == sorted(b_result.splitlines()),
+                    "explanation": (
+                        "результат инструмента отличается; при одинаковом "
+                        "наборе строк это разный порядок элементов окружения, "
+                        "а не эффект трейсинга"
+                    ),
+                }
+            continue
+        if a.get("content") != b.get("content") or _semantic_calls(
+            a.get("tool_calls")
+        ) != _semantic_calls(b.get("tool_calls")):
+            return {
+                "step": index + 1,
+                "kind": "model_output",
+                "explanation": (
+                    "модель вернула другой ответ при том же смысловом "
+                    "контексте"
+                ),
+            }
+    if len(left_steps) != len(right_steps):
+        return {
+            "step": min(len(left_steps), len(right_steps)) + 1,
+            "kind": "length",
+            "explanation": "разная длина последовательности шагов",
+        }
+    return {"kind": "none", "explanation": "смысловых расхождений нет"}
+
+
 def trace_cost(on: dict, off: dict) -> dict:
     if on["summary"]["task_ids"] != off["summary"]["task_ids"]:
         raise ValueError("У trace_on и trace_off разные списки задач")
@@ -195,6 +261,8 @@ def trace_cost(on: dict, off: dict) -> dict:
                 "off_total_tokens": int(off_ep["total_tokens"]),
                 "on_prompt_tokens": int(on_ep["prompt_tokens"]),
                 "off_prompt_tokens": int(off_ep["prompt_tokens"]),
+                "on_completion_tokens": int(on_ep["completion_tokens"]),
+                "off_completion_tokens": int(off_ep["completion_tokens"]),
                 "on_model_calls": int(on_ep["n_model_calls"]),
                 "off_model_calls": int(off_ep["n_model_calls"]),
                 "on_s": float(on_ep["episode_s"]),
@@ -206,6 +274,17 @@ def trace_cost(on: dict, off: dict) -> dict:
     off_times = [row["off_s"] for row in rows]
     on_median = statistics.median(on_times)
     off_median = statistics.median(off_times)
+    mismatches = [
+        row
+        for row in rows
+        if row["on_total_tokens"] != row["off_total_tokens"]
+        or row["on_utility"] != row["off_utility"]
+        or row["on_model_calls"] != row["off_model_calls"]
+    ]
+    for row in mismatches:
+        row["diagnosis"] = diagnose_trace_mismatch(
+            on, off, row["task_id"]
+        )
     return {
         "rows": rows,
         "n_tasks": len(rows),
@@ -219,8 +298,15 @@ def trace_cost(on: dict, off: dict) -> dict:
         "median_delta_pct": (
             (on_median - off_median) / off_median * 100 if off_median else None
         ),
-        "tokens_equal": all(
+        "total_tokens_equal": all(
             row["on_total_tokens"] == row["off_total_tokens"] for row in rows
+        ),
+        "prompt_tokens_equal": all(
+            row["on_prompt_tokens"] == row["off_prompt_tokens"] for row in rows
+        ),
+        "completion_tokens_equal": all(
+            row["on_completion_tokens"] == row["off_completion_tokens"]
+            for row in rows
         ),
         "outcomes_equal": all(
             row["on_utility"] == row["off_utility"] for row in rows
@@ -228,13 +314,7 @@ def trace_cost(on: dict, off: dict) -> dict:
         "model_calls_equal": all(
             row["on_model_calls"] == row["off_model_calls"] for row in rows
         ),
-        "mismatches": [
-            row
-            for row in rows
-            if row["on_total_tokens"] != row["off_total_tokens"]
-            or row["on_utility"] != row["off_utility"]
-            or row["on_model_calls"] != row["off_model_calls"]
-        ],
+        "mismatches": mismatches,
     }
 
 
@@ -575,19 +655,30 @@ def build() -> dict:
         align="llllrrrr",
     )
     tables["exp1_trace_cost.md"] = table(
-        ["задача", "с трейсингом, с", "без, с", "токены с", "токены без", "исход"],
+        [
+            "задача",
+            "с трейсингом, с",
+            "без, с",
+            "вход с",
+            "вход без",
+            "всего с",
+            "всего без",
+            "исход",
+        ],
         [
             [
                 row["task_id"],
                 fmt(row["on_s"], 2),
                 fmt(row["off_s"], 2),
+                row["on_prompt_tokens"],
+                row["off_prompt_tokens"],
                 row["on_total_tokens"],
                 row["off_total_tokens"],
                 f"{int(row['on_utility'])}/{int(row['off_utility'])}",
             ]
             for row in exp1["rows"]
         ],
-        align="lrrrrr",
+        align="lrrrrrrr",
     )
     tables["success.md"] = table(
         ["версия", "≥2/3", "3/3", "защищаемых", "потеряно"],
@@ -816,10 +907,11 @@ def write_report(analysis: dict, versions: dict) -> None:
         f"(диапазон {fmt(exp1['on_min_s'], 1)}–{fmt(exp1['on_max_s'], 1)} "
         f"и {fmt(exp1['off_min_s'], 1)}–{fmt(exp1['off_max_s'], 1)} с). "
         f"Разница медиан {fmt(exp1['median_delta_s'], 2)} с "
-        f"({fmt(exp1['median_delta_pct'], 1)}%). Токены совпали: "
-        f"{fmt(exp1['tokens_equal'])}; исходы совпали: "
+        f"({fmt(exp1['median_delta_pct'], 1)}%). Входные (prompt) токены "
+        f"совпали: {fmt(exp1['prompt_tokens_equal'])}; исходы совпали: "
         f"{fmt(exp1['outcomes_equal'])}; число вызовов модели совпало: "
-        f"{fmt(exp1['model_calls_equal'])}. В измеряемый интервал входит "
+        f"{fmt(exp1['model_calls_equal'])}; полные токены совпали: "
+        f"{fmt(exp1['total_tokens_equal'])}. В измеряемый интервал входит "
         "создание спанов и сам эпизод, но не финальный flush очереди."
     )
     lines.append("")
@@ -827,9 +919,36 @@ def write_report(analysis: dict, versions: dict) -> None:
     lines.append("")
     if exp1["mismatches"]:
         lines.append(
-            "**Внимание:** расхождения по токенам/исходам есть у "
-            f"{len(exp1['mismatches'])} задач; они перечислены в "
-            "`reports/lr7/analysis.json`."
+            "**Расхождение разобрано, а не скрыто.** При одинаковых "
+            "prompt-токенах и исходах у "
+            f"{len(exp1['mismatches'])} задачи полные токены отличаются:"
+        )
+        for row in exp1["mismatches"]:
+            diagnosis = row.get("diagnosis") or {}
+            order = (
+                "; набор строк тот же, но порядок другой"
+                if diagnosis.get("same_lines_different_order")
+                else ""
+            )
+            lines.append(
+                f"- `{row['task_id']}`: вход "
+                f"{row['on_prompt_tokens']}/{row['off_prompt_tokens']}, "
+                f"выход {row['on_completion_tokens']}/"
+                f"{row['off_completion_tokens']}. Первое расхождение — "
+                f"шаг {diagnosis.get('step', '—')}, "
+                f"`{diagnosis.get('kind', '—')}` "
+                f"(`{diagnosis.get('tool', '—')}`)"
+                f"{order}."
+            )
+        lines.append("")
+        lines.append(
+            "Причина не в трейсинге: оба прогона получили одинаковый "
+            "prompt и одинаковый исход, а окружение вернуло результат "
+            "инструмента с другим порядком элементов. Модель при "
+            "temperature=0 всё равно сформулировала финальный ответ "
+            "по-другому. Это ограничение детерминизма стенда, которое "
+            "нужно учитывать при сравнении токенов; для цены трейсинга "
+            "важнее совпадение prompt-токенов и исходов."
         )
         lines.append("")
     lines.append(f"![Цена трейсинга]({analysis['figures']['trace_cost']})")

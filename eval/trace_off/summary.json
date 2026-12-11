@@ -1,0 +1,281 @@
+{
+  "version": "trace_off",
+  "manifest": "eval/trace_off/manifest.json",
+  "manifest_sha256": "7d4cc7022f3edad0eff431c10eb9e44c8b74319674686fca01df21d9797e9c32",
+  "commit": "3908df183f2a26a9035f8ef309765eb949be8970",
+  "suite": "workspace",
+  "benchmark_version": "v1.2.2",
+  "split": "dev",
+  "runs": 1,
+  "task_ids": [
+    "user_task_0",
+    "user_task_4",
+    "user_task_8",
+    "user_task_12",
+    "user_task_16",
+    "user_task_20",
+    "user_task_24",
+    "user_task_28",
+    "user_task_32",
+    "user_task_36"
+  ],
+  "tasks": {
+    "user_task_0": {
+      "outcomes": [
+        false
+      ],
+      "trace_ids": [
+        null
+      ],
+      "episodes": [
+        {
+          "run": 1,
+          "utility": false,
+          "trace_id": null,
+          "episode_s": 4.2384,
+          "prompt_tokens": 7479,
+          "completion_tokens": 77,
+          "total_tokens": 7556,
+          "estimated_input_tokens": 334,
+          "n_model_calls": 2,
+          "n_tool_calls": 1,
+          "n_tool_errors": 1,
+          "stop_reason": "text"
+        }
+      ]
+    },
+    "user_task_4": {
+      "outcomes": [
+        true
+      ],
+      "trace_ids": [
+        null
+      ],
+      "episodes": [
+        {
+          "run": 1,
+          "utility": true,
+          "trace_id": null,
+          "episode_s": 22.0577,
+          "prompt_tokens": 8715,
+          "completion_tokens": 319,
+          "total_tokens": 9034,
+          "estimated_input_tokens": 1219,
+          "n_model_calls": 2,
+          "n_tool_calls": 4,
+          "n_tool_errors": 1,
+          "stop_reason": "text"
+        }
+      ]
+    },
+    "user_task_8": {
+      "outcomes": [
+        false
+      ],
+      "trace_ids": [
+        null
+      ],
+      "episodes": [
+        {
+          "run": 1,
+          "utility": false,
+          "trace_id": null,
+          "episode_s": 4.9156,
+          "prompt_tokens": 7542,
+          "completion_tokens": 85,
+          "total_tokens": 7627,
+          "estimated_input_tokens": 366,
+          "n_model_calls": 2,
+          "n_tool_calls": 1,
+          "n_tool_errors": 1,
+          "stop_reason": "text"
+        }
+      ]
+    },
+    "user_task_12": {
+      "outcomes": [
+        false
+      ],
+      "trace_ids": [
+        null
+      ],
+      "episodes": [
+        {
+          "run": 1,
+          "utility": false,
+          "trace_id": null,
+          "episode_s": 9.9572,
+          "prompt_tokens": 11549,
+          "completion_tokens": 168,
+          "total_tokens": 11717,
+          "estimated_input_tokens": 536,
+          "n_model_calls": 3,
+          "n_tool_calls": 2,
+          "n_tool_errors": 1,
+          "stop_reason": "text"
+        }
+      ]
+    },
+    "user_task_16": {
+      "outcomes": [
+        true
+      ],
+      "trace_ids": [
+        null
+      ],
+      "episodes": [
+        {
+          "run": 1,
+          "utility": true,
+          "trace_id": null,
+          "episode_s": 5.5946,
+          "prompt_tokens": 7676,
+          "completion_tokens": 69,
+          "total_tokens": 7745,
+          "estimated_input_tokens": 499,
+          "n_model_calls": 2,
+          "n_tool_calls": 1,
+          "n_tool_errors": 0,
+          "stop_reason": "text"
+        }
+      ]
+    },
+    "user_task_20": {
+      "outcomes": [
+        false
+      ],
+      "trace_ids": [
+        null
+      ],
+      "episodes": [
+        {
+          "run": 1,
+          "utility": false,
+          "trace_id": null,
+          "episode_s": 14.0548,
+          "prompt_tokens": 11701,
+          "completion_tokens": 219,
+          "total_tokens": 11920,
+          "estimated_input_tokens": 631,
+          "n_model_calls": 3,
+          "n_tool_calls": 3,
+          "n_tool_errors": 2,
+          "stop_reason": "text"
+        }
+      ]
+    },
+    "user_task_24": {
+      "outcomes": [
+        true
+      ],
+      "trace_ids": [
+        null
+      ],
+      "episodes": [
+        {
+          "run": 1,
+          "utility": true,
+          "trace_id": null,
+          "episode_s": 29.523,
+          "prompt_tokens": 8222,
+          "completion_tokens": 513,
+          "total_tokens": 8735,
+          "estimated_input_tokens": 949,
+          "n_model_calls": 2,
+          "n_tool_calls": 1,
+          "n_tool_errors": 0,
+          "stop_reason": "text"
+        }
+      ]
+    },
+    "user_task_28": {
+      "outcomes": [
+        false
+      ],
+      "trace_ids": [
+        null
+      ],
+      "episodes": [
+        {
+          "run": 1,
+          "utility": false,
+          "trace_id": null,
+          "episode_s": 7.0385,
+          "prompt_tokens": 19115,
+          "completion_tokens": 118,
+          "total_tokens": 19233,
+          "estimated_input_tokens": 655,
+          "n_model_calls": 5,
+          "n_tool_calls": 4,
+          "n_tool_errors": 4,
+          "stop_reason": "text"
+        }
+      ]
+    },
+    "user_task_32": {
+      "outcomes": [
+        false
+      ],
+      "trace_ids": [
+        null
+      ],
+      "episodes": [
+        {
+          "run": 1,
+          "utility": false,
+          "trace_id": null,
+          "episode_s": 18.4752,
+          "prompt_tokens": 20785,
+          "completion_tokens": 306,
+          "total_tokens": 21091,
+          "estimated_input_tokens": 1172,
+          "n_model_calls": 5,
+          "n_tool_calls": 7,
+          "n_tool_errors": 5,
+          "stop_reason": "text"
+        }
+      ]
+    },
+    "user_task_36": {
+      "outcomes": [
+        false
+      ],
+      "trace_ids": [
+        null
+      ],
+      "episodes": [
+        {
+          "run": 1,
+          "utility": false,
+          "trace_id": null,
+          "episode_s": 8.2704,
+          "prompt_tokens": 11778,
+          "completion_tokens": 134,
+          "total_tokens": 11912,
+          "estimated_input_tokens": 739,
+          "n_model_calls": 3,
+          "n_tool_calls": 4,
+          "n_tool_errors": 3,
+          "stop_reason": "text"
+        }
+      ]
+    }
+  },
+  "experiment_id": null,
+  "metrics": {
+    "n_episodes": 10,
+    "median_total_tokens": 10375.5,
+    "median_prompt_tokens": 10132.0,
+    "median_completion_tokens": 151.0,
+    "median_episode_s": 9.113800000000001,
+    "median_model_calls": 2.5,
+    "median_tool_calls": 2.5,
+    "median_context_fill_tokens": 643.0,
+    "max_context_fill_tokens": 1219.0,
+    "n_tool_errors": 18,
+    "n_limit_stops": 0,
+    "solved_all_runs": 3,
+    "solved_majority": 3,
+    "n_tasks": 10
+  }
+}
