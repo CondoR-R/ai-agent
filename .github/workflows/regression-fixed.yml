@@ -1,0 +1,38 @@
+name: regression-fixed
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  gate-fixed:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Установка зависимостей
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements-ci.txt
+      - name: Тесты без модели
+        env:
+          PYTHONPATH: src
+          MLFLOW_DISABLE_AGENT_HINT: "1"
+        run: pytest tests/test_lr7.py -q
+      - name: Гейт: база против исправленного кандидата
+        env:
+          PYTHONPATH: src
+        run: |
+          python gate.py eval/base/summary.json eval/fixed/summary.json \
+            --report gate_report_fixed.md --html gate_report_fixed.html
+      - name: Артефакт отчёта
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gate-report-fixed
+          path: |
+            gate_report_fixed.md
+            gate_report_fixed.html

@@ -1,0 +1,75 @@
+{
+  "checks": [
+    {
+      "name": "loss_plus_improvement",
+      "expected": "FAIL",
+      "actual": "FAIL",
+      "passed": true,
+      "reasons": [
+        "потеряны защищаемые задачи: t2"
+      ],
+      "lost": [
+        "t2"
+      ]
+    },
+    {
+      "name": "low_protected",
+      "expected": "REVIEW",
+      "actual": "REVIEW",
+      "passed": true,
+      "reasons": [
+        "защищаемых задач 3 < 5: гейт почти ничего не защищает"
+      ],
+      "lost": []
+    },
+    {
+      "name": "missing_run",
+      "expected": "ERROR",
+      "actual": "ERROR",
+      "passed": true,
+      "reasons": [
+        "у задачи t2 не хватает прогона: base=3, cand=2, ожидалось 3"
+      ],
+      "lost": []
+    },
+    {
+      "name": "negative_control_lost_last_call",
+      "passed": true,
+      "status": "FAIL",
+      "n_tasks": 40,
+      "n_good": 40,
+      "n_broken": 17,
+      "n_protected": 40,
+      "lost": [
+        "user_task_12",
+        "user_task_13",
+        "user_task_15",
+        "user_task_18",
+        "user_task_19",
+        "user_task_20",
+        "user_task_21",
+        "user_task_24",
+        "user_task_25",
+        "user_task_29",
+        "user_task_31",
+        "user_task_32",
+        "user_task_33",
+        "user_task_34",
+        "user_task_35",
+        "user_task_36",
+        "user_task_37",
+        "user_task_38",
+        "user_task_4",
+        "user_task_6",
+        "user_task_7",
+        "user_task_8",
+        "user_task_9"
+      ],
+      "reasons": [
+        "потеряны защищаемые задачи: user_task_12, user_task_13, user_task_15, user_task_18, user_task_19, user_task_20, user_task_21, user_task_24, user_task_25, user_task_29, user_task_31, user_task_32, user_task_33, user_task_34, user_task_35, user_task_36, user_task_37, user_task_38, user_task_4, user_task_6, user_task_7, user_task_8, user_task_9"
+      ]
+    }
+  ],
+  "pass": true,
+  "generated_at": "2026-12-11_19-17-10"
+}

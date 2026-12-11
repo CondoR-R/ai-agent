@@ -37,6 +37,9 @@ optuna.db
 # matplotlib cache
 .cache/
 
+# ЛР7: архивы артефактов сдаются отдельно
+reports/lr7/artifacts/
+
 методичка/
 
 data/lr1/

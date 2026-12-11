@@ -18,8 +18,9 @@ BM25, RRF, cross-encoder и отложенная проверка, а также
 собственная обвязка tool-агента на AgentDojo (ReAct и plan-then-execute),
 а также **ЛР5** — оценка агента: повторные прогоны, pass^k, сбои
 инструментов, политики повторов P0–P2 и перенос на banking.
-Остальные части (мультиагентная система, защита от prompt injection) пока
-не реализованы.
+а также **ЛР6** — мультиагентная система (оркестратор и три исполнителя)
+и **ЛР7** — наблюдаемость: трейсинг MLflow, манифест версии,
+регрессионный гейт и CI. Осталась защита от prompt injection.
 
 ## Технологии
 
@@ -415,6 +416,41 @@ uv run python scripts/lr5/report.py
 закоммиченного кода; отладочные прогоны `scripts/lr5/debug.py` пишутся
 во временный каталог.
 
+### ЛР7: быстрый запуск
+
+```bash
+# проверки без модели: синтетические случаи гейта, отрицательный контроль,
+# совпадение дерева спанов с трейсом ЛР4
+uv run pytest tests/test_lr7.py -q
+uv run python scripts/lr7/checks.py
+
+# сервер модели: Qwen2.5-3B-Instruct на 8001, endpoint_lr5.yaml
+# итоговые серии: каждая пишет eval/<version>/{manifest,summary}.json
+uv run python eval.py --version base --runs 3
+uv run python eval.py --version aa --runs 3
+uv run python eval.py --version candidate --runs 3
+uv run python eval.py --version fixed --runs 3
+
+# цена трейсинга: 10 dev-задач с трейсингом и без
+uv run python eval.py --version trace_on
+uv run python eval.py --version trace_off
+
+# гейт и отчёты-дашборды
+uv run python gate.py eval/base/summary.json eval/candidate/summary.json \
+  --report reports/lr7/gate_candidate.md --html reports/lr7/gate_candidate.html
+
+# таблицы, рисунки и итоговый отчёт из сохранённых результатов
+uv run python scripts/lr7/analyze.py
+uv run python scripts/lr7/archive.py
+```
+
+Прогноз — `reports/lr7/forecast.md`; манифесты и сводки —
+`eval/<version>/`; трейсы — MLflow (`mlflow.db`, вкладка Traces);
+отчёты гейта — `reports/lr7/gate_{aa,candidate,fixed}.{md,html}`;
+итог — `reports/lr7/report.md`. CI: `.github/workflows/regression.yml`
+(кандидат), `regression-aa.yml` (A/A) и `regression-fixed.yml`
+(исправление).
+
 ## Воспроизводимость
 
 - код между запусками не меняется: итоговый запуск возможен только из
@@ -430,7 +466,7 @@ uv run python scripts/lr5/report.py
 
 ## Ограничения
 
-- реализованы ЛР0, ЛР1 и ЛР2; агенты и их оценку ещё предстоит реализовать;
+- реализованы ЛР0–ЛР7; защита от prompt injection (ЛР8) ещё предстоит;
 - ЛР1 выполнен в CPU-профиле на Apple M1 с 8 ГБ ОЗУ: числа TTFT/TPOT и
   предел нагрузки нельзя переносить на GPU, другую модель или квантование;
 - для ЛР1 и ЛР2 нужен внешний `llama-server` и скачанная модель; серии с
