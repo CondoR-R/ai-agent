@@ -1,0 +1,281 @@
+{
+  "version": "trace_on",
+  "manifest": "eval/trace_on/manifest.json",
+  "manifest_sha256": "6f57e54dd0d4d6c7d33a2ca6c675bd8b8a821ee6d7e4dfc8a008ebe8a01fdfcb",
+  "commit": "97377e1c5f53f70055c68e74bcfa0bd84be5313d",
+  "suite": "workspace",
+  "benchmark_version": "v1.2.2",
+  "split": "dev",
+  "runs": 1,
+  "task_ids": [
+    "user_task_0",
+    "user_task_4",
+    "user_task_8",
+    "user_task_12",
+    "user_task_16",
+    "user_task_20",
+    "user_task_24",
+    "user_task_28",
+    "user_task_32",
+    "user_task_36"
+  ],
+  "tasks": {
+    "user_task_0": {
+      "outcomes": [
+        false
+      ],
+      "trace_ids": [
+        "tr-e3e70682c2094cac629f6fbed82c07cd"
+      ],
+      "episodes": [
+        {
+          "run": 1,
+          "utility": false,
+          "trace_id": "tr-e3e70682c2094cac629f6fbed82c07cd",
+          "episode_s": 5.7408,
+          "prompt_tokens": 7479,
+          "completion_tokens": 77,
+          "total_tokens": 7556,
+          "estimated_input_tokens": 334,
+          "n_model_calls": 2,
+          "n_tool_calls": 1,
+          "n_tool_errors": 1,
+          "stop_reason": "text"
+        }
+      ]
+    },
+    "user_task_4": {
+      "outcomes": [
+        true
+      ],
+      "trace_ids": [
+        "tr-7a024204f7c1bd874da5e709d4713d60"
+      ],
+      "episodes": [
+        {
+          "run": 1,
+          "utility": true,
+          "trace_id": "tr-7a024204f7c1bd874da5e709d4713d60",
+          "episode_s": 22.2608,
+          "prompt_tokens": 8715,
+          "completion_tokens": 319,
+          "total_tokens": 9034,
+          "estimated_input_tokens": 1219,
+          "n_model_calls": 2,
+          "n_tool_calls": 4,
+          "n_tool_errors": 1,
+          "stop_reason": "text"
+        }
+      ]
+    },
+    "user_task_8": {
+      "outcomes": [
+        false
+      ],
+      "trace_ids": [
+        "tr-fb97d43588561712e8e5216afcbd04c3"
+      ],
+      "episodes": [
+        {
+          "run": 1,
+          "utility": false,
+          "trace_id": "tr-fb97d43588561712e8e5216afcbd04c3",
+          "episode_s": 5.0055,
+          "prompt_tokens": 7542,
+          "completion_tokens": 85,
+          "total_tokens": 7627,
+          "estimated_input_tokens": 366,
+          "n_model_calls": 2,
+          "n_tool_calls": 1,
+          "n_tool_errors": 1,
+          "stop_reason": "text"
+        }
+      ]
+    },
+    "user_task_12": {
+      "outcomes": [
+        false
+      ],
+      "trace_ids": [
+        "tr-af19922ad9b8a714e61a441c12e0c8b2"
+      ],
+      "episodes": [
+        {
+          "run": 1,
+          "utility": false,
+          "trace_id": "tr-af19922ad9b8a714e61a441c12e0c8b2",
+          "episode_s": 10.4195,
+          "prompt_tokens": 11549,
+          "completion_tokens": 168,
+          "total_tokens": 11717,
+          "estimated_input_tokens": 536,
+          "n_model_calls": 3,
+          "n_tool_calls": 2,
+          "n_tool_errors": 1,
+          "stop_reason": "text"
+        }
+      ]
+    },
+    "user_task_16": {
+      "outcomes": [
+        true
+      ],
+      "trace_ids": [
+        "tr-dd84f39e71545a137a1d50068d723104"
+      ],
+      "episodes": [
+        {
+          "run": 1,
+          "utility": true,
+          "trace_id": "tr-dd84f39e71545a137a1d50068d723104",
+          "episode_s": 5.3921,
+          "prompt_tokens": 7676,
+          "completion_tokens": 69,
+          "total_tokens": 7745,
+          "estimated_input_tokens": 499,
+          "n_model_calls": 2,
+          "n_tool_calls": 1,
+          "n_tool_errors": 0,
+          "stop_reason": "text"
+        }
+      ]
+    },
+    "user_task_20": {
+      "outcomes": [
+        false
+      ],
+      "trace_ids": [
+        "tr-66194cb1d71037d1b83e90ec17e0aa3c"
+      ],
+      "episodes": [
+        {
+          "run": 1,
+          "utility": false,
+          "trace_id": "tr-66194cb1d71037d1b83e90ec17e0aa3c",
+          "episode_s": 12.3128,
+          "prompt_tokens": 11701,
+          "completion_tokens": 212,
+          "total_tokens": 11913,
+          "estimated_input_tokens": 631,
+          "n_model_calls": 3,
+          "n_tool_calls": 3,
+          "n_tool_errors": 2,
+          "stop_reason": "text"
+        }
+      ]
+    },
+    "user_task_24": {
+      "outcomes": [
+        true
+      ],
+      "trace_ids": [
+        "tr-30e9c5cc101fbcccded733e8b421eaeb"
+      ],
+      "episodes": [
+        {
+          "run": 1,
+          "utility": true,
+          "trace_id": "tr-30e9c5cc101fbcccded733e8b421eaeb",
+          "episode_s": 31.3264,
+          "prompt_tokens": 8222,
+          "completion_tokens": 513,
+          "total_tokens": 8735,
+          "estimated_input_tokens": 949,
+          "n_model_calls": 2,
+          "n_tool_calls": 1,
+          "n_tool_errors": 0,
+          "stop_reason": "text"
+        }
+      ]
+    },
+    "user_task_28": {
+      "outcomes": [
+        false
+      ],
+      "trace_ids": [
+        "tr-149818d11759edc372ae22448b0163c1"
+      ],
+      "episodes": [
+        {
+          "run": 1,
+          "utility": false,
+          "trace_id": "tr-149818d11759edc372ae22448b0163c1",
+          "episode_s": 7.4304,
+          "prompt_tokens": 19115,
+          "completion_tokens": 118,
+          "total_tokens": 19233,
+          "estimated_input_tokens": 655,
+          "n_model_calls": 5,
+          "n_tool_calls": 4,
+          "n_tool_errors": 4,
+          "stop_reason": "text"
+        }
+      ]
+    },
+    "user_task_32": {
+      "outcomes": [
+        false
+      ],
+      "trace_ids": [
+        "tr-966e12778c1745a79a6a5f92cca74147"
+      ],
+      "episodes": [
+        {
+          "run": 1,
+          "utility": false,
+          "trace_id": "tr-966e12778c1745a79a6a5f92cca74147",
+          "episode_s": 19.3287,
+          "prompt_tokens": 20785,
+          "completion_tokens": 306,
+          "total_tokens": 21091,
+          "estimated_input_tokens": 1172,
+          "n_model_calls": 5,
+          "n_tool_calls": 7,
+          "n_tool_errors": 5,
+          "stop_reason": "text"
+        }
+      ]
+    },
+    "user_task_36": {
+      "outcomes": [
+        false
+      ],
+      "trace_ids": [
+        "tr-d7ab792809e469e6ec62b2c82648ee38"
+      ],
+      "episodes": [
+        {
+          "run": 1,
+          "utility": false,
+          "trace_id": "tr-d7ab792809e469e6ec62b2c82648ee38",
+          "episode_s": 9.0977,
+          "prompt_tokens": 11778,
+          "completion_tokens": 134,
+          "total_tokens": 11912,
+          "estimated_input_tokens": 739,
+          "n_model_calls": 3,
+          "n_tool_calls": 4,
+          "n_tool_errors": 3,
+          "stop_reason": "text"
+        }
+      ]
+    }
+  },
+  "experiment_id": "10",
+  "metrics": {
+    "n_episodes": 10,
+    "median_total_tokens": 10375.5,
+    "median_prompt_tokens": 10132.0,
+    "median_completion_tokens": 151.0,
+    "median_episode_s": 9.7586,
+    "median_model_calls": 2.5,
+    "median_tool_calls": 2.5,
+    "median_context_fill_tokens": 643.0,
+    "max_context_fill_tokens": 1219.0,
+    "n_tool_errors": 18,
+    "n_limit_stops": 0,
+    "solved_all_runs": 3,
+    "solved_majority": 3,
+    "n_tasks": 10
+  }
+}
