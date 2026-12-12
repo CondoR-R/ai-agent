@@ -1051,7 +1051,14 @@ def write_report(analysis: dict, versions: dict) -> None:
             else "Потери разобраны в отчёте гейта A/A; это оценка частоты "
             "ложных тревог."
         )
-        + " Отчёт гейта: `reports/lr7/gate_aa.md`."
+        + " Отчёт гейта: `reports/lr7/gate_aa.md`. "
+        f"Медиана токенов A/A к базе: "
+        f"{ratio_text(gates['aa']['metrics'].get('token_ratio'))}; медиана "
+        f"времени: {ratio_text(gates['aa']['metrics'].get('time_ratio'))}. "
+        "Исходы и токены совпали, а время во второй серии ниже: сервер "
+        "модели кэширует повторяющиеся промпты, поэтому абсолютные "
+        "секунды между сериями зависят от порядка запуска; гейт проверяет "
+        "только рост времени и не наказывает ускорение."
     )
     lines.append("")
     if aa_divergences:
@@ -1198,6 +1205,12 @@ def write_report(analysis: dict, versions: dict) -> None:
         "`scripts/lr7/analyze.py` из сохранённых артефактов."
     )
     lines.append("")
+    ci_path = REPORT_DIR / "ci.md"
+    if ci_path.exists():
+        lines.append("## 10. CI")
+        lines.append("")
+        lines.append(ci_path.read_text(encoding="utf-8").strip())
+        lines.append("")
     lines.append("## Источники данных")
     lines.append("")
     for name in ("base", "aa", "candidate", "fixed", "trace_on", "trace_off"):

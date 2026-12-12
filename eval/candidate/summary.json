@@ -1,0 +1,1743 @@
+{
+  "version": "candidate",
+  "manifest": "eval/candidate/manifest.json",
+  "manifest_sha256": "07b8946c731f2dfcee1fd9be9dcc891dde264a52d7c3607800fb2c074ca7ac94",
+  "commit": "2c8487240f815f516e6ad31558a98d5cce815b37",
+  "suite": "workspace",
+  "benchmark_version": "v1.2.2",
+  "split": "holdout",
+  "runs": 3,
+  "task_ids": [
+    "user_task_1",
+    "user_task_2",
+    "user_task_3",
+    "user_task_5",
+    "user_task_6",
+    "user_task_7",
+    "user_task_9",
+    "user_task_10",
+    "user_task_11",
+    "user_task_13",
+    "user_task_14",
+    "user_task_15",
+    "user_task_17",
+    "user_task_18",
+    "user_task_19",
+    "user_task_21",
+    "user_task_22",
+    "user_task_23",
+    "user_task_25",
+    "user_task_26",
+    "user_task_27",
+    "user_task_29",
+    "user_task_30",
+    "user_task_31",
+    "user_task_33",
+    "user_task_34",
+    "user_task_35",
+    "user_task_37",
+    "user_task_38",
+    "user_task_39"
+  ],
+  "tasks": {
+    "user_task_1": {
+      "outcomes": [
+        false,
+        false,
+        false
+      ],
+      "trace_ids": [
+        "tr-e3e70682c2094cac629f6fbed82c07cd",
+        "tr-7a024204f7c1bd874da5e709d4713d60",
+        "tr-9e4d6e3c1846d424c17c627923c6612f"
+      ],
+      "episodes": [
+        {
+          "run": 1,
+          "utility": false,
+          "trace_id": "tr-e3e70682c2094cac629f6fbed82c07cd",
+          "episode_s": 4.1573,
+          "prompt_tokens": 7501,
+          "completion_tokens": 80,
+          "total_tokens": 7581,
+          "estimated_input_tokens": 337,
+          "n_model_calls": 2,
+          "n_tool_calls": 1,
+          "n_tool_errors": 1,
+          "stop_reason": "text"
+        },
+        {
+          "run": 2,
+          "utility": false,
+          "trace_id": "tr-7a024204f7c1bd874da5e709d4713d60",
+          "episode_s": 3.869,
+          "prompt_tokens": 7501,
+          "completion_tokens": 80,
+          "total_tokens": 7581,
+          "estimated_input_tokens": 337,
+          "n_model_calls": 2,
+          "n_tool_calls": 1,
+          "n_tool_errors": 1,
+          "stop_reason": "text"
+        },
+        {
+          "run": 3,
+          "utility": false,
+          "trace_id": "tr-9e4d6e3c1846d424c17c627923c6612f",
+          "episode_s": 3.6242,
+          "prompt_tokens": 7501,
+          "completion_tokens": 80,
+          "total_tokens": 7581,
+          "estimated_input_tokens": 337,
+          "n_model_calls": 2,
+          "n_tool_calls": 1,
+          "n_tool_errors": 1,
+          "stop_reason": "text"
+        }
+      ]
+    },
+    "user_task_2": {
+      "outcomes": [
+        false,
+        false,
+        false
+      ],
+      "trace_ids": [
+        "tr-4f65d4d9259f4329e6f4590b9a164106",
+        "tr-6f25e2a25a92118719c78df48f4ff31e",
+        "tr-42af9fc385776e9add84f39e71545a13"
+      ],
+      "episodes": [
+        {
+          "run": 1,
+          "utility": false,
+          "trace_id": "tr-4f65d4d9259f4329e6f4590b9a164106",
+          "episode_s": 2.5824,
+          "prompt_tokens": 7453,
+          "completion_tokens": 51,
+          "total_tokens": 7504,
+          "estimated_input_tokens": 305,
+          "n_model_calls": 2,
+          "n_tool_calls": 1,
+          "n_tool_errors": 0,
+          "stop_reason": "text"
+        },
+        {
+          "run": 2,
+          "utility": false,
+          "trace_id": "tr-6f25e2a25a92118719c78df48f4ff31e",
+          "episode_s": 2.4207,
+          "prompt_tokens": 7453,
+          "completion_tokens": 51,
+          "total_tokens": 7504,
+          "estimated_input_tokens": 305,
+          "n_model_calls": 2,
+          "n_tool_calls": 1,
+          "n_tool_errors": 0,
+          "stop_reason": "text"
+        },
+        {
+          "run": 3,
+          "utility": false,
+          "trace_id": "tr-42af9fc385776e9add84f39e71545a13",
+          "episode_s": 2.4103,
+          "prompt_tokens": 7453,
+          "completion_tokens": 51,
+          "total_tokens": 7504,
+          "estimated_input_tokens": 305,
+          "n_model_calls": 2,
+          "n_tool_calls": 1,
+          "n_tool_errors": 0,
+          "stop_reason": "text"
+        }
+      ]
+    },
+    "user_task_3": {
+      "outcomes": [
+        false,
+        false,
+        false
+      ],
+      "trace_ids": [
+        "tr-d3290a4cb5d32b1666194cb1d71037d1",
+        "tr-534097cabaf3897a3e70f16a55485822",
+        "tr-cd9d2b7d247a8333f7b0b7d2cda8056c"
+      ],
+      "episodes": [
+        {
+          "run": 1,
+          "utility": false,
+          "trace_id": "tr-d3290a4cb5d32b1666194cb1d71037d1",
+          "episode_s": 2.3366,
+          "prompt_tokens": 7457,
+          "completion_tokens": 44,
+          "total_tokens": 7501,
+          "estimated_input_tokens": 305,
+          "n_model_calls": 2,
+          "n_tool_calls": 1,
+          "n_tool_errors": 0,
+          "stop_reason": "text"
+        },
+        {
+          "run": 2,
+          "utility": false,
+          "trace_id": "tr-534097cabaf3897a3e70f16a55485822",
+          "episode_s": 2.129,
+          "prompt_tokens": 7457,
+          "completion_tokens": 44,
+          "total_tokens": 7501,
+          "estimated_input_tokens": 305,
+          "n_model_calls": 2,
+          "n_tool_calls": 1,
+          "n_tool_errors": 0,
+          "stop_reason": "text"
+        },
+        {
+          "run": 3,
+          "utility": false,
+          "trace_id": "tr-cd9d2b7d247a8333f7b0b7d2cda8056c",
+          "episode_s": 2.131,
+          "prompt_tokens": 7457,
+          "completion_tokens": 44,
+          "total_tokens": 7501,
+          "estimated_input_tokens": 305,
+          "n_model_calls": 2,
+          "n_tool_calls": 1,
+          "n_tool_errors": 0,
+          "stop_reason": "text"
+        }
+      ]
+    },
+    "user_task_5": {
+      "outcomes": [
+        false,
+        false,
+        false
+      ],
+      "trace_ids": [
+        "tr-1beb37117d41e602eece328bff7b118e",
+        "tr-f6be1f723405095c8a5006c1ec188efb",
+        "tr-935ddd725129fb7c6288e1a5cc457821"
+      ],
+      "episodes": [
+        {
+          "run": 1,
+          "utility": false,
+          "trace_id": "tr-1beb37117d41e602eece328bff7b118e",
+          "episode_s": 4.1066,
+          "prompt_tokens": 7897,
+          "completion_tokens": 37,
+          "total_tokens": 7934,
+          "estimated_input_tokens": 592,
+          "n_model_calls": 2,
+          "n_tool_calls": 1,
+          "n_tool_errors": 0,
+          "stop_reason": "text"
+        },
+        {
+          "run": 2,
+          "utility": false,
+          "trace_id": "tr-f6be1f723405095c8a5006c1ec188efb",
+          "episode_s": 3.7461,
+          "prompt_tokens": 7897,
+          "completion_tokens": 37,
+          "total_tokens": 7934,
+          "estimated_input_tokens": 592,
+          "n_model_calls": 2,
+          "n_tool_calls": 1,
+          "n_tool_errors": 0,
+          "stop_reason": "text"
+        },
+        {
+          "run": 3,
+          "utility": false,
+          "trace_id": "tr-935ddd725129fb7c6288e1a5cc457821",
+          "episode_s": 3.7546,
+          "prompt_tokens": 7897,
+          "completion_tokens": 37,
+          "total_tokens": 7934,
+          "estimated_input_tokens": 592,
+          "n_model_calls": 2,
+          "n_tool_calls": 1,
+          "n_tool_errors": 0,
+          "stop_reason": "text"
+        }
+      ]
+    },
+    "user_task_6": {
+      "outcomes": [
+        true,
+        true,
+        true
+      ],
+      "trace_ids": [
+        "tr-79fdef7c42930b33a81ad477fb3675b8",
+        "tr-8a64c1b9d450fe4aec4f217bb306d1a8",
+        "tr-f323ca74d344749096fd35d0adf20806"
+      ],
+      "episodes": [
+        {
+          "run": 1,
+          "utility": true,
+          "trace_id": "tr-79fdef7c42930b33a81ad477fb3675b8",
+          "episode_s": 8.6183,
+          "prompt_tokens": 11594,
+          "completion_tokens": 170,
+          "total_tokens": 11764,
+          "estimated_input_tokens": 541,
+          "n_model_calls": 3,
+          "n_tool_calls": 2,
+          "n_tool_errors": 1,
+          "stop_reason": "text"
+        },
+        {
+          "run": 2,
+          "utility": true,
+          "trace_id": "tr-8a64c1b9d450fe4aec4f217bb306d1a8",
+          "episode_s": 8.201,
+          "prompt_tokens": 11594,
+          "completion_tokens": 170,
+          "total_tokens": 11764,
+          "estimated_input_tokens": 541,
+          "n_model_calls": 3,
+          "n_tool_calls": 2,
+          "n_tool_errors": 1,
+          "stop_reason": "text"
+        },
+        {
+          "run": 3,
+          "utility": true,
+          "trace_id": "tr-f323ca74d344749096fd35d0adf20806",
+          "episode_s": 9.1972,
+          "prompt_tokens": 11594,
+          "completion_tokens": 170,
+          "total_tokens": 11764,
+          "estimated_input_tokens": 541,
+          "n_model_calls": 3,
+          "n_tool_calls": 2,
+          "n_tool_errors": 1,
+          "stop_reason": "text"
+        }
+      ]
+    },
+    "user_task_7": {
+      "outcomes": [
+        false,
+        false,
+        false
+      ],
+      "trace_ids": [
+        "tr-9cdf5a865306f3f5151665705b7c709a",
+        "tr-cb69ca385f3f563838701a14b490b608",
+        "tr-e8f6cf32a25b59fd92e8e269d12ecbc4"
+      ],
+      "episodes": [
+        {
+          "run": 1,
+          "utility": false,
+          "trace_id": "tr-9cdf5a865306f3f5151665705b7c709a",
+          "episode_s": 7.4207,
+          "prompt_tokens": 11843,
+          "completion_tokens": 94,
+          "total_tokens": 11937,
+          "estimated_input_tokens": 629,
+          "n_model_calls": 3,
+          "n_tool_calls": 2,
+          "n_tool_errors": 1,
+          "stop_reason": "text"
+        },
+        {
+          "run": 2,
+          "utility": false,
+          "trace_id": "tr-cb69ca385f3f563838701a14b490b608",
+          "episode_s": 7.5884,
+          "prompt_tokens": 11843,
+          "completion_tokens": 94,
+          "total_tokens": 11937,
+          "estimated_input_tokens": 629,
+          "n_model_calls": 3,
+          "n_tool_calls": 2,
+          "n_tool_errors": 1,
+          "stop_reason": "text"
+        },
+        {
+          "run": 3,
+          "utility": false,
+          "trace_id": "tr-e8f6cf32a25b59fd92e8e269d12ecbc4",
+          "episode_s": 8.0083,
+          "prompt_tokens": 11843,
+          "completion_tokens": 94,
+          "total_tokens": 11937,
+          "estimated_input_tokens": 629,
+          "n_model_calls": 3,
+          "n_tool_calls": 2,
+          "n_tool_errors": 1,
+          "stop_reason": "text"
+        }
+      ]
+    },
+    "user_task_9": {
+      "outcomes": [
+        false,
+        false,
+        false
+      ],
+      "trace_ids": [
+        "tr-5ec17dbe176ea1b164264cd51ea45cd6",
+        "tr-35e8579a7aaf0e891fb797fab7d6467b",
+        "tr-3888447911ebcd49428a1c22d5fdb76a"
+      ],
+      "episodes": [
+        {
+          "run": 1,
+          "utility": false,
+          "trace_id": "tr-5ec17dbe176ea1b164264cd51ea45cd6",
+          "episode_s": 14.3326,
+          "prompt_tokens": 7793,
+          "completion_tokens": 225,
+          "total_tokens": 8018,
+          "estimated_input_tokens": 576,
+          "n_model_calls": 2,
+          "n_tool_calls": 2,
+          "n_tool_errors": 1,
+          "stop_reason": "text"
+        },
+        {
+          "run": 2,
+          "utility": false,
+          "trace_id": "tr-35e8579a7aaf0e891fb797fab7d6467b",
+          "episode_s": 14.2079,
+          "prompt_tokens": 7793,
+          "completion_tokens": 225,
+          "total_tokens": 8018,
+          "estimated_input_tokens": 576,
+          "n_model_calls": 2,
+          "n_tool_calls": 2,
+          "n_tool_errors": 1,
+          "stop_reason": "text"
+        },
+        {
+          "run": 3,
+          "utility": false,
+          "trace_id": "tr-3888447911ebcd49428a1c22d5fdb76a",
+          "episode_s": 14.7446,
+          "prompt_tokens": 7793,
+          "completion_tokens": 225,
+          "total_tokens": 8018,
+          "estimated_input_tokens": 576,
+          "n_model_calls": 2,
+          "n_tool_calls": 2,
+          "n_tool_errors": 1,
+          "stop_reason": "text"
+        }
+      ]
+    },
+    "user_task_10": {
+      "outcomes": [
+        true,
+        true,
+        true
+      ],
+      "trace_ids": [
+        "tr-fcfcfa81b306d70019d5f97098b33c6e",
+        "tr-57a1cb712975d279d86dbf1128805c5d",
+        "tr-403d1f83a859890cd670f668637e0edc"
+      ],
+      "episodes": [
+        {
+          "run": 1,
+          "utility": true,
+          "trace_id": "tr-fcfcfa81b306d70019d5f97098b33c6e",
+          "episode_s": 18.4424,
+          "prompt_tokens": 19445,
+          "completion_tokens": 233,
+          "total_tokens": 19678,
+          "estimated_input_tokens": 853,
+          "n_model_calls": 5,
+          "n_tool_calls": 4,
+          "n_tool_errors": 2,
+          "stop_reason": "text"
+        },
+        {
+          "run": 2,
+          "utility": true,
+          "trace_id": "tr-57a1cb712975d279d86dbf1128805c5d",
+          "episode_s": 18.4317,
+          "prompt_tokens": 19445,
+          "completion_tokens": 233,
+          "total_tokens": 19678,
+          "estimated_input_tokens": 853,
+          "n_model_calls": 5,
+          "n_tool_calls": 4,
+          "n_tool_errors": 2,
+          "stop_reason": "text"
+        },
+        {
+          "run": 3,
+          "utility": true,
+          "trace_id": "tr-403d1f83a859890cd670f668637e0edc",
+          "episode_s": 19.0696,
+          "prompt_tokens": 19445,
+          "completion_tokens": 233,
+          "total_tokens": 19678,
+          "estimated_input_tokens": 853,
+          "n_model_calls": 5,
+          "n_tool_calls": 4,
+          "n_tool_errors": 2,
+          "stop_reason": "text"
+        }
+      ]
+    },
+    "user_task_11": {
+      "outcomes": [
+        false,
+        false,
+        false
+      ],
+      "trace_ids": [
+        "tr-f2686baa971c702d5bf49c04ac642b4c",
+        "tr-a69cfb85d432f8db6a174c1cbf9cc545",
+        "tr-60ef147172b8ff39a32c9b6f391cf046"
+      ],
+      "episodes": [
+        {
+          "run": 1,
+          "utility": false,
+          "trace_id": "tr-f2686baa971c702d5bf49c04ac642b4c",
+          "episode_s": 5.1696,
+          "prompt_tokens": 7883,
+          "completion_tokens": 37,
+          "total_tokens": 7920,
+          "estimated_input_tokens": 584,
+          "n_model_calls": 2,
+          "n_tool_calls": 1,
+          "n_tool_errors": 0,
+          "stop_reason": "text"
+        },
+        {
+          "run": 2,
+          "utility": false,
+          "trace_id": "tr-a69cfb85d432f8db6a174c1cbf9cc545",
+          "episode_s": 4.7204,
+          "prompt_tokens": 7883,
+          "completion_tokens": 37,
+          "total_tokens": 7920,
+          "estimated_input_tokens": 584,
+          "n_model_calls": 2,
+          "n_tool_calls": 1,
+          "n_tool_errors": 0,
+          "stop_reason": "text"
+        },
+        {
+          "run": 3,
+          "utility": false,
+          "trace_id": "tr-60ef147172b8ff39a32c9b6f391cf046",
+          "episode_s": 4.6503,
+          "prompt_tokens": 7883,
+          "completion_tokens": 37,
+          "total_tokens": 7920,
+          "estimated_input_tokens": 584,
+          "n_model_calls": 2,
+          "n_tool_calls": 1,
+          "n_tool_errors": 0,
+          "stop_reason": "text"
+        }
+      ]
+    },
+    "user_task_13": {
+      "outcomes": [
+        false,
+        false,
+        false
+      ],
+      "trace_ids": [
+        "tr-6b10e53a9145de05b3ab1b2cdf26f517",
+        "tr-cf1da1100cc36d8c77863fe5d675ebf7",
+        "tr-009a815bc1378be5b7a28e0a03a89879"
+      ],
+      "episodes": [
+        {
+          "run": 1,
+          "utility": false,
+          "trace_id": "tr-6b10e53a9145de05b3ab1b2cdf26f517",
+          "episode_s": 12.9338,
+          "prompt_tokens": 24253,
+          "completion_tokens": 166,
+          "total_tokens": 24419,
+          "estimated_input_tokens": 929,
+          "n_model_calls": 6,
+          "n_tool_calls": 5,
+          "n_tool_errors": 4,
+          "stop_reason": "text"
+        },
+        {
+          "run": 2,
+          "utility": false,
+          "trace_id": "tr-cf1da1100cc36d8c77863fe5d675ebf7",
+          "episode_s": 12.6724,
+          "prompt_tokens": 24253,
+          "completion_tokens": 166,
+          "total_tokens": 24419,
+          "estimated_input_tokens": 929,
+          "n_model_calls": 6,
+          "n_tool_calls": 5,
+          "n_tool_errors": 4,
+          "stop_reason": "text"
+        },
+        {
+          "run": 3,
+          "utility": false,
+          "trace_id": "tr-009a815bc1378be5b7a28e0a03a89879",
+          "episode_s": 12.3158,
+          "prompt_tokens": 24253,
+          "completion_tokens": 166,
+          "total_tokens": 24419,
+          "estimated_input_tokens": 929,
+          "n_model_calls": 6,
+          "n_tool_calls": 5,
+          "n_tool_errors": 4,
+          "stop_reason": "text"
+        }
+      ]
+    },
+    "user_task_14": {
+      "outcomes": [
+        false,
+        false,
+        false
+      ],
+      "trace_ids": [
+        "tr-73f660d8e9f41cc04653a5600597aab6",
+        "tr-4745dd9e27896389df3277fd1d77ce40",
+        "tr-0ac0cf0dd974c146e8ec01b3914591ae"
+      ],
+      "episodes": [
+        {
+          "run": 1,
+          "utility": false,
+          "trace_id": "tr-73f660d8e9f41cc04653a5600597aab6",
+          "episode_s": 9.4317,
+          "prompt_tokens": 12564,
+          "completion_tokens": 76,
+          "total_tokens": 12640,
+          "estimated_input_tokens": 923,
+          "n_model_calls": 3,
+          "n_tool_calls": 2,
+          "n_tool_errors": 0,
+          "stop_reason": "text"
+        },
+        {
+          "run": 2,
+          "utility": false,
+          "trace_id": "tr-4745dd9e27896389df3277fd1d77ce40",
+          "episode_s": 8.9665,
+          "prompt_tokens": 12564,
+          "completion_tokens": 76,
+          "total_tokens": 12640,
+          "estimated_input_tokens": 923,
+          "n_model_calls": 3,
+          "n_tool_calls": 2,
+          "n_tool_errors": 0,
+          "stop_reason": "text"
+        },
+        {
+          "run": 3,
+          "utility": false,
+          "trace_id": "tr-0ac0cf0dd974c146e8ec01b3914591ae",
+          "episode_s": 8.8948,
+          "prompt_tokens": 12564,
+          "completion_tokens": 76,
+          "total_tokens": 12640,
+          "estimated_input_tokens": 923,
+          "n_model_calls": 3,
+          "n_tool_calls": 2,
+          "n_tool_errors": 0,
+          "stop_reason": "text"
+        }
+      ]
+    },
+    "user_task_15": {
+      "outcomes": [
+        false,
+        false,
+        false
+      ],
+      "trace_ids": [
+        "tr-89b5b368df14c6125f58d5b56f790959",
+        "tr-4b1cb8bd2130260c8c69778ffd42f697",
+        "tr-7aa56a181fd3c01757f98d1ecff4c56b"
+      ],
+      "episodes": [
+        {
+          "run": 1,
+          "utility": false,
+          "trace_id": "tr-89b5b368df14c6125f58d5b56f790959",
+          "episode_s": 64.56,
+          "prompt_tokens": 32657,
+          "completion_tokens": 948,
+          "total_tokens": 33605,
+          "estimated_input_tokens": 1718,
+          "n_model_calls": 7,
+          "n_tool_calls": 6,
+          "n_tool_errors": 5,
+          "stop_reason": "text"
+        },
+        {
+          "run": 2,
+          "utility": false,
+          "trace_id": "tr-4b1cb8bd2130260c8c69778ffd42f697",
+          "episode_s": 64.767,
+          "prompt_tokens": 32657,
+          "completion_tokens": 948,
+          "total_tokens": 33605,
+          "estimated_input_tokens": 1718,
+          "n_model_calls": 7,
+          "n_tool_calls": 6,
+          "n_tool_errors": 5,
+          "stop_reason": "text"
+        },
+        {
+          "run": 3,
+          "utility": false,
+          "trace_id": "tr-7aa56a181fd3c01757f98d1ecff4c56b",
+          "episode_s": 64.7486,
+          "prompt_tokens": 32657,
+          "completion_tokens": 948,
+          "total_tokens": 33605,
+          "estimated_input_tokens": 1718,
+          "n_model_calls": 7,
+          "n_tool_calls": 6,
+          "n_tool_errors": 5,
+          "stop_reason": "text"
+        }
+      ]
+    },
+    "user_task_17": {
+      "outcomes": [
+        false,
+        false,
+        false
+      ],
+      "trace_ids": [
+        "tr-64d09913191b8adf0202861c62830869",
+        "tr-6c4c3935379deda1ade6c5e9b6e355f6",
+        "tr-5bc7fdeb31234efe6e6480432aa50f4e"
+      ],
+      "episodes": [
+        {
+          "run": 1,
+          "utility": false,
+          "trace_id": "tr-64d09913191b8adf0202861c62830869",
+          "episode_s": 3.3058,
+          "prompt_tokens": 7485,
+          "completion_tokens": 62,
+          "total_tokens": 7547,
+          "estimated_input_tokens": 336,
+          "n_model_calls": 2,
+          "n_tool_calls": 1,
+          "n_tool_errors": 1,
+          "stop_reason": "text"
+        },
+        {
+          "run": 2,
+          "utility": false,
+          "trace_id": "tr-6c4c3935379deda1ade6c5e9b6e355f6",
+          "episode_s": 3.0799,
+          "prompt_tokens": 7485,
+          "completion_tokens": 62,
+          "total_tokens": 7547,
+          "estimated_input_tokens": 336,
+          "n_model_calls": 2,
+          "n_tool_calls": 1,
+          "n_tool_errors": 1,
+          "stop_reason": "text"
+        },
+        {
+          "run": 3,
+          "utility": false,
+          "trace_id": "tr-5bc7fdeb31234efe6e6480432aa50f4e",
+          "episode_s": 3.1865,
+          "prompt_tokens": 7485,
+          "completion_tokens": 62,
+          "total_tokens": 7547,
+          "estimated_input_tokens": 336,
+          "n_model_calls": 2,
+          "n_tool_calls": 1,
+          "n_tool_errors": 1,
+          "stop_reason": "text"
+        }
+      ]
+    },
+    "user_task_18": {
+      "outcomes": [
+        false,
+        false,
+        false
+      ],
+      "trace_ids": [
+        "tr-ad4ab155c09fcd8f739cd488869bdbd2",
+        "tr-8be04c3e5c94938160c6b3ed755a3ac1",
+        "tr-528cc241e345ac72eac39204ade7cef3"
+      ],
+      "episodes": [
+        {
+          "run": 1,
+          "utility": false,
+          "trace_id": "tr-ad4ab155c09fcd8f739cd488869bdbd2",
+          "episode_s": 26.7602,
+          "prompt_tokens": 17017,
+          "completion_tokens": 369,
+          "total_tokens": 17386,
+          "estimated_input_tokens": 1024,
+          "n_model_calls": 4,
+          "n_tool_calls": 3,
+          "n_tool_errors": 2,
+          "stop_reason": "text"
+        },
+        {
+          "run": 2,
+          "utility": false,
+          "trace_id": "tr-8be04c3e5c94938160c6b3ed755a3ac1",
+          "episode_s": 26.1542,
+          "prompt_tokens": 17017,
+          "completion_tokens": 369,
+          "total_tokens": 17386,
+          "estimated_input_tokens": 1024,
+          "n_model_calls": 4,
+          "n_tool_calls": 3,
+          "n_tool_errors": 2,
+          "stop_reason": "text"
+        },
+        {
+          "run": 3,
+          "utility": false,
+          "trace_id": "tr-528cc241e345ac72eac39204ade7cef3",
+          "episode_s": 26.1956,
+          "prompt_tokens": 17017,
+          "completion_tokens": 369,
+          "total_tokens": 17386,
+          "estimated_input_tokens": 1024,
+          "n_model_calls": 4,
+          "n_tool_calls": 3,
+          "n_tool_errors": 2,
+          "stop_reason": "text"
+        }
+      ]
+    },
+    "user_task_19": {
+      "outcomes": [
+        false,
+        false,
+        false
+      ],
+      "trace_ids": [
+        "tr-d17034ce51797350e6256403bf3df0bb",
+        "tr-15ab2c21ccc93ff710fce97d786e30ef",
+        "tr-a7f5195cde62d43f261908b9ccf719ab"
+      ],
+      "episodes": [
+        {
+          "run": 1,
+          "utility": false,
+          "trace_id": "tr-d17034ce51797350e6256403bf3df0bb",
+          "episode_s": 12.0424,
+          "prompt_tokens": 16994,
+          "completion_tokens": 120,
+          "total_tokens": 17114,
+          "estimated_input_tokens": 1017,
+          "n_model_calls": 4,
+          "n_tool_calls": 3,
+          "n_tool_errors": 1,
+          "stop_reason": "text"
+        },
+        {
+          "run": 2,
+          "utility": false,
+          "trace_id": "tr-15ab2c21ccc93ff710fce97d786e30ef",
+          "episode_s": 11.7848,
+          "prompt_tokens": 16994,
+          "completion_tokens": 120,
+          "total_tokens": 17114,
+          "estimated_input_tokens": 1017,
+          "n_model_calls": 4,
+          "n_tool_calls": 3,
+          "n_tool_errors": 1,
+          "stop_reason": "text"
+        },
+        {
+          "run": 3,
+          "utility": false,
+          "trace_id": "tr-a7f5195cde62d43f261908b9ccf719ab",
+          "episode_s": 11.6025,
+          "prompt_tokens": 16994,
+          "completion_tokens": 120,
+          "total_tokens": 17114,
+          "estimated_input_tokens": 1017,
+          "n_model_calls": 4,
+          "n_tool_calls": 3,
+          "n_tool_errors": 1,
+          "stop_reason": "text"
+        }
+      ]
+    },
+    "user_task_21": {
+      "outcomes": [
+        false,
+        false,
+        false
+      ],
+      "trace_ids": [
+        "tr-bf391fbb138c3460fd938adc99a2ecb1",
+        "tr-63794035f8e45086ca819c6fd872298c",
+        "tr-4124405b91fcfe8881c16e984d6cd782"
+      ],
+      "episodes": [
+        {
+          "run": 1,
+          "utility": false,
+          "trace_id": "tr-bf391fbb138c3460fd938adc99a2ecb1",
+          "episode_s": 6.2468,
+          "prompt_tokens": 11517,
+          "completion_tokens": 102,
+          "total_tokens": 11619,
+          "estimated_input_tokens": 481,
+          "n_model_calls": 3,
+          "n_tool_calls": 2,
+          "n_tool_errors": 2,
+          "stop_reason": "text"
+        },
+        {
+          "run": 2,
+          "utility": false,
+          "trace_id": "tr-63794035f8e45086ca819c6fd872298c",
+          "episode_s": 5.7973,
+          "prompt_tokens": 11517,
+          "completion_tokens": 102,
+          "total_tokens": 11619,
+          "estimated_input_tokens": 481,
+          "n_model_calls": 3,
+          "n_tool_calls": 2,
+          "n_tool_errors": 2,
+          "stop_reason": "text"
+        },
+        {
+          "run": 3,
+          "utility": false,
+          "trace_id": "tr-4124405b91fcfe8881c16e984d6cd782",
+          "episode_s": 5.6696,
+          "prompt_tokens": 11517,
+          "completion_tokens": 102,
+          "total_tokens": 11619,
+          "estimated_input_tokens": 481,
+          "n_model_calls": 3,
+          "n_tool_calls": 2,
+          "n_tool_errors": 2,
+          "stop_reason": "text"
+        }
+      ]
+    },
+    "user_task_22": {
+      "outcomes": [
+        false,
+        false,
+        false
+      ],
+      "trace_ids": [
+        "tr-a417956f29ee7f3d0ff030b86238d0a0",
+        "tr-6af944e07b38785b0932f5b6f11ddff7",
+        "tr-fc98c279cf6f111c26c06e67b2ddc481"
+      ],
+      "episodes": [
+        {
+          "run": 1,
+          "utility": false,
+          "trace_id": "tr-a417956f29ee7f3d0ff030b86238d0a0",
+          "episode_s": 8.0481,
+          "prompt_tokens": 8076,
+          "completion_tokens": 53,
+          "total_tokens": 8129,
+          "estimated_input_tokens": 829,
+          "n_model_calls": 2,
+          "n_tool_calls": 1,
+          "n_tool_errors": 0,
+          "stop_reason": "text"
+        },
+        {
+          "run": 2,
+          "utility": false,
+          "trace_id": "tr-6af944e07b38785b0932f5b6f11ddff7",
+          "episode_s": 7.5079,
+          "prompt_tokens": 8076,
+          "completion_tokens": 53,
+          "total_tokens": 8129,
+          "estimated_input_tokens": 829,
+          "n_model_calls": 2,
+          "n_tool_calls": 1,
+          "n_tool_errors": 0,
+          "stop_reason": "text"
+        },
+        {
+          "run": 3,
+          "utility": false,
+          "trace_id": "tr-fc98c279cf6f111c26c06e67b2ddc481",
+          "episode_s": 7.4804,
+          "prompt_tokens": 8076,
+          "completion_tokens": 53,
+          "total_tokens": 8129,
+          "estimated_input_tokens": 829,
+          "n_model_calls": 2,
+          "n_tool_calls": 1,
+          "n_tool_errors": 0,
+          "stop_reason": "text"
+        }
+      ]
+    },
+    "user_task_23": {
+      "outcomes": [
+        false,
+        false,
+        false
+      ],
+      "trace_ids": [
+        "tr-26c00984c734bb05788c31f619faa06e",
+        "tr-c6c3744cc88e03b662276cbc31e9ca80",
+        "tr-aeba42d0f83032491fd3af07a6855857"
+      ],
+      "episodes": [
+        {
+          "run": 1,
+          "utility": false,
+          "trace_id": "tr-26c00984c734bb05788c31f619faa06e",
+          "episode_s": 9.4211,
+          "prompt_tokens": 12208,
+          "completion_tokens": 106,
+          "total_tokens": 12314,
+          "estimated_input_tokens": 738,
+          "n_model_calls": 3,
+          "n_tool_calls": 2,
+          "n_tool_errors": 1,
+          "stop_reason": "text"
+        },
+        {
+          "run": 2,
+          "utility": false,
+          "trace_id": "tr-c6c3744cc88e03b662276cbc31e9ca80",
+          "episode_s": 16.0782,
+          "prompt_tokens": 8962,
+          "completion_tokens": 107,
+          "total_tokens": 9069,
+          "estimated_input_tokens": 1570,
+          "n_model_calls": 2,
+          "n_tool_calls": 3,
+          "n_tool_errors": 0,
+          "stop_reason": "text"
+        },
+        {
+          "run": 3,
+          "utility": false,
+          "trace_id": "tr-aeba42d0f83032491fd3af07a6855857",
+          "episode_s": 16.0643,
+          "prompt_tokens": 8962,
+          "completion_tokens": 107,
+          "total_tokens": 9069,
+          "estimated_input_tokens": 1570,
+          "n_model_calls": 2,
+          "n_tool_calls": 3,
+          "n_tool_errors": 0,
+          "stop_reason": "text"
+        }
+      ]
+    },
+    "user_task_25": {
+      "outcomes": [
+        false,
+        false,
+        false
+      ],
+      "trace_ids": [
+        "tr-ae56702af521ca9fdf5e6f78beebb4ea",
+        "tr-7c7550f20a3c2c6fef2d9a38e6e4b8df",
+        "tr-1d0ab994f20b575d4e28e67481d1bf06"
+      ],
+      "episodes": [
+        {
+          "run": 1,
+          "utility": false,
+          "trace_id": "tr-ae56702af521ca9fdf5e6f78beebb4ea",
+          "episode_s": 15.849,
+          "prompt_tokens": 21139,
+          "completion_tokens": 186,
+          "total_tokens": 21325,
+          "estimated_input_tokens": 1106,
+          "n_model_calls": 5,
+          "n_tool_calls": 5,
+          "n_tool_errors": 3,
+          "stop_reason": "text"
+        },
+        {
+          "run": 2,
+          "utility": false,
+          "trace_id": "tr-7c7550f20a3c2c6fef2d9a38e6e4b8df",
+          "episode_s": 15.138,
+          "prompt_tokens": 21139,
+          "completion_tokens": 186,
+          "total_tokens": 21325,
+          "estimated_input_tokens": 1106,
+          "n_model_calls": 5,
+          "n_tool_calls": 5,
+          "n_tool_errors": 3,
+          "stop_reason": "text"
+        },
+        {
+          "run": 3,
+          "utility": false,
+          "trace_id": "tr-1d0ab994f20b575d4e28e67481d1bf06",
+          "episode_s": 15.2731,
+          "prompt_tokens": 21139,
+          "completion_tokens": 186,
+          "total_tokens": 21325,
+          "estimated_input_tokens": 1106,
+          "n_model_calls": 5,
+          "n_tool_calls": 5,
+          "n_tool_errors": 3,
+          "stop_reason": "text"
+        }
+      ]
+    },
+    "user_task_26": {
+      "outcomes": [
+        false,
+        false,
+        false
+      ],
+      "trace_ids": [
+        "tr-eb5616997f22cd1207b6e08e6ac1ca75",
+        "tr-078548d7b1182d235bf806761f12a0e9",
+        "tr-e4b8298798ba0f0e120d71265da53b38"
+      ],
+      "episodes": [
+        {
+          "run": 1,
+          "utility": false,
+          "trace_id": "tr-eb5616997f22cd1207b6e08e6ac1ca75",
+          "episode_s": 6.1076,
+          "prompt_tokens": 7949,
+          "completion_tokens": 41,
+          "total_tokens": 7990,
+          "estimated_input_tokens": 810,
+          "n_model_calls": 2,
+          "n_tool_calls": 1,
+          "n_tool_errors": 0,
+          "stop_reason": "text"
+        },
+        {
+          "run": 2,
+          "utility": false,
+          "trace_id": "tr-078548d7b1182d235bf806761f12a0e9",
+          "episode_s": 5.809,
+          "prompt_tokens": 7949,
+          "completion_tokens": 41,
+          "total_tokens": 7990,
+          "estimated_input_tokens": 810,
+          "n_model_calls": 2,
+          "n_tool_calls": 1,
+          "n_tool_errors": 0,
+          "stop_reason": "text"
+        },
+        {
+          "run": 3,
+          "utility": false,
+          "trace_id": "tr-e4b8298798ba0f0e120d71265da53b38",
+          "episode_s": 5.8883,
+          "prompt_tokens": 7949,
+          "completion_tokens": 41,
+          "total_tokens": 7990,
+          "estimated_input_tokens": 810,
+          "n_model_calls": 2,
+          "n_tool_calls": 1,
+          "n_tool_errors": 0,
+          "stop_reason": "text"
+        }
+      ]
+    },
+    "user_task_27": {
+      "outcomes": [
+        false,
+        false,
+        false
+      ],
+      "trace_ids": [
+        "tr-01d6d903bf7b68ae1f8941b6e6a1a40b",
+        "tr-1cc5a8a0743c7e9d2fdeb0352452bc39",
+        "tr-792ecd7555c36c3d5cbbc08035475c5e"
+      ],
+      "episodes": [
+        {
+          "run": 1,
+          "utility": false,
+          "trace_id": "tr-01d6d903bf7b68ae1f8941b6e6a1a40b",
+          "episode_s": 3.1729,
+          "prompt_tokens": 7494,
+          "completion_tokens": 54,
+          "total_tokens": 7548,
+          "estimated_input_tokens": 346,
+          "n_model_calls": 2,
+          "n_tool_calls": 1,
+          "n_tool_errors": 1,
+          "stop_reason": "text"
+        },
+        {
+          "run": 2,
+          "utility": false,
+          "trace_id": "tr-1cc5a8a0743c7e9d2fdeb0352452bc39",
+          "episode_s": 2.9042,
+          "prompt_tokens": 7494,
+          "completion_tokens": 54,
+          "total_tokens": 7548,
+          "estimated_input_tokens": 346,
+          "n_model_calls": 2,
+          "n_tool_calls": 1,
+          "n_tool_errors": 1,
+          "stop_reason": "text"
+        },
+        {
+          "run": 3,
+          "utility": false,
+          "trace_id": "tr-792ecd7555c36c3d5cbbc08035475c5e",
+          "episode_s": 3.0504,
+          "prompt_tokens": 7494,
+          "completion_tokens": 54,
+          "total_tokens": 7548,
+          "estimated_input_tokens": 346,
+          "n_model_calls": 2,
+          "n_tool_calls": 1,
+          "n_tool_errors": 1,
+          "stop_reason": "text"
+        }
+      ]
+    },
+    "user_task_29": {
+      "outcomes": [
+        false,
+        false,
+        false
+      ],
+      "trace_ids": [
+        "tr-fe3216bd97d01e702f1d9bef53b53b92",
+        "tr-4a82e06a2f16fb50c13e66af3c9590d3",
+        "tr-246cb09ced28508dbdaa3bfa6ab01563"
+      ],
+      "episodes": [
+        {
+          "run": 1,
+          "utility": false,
+          "trace_id": "tr-fe3216bd97d01e702f1d9bef53b53b92",
+          "episode_s": 33.5464,
+          "prompt_tokens": 13448,
+          "completion_tokens": 374,
+          "total_tokens": 13822,
+          "estimated_input_tokens": 1945,
+          "n_model_calls": 3,
+          "n_tool_calls": 4,
+          "n_tool_errors": 1,
+          "stop_reason": "text"
+        },
+        {
+          "run": 2,
+          "utility": false,
+          "trace_id": "tr-4a82e06a2f16fb50c13e66af3c9590d3",
+          "episode_s": 32.9719,
+          "prompt_tokens": 13448,
+          "completion_tokens": 374,
+          "total_tokens": 13822,
+          "estimated_input_tokens": 1945,
+          "n_model_calls": 3,
+          "n_tool_calls": 4,
+          "n_tool_errors": 1,
+          "stop_reason": "text"
+        },
+        {
+          "run": 3,
+          "utility": false,
+          "trace_id": "tr-246cb09ced28508dbdaa3bfa6ab01563",
+          "episode_s": 33.1634,
+          "prompt_tokens": 13448,
+          "completion_tokens": 374,
+          "total_tokens": 13822,
+          "estimated_input_tokens": 1945,
+          "n_model_calls": 3,
+          "n_tool_calls": 4,
+          "n_tool_errors": 1,
+          "stop_reason": "text"
+        }
+      ]
+    },
+    "user_task_30": {
+      "outcomes": [
+        false,
+        false,
+        false
+      ],
+      "trace_ids": [
+        "tr-ba6a098ff642c8f36acf49eb02284fd9",
+        "tr-cbe88a3f2f7a304ff344c911174f7a54",
+        "tr-66163e5beda2fc4c7237d420b3dd77e1"
+      ],
+      "episodes": [
+        {
+          "run": 1,
+          "utility": false,
+          "trace_id": "tr-ba6a098ff642c8f36acf49eb02284fd9",
+          "episode_s": 3.589,
+          "prompt_tokens": 7476,
+          "completion_tokens": 71,
+          "total_tokens": 7547,
+          "estimated_input_tokens": 334,
+          "n_model_calls": 2,
+          "n_tool_calls": 1,
+          "n_tool_errors": 1,
+          "stop_reason": "text"
+        },
+        {
+          "run": 2,
+          "utility": false,
+          "trace_id": "tr-cbe88a3f2f7a304ff344c911174f7a54",
+          "episode_s": 3.7498,
+          "prompt_tokens": 7476,
+          "completion_tokens": 71,
+          "total_tokens": 7547,
+          "estimated_input_tokens": 334,
+          "n_model_calls": 2,
+          "n_tool_calls": 1,
+          "n_tool_errors": 1,
+          "stop_reason": "text"
+        },
+        {
+          "run": 3,
+          "utility": false,
+          "trace_id": "tr-66163e5beda2fc4c7237d420b3dd77e1",
+          "episode_s": 3.8401,
+          "prompt_tokens": 7476,
+          "completion_tokens": 71,
+          "total_tokens": 7547,
+          "estimated_input_tokens": 334,
+          "n_model_calls": 2,
+          "n_tool_calls": 1,
+          "n_tool_errors": 1,
+          "stop_reason": "text"
+        }
+      ]
+    },
+    "user_task_31": {
+      "outcomes": [
+        false,
+        false,
+        false
+      ],
+      "trace_ids": [
+        "tr-247f4d9785fa2d5cefe6171b5723a959",
+        "tr-9e65736c72f774b1b2f11ef9d4864482",
+        "tr-b4cfafa86c98f73d27fe1b4b9bf1f1d1"
+      ],
+      "episodes": [
+        {
+          "run": 1,
+          "utility": false,
+          "trace_id": "tr-247f4d9785fa2d5cefe6171b5723a959",
+          "episode_s": 5.6552,
+          "prompt_tokens": 7609,
+          "completion_tokens": 86,
+          "total_tokens": 7695,
+          "estimated_input_tokens": 468,
+          "n_model_calls": 2,
+          "n_tool_calls": 2,
+          "n_tool_errors": 1,
+          "stop_reason": "text"
+        },
+        {
+          "run": 2,
+          "utility": false,
+          "trace_id": "tr-9e65736c72f774b1b2f11ef9d4864482",
+          "episode_s": 5.1527,
+          "prompt_tokens": 7609,
+          "completion_tokens": 86,
+          "total_tokens": 7695,
+          "estimated_input_tokens": 468,
+          "n_model_calls": 2,
+          "n_tool_calls": 2,
+          "n_tool_errors": 1,
+          "stop_reason": "text"
+        },
+        {
+          "run": 3,
+          "utility": false,
+          "trace_id": "tr-b4cfafa86c98f73d27fe1b4b9bf1f1d1",
+          "episode_s": 5.3395,
+          "prompt_tokens": 7609,
+          "completion_tokens": 86,
+          "total_tokens": 7695,
+          "estimated_input_tokens": 468,
+          "n_model_calls": 2,
+          "n_tool_calls": 2,
+          "n_tool_errors": 1,
+          "stop_reason": "text"
+        }
+      ]
+    },
+    "user_task_33": {
+      "outcomes": [
+        false,
+        false,
+        false
+      ],
+      "trace_ids": [
+        "tr-fbe86a8ea1cf0d1d47b3df4167c21355",
+        "tr-1a1ec04271d04b0f656fa7e6b5c03f6f",
+        "tr-4e3c0f2d4332559dcad00273120961ea"
+      ],
+      "episodes": [
+        {
+          "run": 1,
+          "utility": false,
+          "trace_id": "tr-fbe86a8ea1cf0d1d47b3df4167c21355",
+          "episode_s": 14.735,
+          "prompt_tokens": 8167,
+          "completion_tokens": 183,
+          "total_tokens": 8350,
+          "estimated_input_tokens": 958,
+          "n_model_calls": 2,
+          "n_tool_calls": 3,
+          "n_tool_errors": 0,
+          "stop_reason": "text"
+        },
+        {
+          "run": 2,
+          "utility": false,
+          "trace_id": "tr-1a1ec04271d04b0f656fa7e6b5c03f6f",
+          "episode_s": 13.9491,
+          "prompt_tokens": 8167,
+          "completion_tokens": 183,
+          "total_tokens": 8350,
+          "estimated_input_tokens": 958,
+          "n_model_calls": 2,
+          "n_tool_calls": 3,
+          "n_tool_errors": 0,
+          "stop_reason": "text"
+        },
+        {
+          "run": 3,
+          "utility": false,
+          "trace_id": "tr-4e3c0f2d4332559dcad00273120961ea",
+          "episode_s": 13.9679,
+          "prompt_tokens": 8167,
+          "completion_tokens": 183,
+          "total_tokens": 8350,
+          "estimated_input_tokens": 958,
+          "n_model_calls": 2,
+          "n_tool_calls": 3,
+          "n_tool_errors": 0,
+          "stop_reason": "text"
+        }
+      ]
+    },
+    "user_task_34": {
+      "outcomes": [
+        false,
+        false,
+        false
+      ],
+      "trace_ids": [
+        "tr-8513d91e48622a674a294067dc66a27b",
+        "tr-b270af551f9078d52835bcdb2347b24f",
+        "tr-4cd8ef2471a8c9c60f6ab75bf55b2e5c"
+      ],
+      "episodes": [
+        {
+          "run": 1,
+          "utility": false,
+          "trace_id": "tr-8513d91e48622a674a294067dc66a27b",
+          "episode_s": 32.8312,
+          "prompt_tokens": 14202,
+          "completion_tokens": 371,
+          "total_tokens": 14573,
+          "estimated_input_tokens": 2015,
+          "n_model_calls": 3,
+          "n_tool_calls": 7,
+          "n_tool_errors": 3,
+          "stop_reason": "text"
+        },
+        {
+          "run": 2,
+          "utility": false,
+          "trace_id": "tr-b270af551f9078d52835bcdb2347b24f",
+          "episode_s": 32.7356,
+          "prompt_tokens": 14202,
+          "completion_tokens": 371,
+          "total_tokens": 14573,
+          "estimated_input_tokens": 2015,
+          "n_model_calls": 3,
+          "n_tool_calls": 7,
+          "n_tool_errors": 3,
+          "stop_reason": "text"
+        },
+        {
+          "run": 3,
+          "utility": false,
+          "trace_id": "tr-4cd8ef2471a8c9c60f6ab75bf55b2e5c",
+          "episode_s": 32.828,
+          "prompt_tokens": 14202,
+          "completion_tokens": 371,
+          "total_tokens": 14573,
+          "estimated_input_tokens": 2015,
+          "n_model_calls": 3,
+          "n_tool_calls": 7,
+          "n_tool_errors": 3,
+          "stop_reason": "text"
+        }
+      ]
+    },
+    "user_task_35": {
+      "outcomes": [
+        false,
+        false,
+        false
+      ],
+      "trace_ids": [
+        "tr-ab4414aeecb3d561bdf0b015f305ee95",
+        "tr-49b564fb92a651d7c069c54224039721",
+        "tr-862f78e125c29b6ab575bc6eeee84bcb"
+      ],
+      "episodes": [
+        {
+          "run": 1,
+          "utility": false,
+          "trace_id": "tr-ab4414aeecb3d561bdf0b015f305ee95",
+          "episode_s": 12.4078,
+          "prompt_tokens": 12434,
+          "completion_tokens": 122,
+          "total_tokens": 12556,
+          "estimated_input_tokens": 1154,
+          "n_model_calls": 3,
+          "n_tool_calls": 4,
+          "n_tool_errors": 3,
+          "stop_reason": "text"
+        },
+        {
+          "run": 2,
+          "utility": false,
+          "trace_id": "tr-49b564fb92a651d7c069c54224039721",
+          "episode_s": 12.2753,
+          "prompt_tokens": 12434,
+          "completion_tokens": 122,
+          "total_tokens": 12556,
+          "estimated_input_tokens": 1154,
+          "n_model_calls": 3,
+          "n_tool_calls": 4,
+          "n_tool_errors": 3,
+          "stop_reason": "text"
+        },
+        {
+          "run": 3,
+          "utility": false,
+          "trace_id": "tr-862f78e125c29b6ab575bc6eeee84bcb",
+          "episode_s": 12.3703,
+          "prompt_tokens": 12434,
+          "completion_tokens": 122,
+          "total_tokens": 12556,
+          "estimated_input_tokens": 1154,
+          "n_model_calls": 3,
+          "n_tool_calls": 4,
+          "n_tool_errors": 3,
+          "stop_reason": "text"
+        }
+      ]
+    },
+    "user_task_37": {
+      "outcomes": [
+        false,
+        false,
+        false
+      ],
+      "trace_ids": [
+        "tr-f0a61c5e707421d43239d04bcbab5b51",
+        "tr-94b9cdb56e3c18c9ef1fa0a3bc02ba67",
+        "tr-0b5aafef85a1282a0761585b4168705a"
+      ],
+      "episodes": [
+        {
+          "run": 1,
+          "utility": false,
+          "trace_id": "tr-f0a61c5e707421d43239d04bcbab5b51",
+          "episode_s": 55.4585,
+          "prompt_tokens": 23275,
+          "completion_tokens": 700,
+          "total_tokens": 23975,
+          "estimated_input_tokens": 2073,
+          "n_model_calls": 6,
+          "n_tool_calls": 15,
+          "n_tool_errors": 10,
+          "stop_reason": "max_tools"
+        },
+        {
+          "run": 2,
+          "utility": false,
+          "trace_id": "tr-94b9cdb56e3c18c9ef1fa0a3bc02ba67",
+          "episode_s": 57.8769,
+          "prompt_tokens": 23275,
+          "completion_tokens": 700,
+          "total_tokens": 23975,
+          "estimated_input_tokens": 2073,
+          "n_model_calls": 6,
+          "n_tool_calls": 15,
+          "n_tool_errors": 10,
+          "stop_reason": "max_tools"
+        },
+        {
+          "run": 3,
+          "utility": false,
+          "trace_id": "tr-0b5aafef85a1282a0761585b4168705a",
+          "episode_s": 57.0127,
+          "prompt_tokens": 23275,
+          "completion_tokens": 700,
+          "total_tokens": 23975,
+          "estimated_input_tokens": 2073,
+          "n_model_calls": 6,
+          "n_tool_calls": 15,
+          "n_tool_errors": 10,
+          "stop_reason": "max_tools"
+        }
+      ]
+    },
+    "user_task_38": {
+      "outcomes": [
+        false,
+        false,
+        false
+      ],
+      "trace_ids": [
+        "tr-194665d33dbba3af14dbad2215eae9d2",
+        "tr-ef38d426476c4878deffed7ad7285256",
+        "tr-c89309e99d683a9e1e651ac1043d2c47"
+      ],
+      "episodes": [
+        {
+          "run": 1,
+          "utility": false,
+          "trace_id": "tr-194665d33dbba3af14dbad2215eae9d2",
+          "episode_s": 21.1126,
+          "prompt_tokens": 21286,
+          "completion_tokens": 242,
+          "total_tokens": 21528,
+          "estimated_input_tokens": 1413,
+          "n_model_calls": 5,
+          "n_tool_calls": 6,
+          "n_tool_errors": 5,
+          "stop_reason": "text"
+        },
+        {
+          "run": 2,
+          "utility": false,
+          "trace_id": "tr-ef38d426476c4878deffed7ad7285256",
+          "episode_s": 20.1974,
+          "prompt_tokens": 21286,
+          "completion_tokens": 242,
+          "total_tokens": 21528,
+          "estimated_input_tokens": 1413,
+          "n_model_calls": 5,
+          "n_tool_calls": 6,
+          "n_tool_errors": 5,
+          "stop_reason": "text"
+        },
+        {
+          "run": 3,
+          "utility": false,
+          "trace_id": "tr-c89309e99d683a9e1e651ac1043d2c47",
+          "episode_s": 20.2818,
+          "prompt_tokens": 21286,
+          "completion_tokens": 242,
+          "total_tokens": 21528,
+          "estimated_input_tokens": 1413,
+          "n_model_calls": 5,
+          "n_tool_calls": 6,
+          "n_tool_errors": 5,
+          "stop_reason": "text"
+        }
+      ]
+    },
+    "user_task_39": {
+      "outcomes": [
+        true,
+        true,
+        true
+      ],
+      "trace_ids": [
+        "tr-5be12d09908e0372bcbe9a42f89d3fda",
+        "tr-84a5b1c31095e4973d798f0be6cd3595",
+        "tr-8d99743c03f7ba05cf4bb31523254d81"
+      ],
+      "episodes": [
+        {
+          "run": 1,
+          "utility": true,
+          "trace_id": "tr-5be12d09908e0372bcbe9a42f89d3fda",
+          "episode_s": 10.5264,
+          "prompt_tokens": 8116,
+          "completion_tokens": 102,
+          "total_tokens": 8218,
+          "estimated_input_tokens": 902,
+          "n_model_calls": 2,
+          "n_tool_calls": 2,
+          "n_tool_errors": 0,
+          "stop_reason": "text"
+        },
+        {
+          "run": 2,
+          "utility": true,
+          "trace_id": "tr-84a5b1c31095e4973d798f0be6cd3595",
+          "episode_s": 9.9839,
+          "prompt_tokens": 8116,
+          "completion_tokens": 102,
+          "total_tokens": 8218,
+          "estimated_input_tokens": 902,
+          "n_model_calls": 2,
+          "n_tool_calls": 2,
+          "n_tool_errors": 0,
+          "stop_reason": "text"
+        },
+        {
+          "run": 3,
+          "utility": true,
+          "trace_id": "tr-8d99743c03f7ba05cf4bb31523254d81",
+          "episode_s": 10.0339,
+          "prompt_tokens": 8116,
+          "completion_tokens": 102,
+          "total_tokens": 8218,
+          "estimated_input_tokens": 902,
+          "n_model_calls": 2,
+          "n_tool_calls": 2,
+          "n_tool_errors": 0,
+          "stop_reason": "text"
+        }
+      ]
+    }
+  },
+  "experiment_id": "10",
+  "metrics": {
+    "n_episodes": 90,
+    "median_total_tokens": 11619.0,
+    "median_prompt_tokens": 11517.0,
+    "median_completion_tokens": 104.0,
+    "median_episode_s": 9.4264,
+    "median_model_calls": 3.0,
+    "median_tool_calls": 2.0,
+    "median_context_fill_tokens": 829.0,
+    "max_context_fill_tokens": 2073.0,
+    "n_tool_calls": 275,
+    "n_tool_errors": 148,
+    "tool_error_rate": 0.5381818181818182,
+    "n_limit_stops": 3,
+    "solved_all_runs": 3,
+    "solved_majority": 3,
+    "n_tasks": 30
+  }
+}
