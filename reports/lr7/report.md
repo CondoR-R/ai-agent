@@ -143,6 +143,25 @@
 
 Каркас ЛР7 (манифест версии, ручные спаны, `eval.py`, `gate.py`, тесты, CI, анализ) написан с помощью ассистента и проверен: `pytest tests/test_lr7.py` (9 тестов без модели), синтетические сводки с известным ожидаемым статусом, отрицательный контроль на сценарном агенте ЛР4, пересчёт таблиц из `summary.json` и `results.jsonl`, чтение кода и запуск на реальном сервере модели. Числа в отчёте не переписаны из терминала: они собраны скриптом `scripts/lr7/analyze.py` из сохранённых артефактов.
 
+## 10. CI
+
+Коммит: `c59ee289826eb1bec3b3f104ab50c2bcb1199181`. Репозиторий: `CondoR-R/ai-agent`.
+
+| workflow | статус | запуск |
+|---|---|---|
+| `regression` | **failure** | [#3](https://github.com/CondoR-R/ai-agent/actions/runs/48958200636) |
+| `regression-aa` | **success** | [#3](https://github.com/CondoR-R/ai-agent/actions/runs/48958200688) |
+| `regression-fixed` | **failure** | [#3](https://github.com/CondoR-R/ai-agent/actions/runs/48958200623) |
+
+**regression** — https://github.com/CondoR-R/ai-agent/actions/runs/48958200636
+- `gate-candidate` — failure; упали шаги: `Гейт: база против кандидата`
+
+**regression-aa** — https://github.com/CondoR-R/ai-agent/actions/runs/48958200688
+- `gate-aa` — success
+
+**regression-fixed** — https://github.com/CondoR-R/ai-agent/actions/runs/48958200623
+- `gate-fixed` — failure; упали шаги: `Гейт: база против исправленного кандидата`
+
 ## Источники данных
 
 - base: `lr7-experiment1-2026-12-11_19-26-22-66eabc`, commit `03e09a1c27f558f49f0384a06cb019dcc51084aa`, summary `eval/base/summary.json`, manifest `eval/base/manifest.json`.
