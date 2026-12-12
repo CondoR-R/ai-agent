@@ -619,6 +619,12 @@ def build() -> dict:
             first_divergence(base, versions["candidate"], task_id)
         )
 
+    aa_divergences = []
+    for task_id in gate_results["aa"]["lost"]:
+        aa_divergences.append(
+            first_divergence(base, versions["aa"], task_id)
+        )
+
     recovery = []
     for task_id in gate_results["candidate"]["lost"]:
         recovery.append(
@@ -714,6 +720,24 @@ def build() -> dict:
         ],
         align="lrrrr",
     )
+    if aa_divergences:
+        tables["aa_lost.md"] = table(
+            ["задача", "база", "A/A", "шаг", "тип", "объяснение"],
+            [
+                [
+                    item["task_id"],
+                    outcome_text(outcomes(summaries["base"], item["task_id"])),
+                    outcome_text(
+                        outcomes(summaries["aa"], item["task_id"])
+                    ),
+                    (item["divergence"] or {}).get("step", "—"),
+                    (item["divergence"] or {}).get("kind", "—"),
+                    (item["divergence"] or {}).get("explanation", "—"),
+                ]
+                for item in aa_divergences
+            ],
+            align="lllrrl",
+        )
     cost_rows = []
     for name in ("base", "aa", "candidate", "fixed"):
         metrics = gate.cost_metrics(summaries[name])
@@ -726,7 +750,8 @@ def build() -> dict:
                 fmt(metrics["median_episode_s"]),
                 fmt(metrics["median_model_calls"]),
                 fmt(metrics["median_tool_calls"]),
-                metrics["n_tool_errors"],
+                f"{metrics['n_tool_errors']} "
+                f"({fmt((metrics.get('tool_error_rate') or 0) * 100, 1)}%)",
                 metrics["n_limit_stops"],
                 fmt(metrics["max_context_fill_tokens"]),
             ]
@@ -740,7 +765,7 @@ def build() -> dict:
             "время, с",
             "вызовов модели",
             "вызовов инструментов",
-            "ошибки",
+            "ошибки (доля)",
             "лимиты",
             "макс. вход",
         ],
@@ -857,6 +882,16 @@ def write_report(analysis: dict, versions: dict) -> None:
         result = gates[name]
         return f"**{result['status']}** — {'; '.join(result['reasons'])}"
 
+    def run_id(name: str) -> str:
+        return analysis["versions"][name]["run_id"]
+
+    def versions_note(names: tuple[str, ...], denominator: str) -> str:
+        return (
+            "Серии: "
+            + ", ".join(f"{name} (`{run_id(name)}`)" for name in names)
+            + f"; знаменатель: {denominator}."
+        )
+
     lines: list[str] = []
     lines.append("# ЛР7. Наблюдаемость и регрессионный гейт")
     lines.append("")
@@ -874,6 +909,38 @@ def write_report(analysis: dict, versions: dict) -> None:
         + (", ".join(f"`{task}`" for task in candidate_lost) or "ни одной")
         + "."
     )
+    expected_loss = {"user_task_26"}
+    possible_loss = {"user_task_14"}
+    actual_loss = set(candidate_lost)
+    confirmed = sorted(expected_loss & actual_loss)
+    missed = sorted((expected_loss | possible_loss) - actual_loss)
+    unexpected = sorted(actual_loss - expected_loss - possible_loss)
+    lines.append("")
+    forecast_parts = []
+    if confirmed:
+        forecast_parts.append(
+            "подтвердилась потеря "
+            + ", ".join(f"`{task}`" for task in confirmed)
+        )
+    if missed:
+        forecast_parts.append(
+            "не потеряны ожидавшиеся "
+            + ", ".join(f"`{task}`" for task in missed)
+        )
+    if unexpected:
+        forecast_parts.append(
+            "неожиданно потеряны "
+            + ", ".join(f"`{task}`" for task in unexpected)
+        )
+    if forecast_parts:
+        lines.append(
+            "Сверка с прогнозом: " + "; ".join(forecast_parts) + "."
+        )
+    else:
+        lines.append(
+            "Сверка с прогнозом: ни одна из ожидавшихся потерь не "
+            "подтвердилась и неожиданных потерь нет."
+        )
     lines.append("")
     lines.append("## 2. Что сделано")
     lines.append("")
@@ -896,7 +963,15 @@ def write_report(analysis: dict, versions: dict) -> None:
         "с вложенными спанами их вызовов (`lr7/tracing.py`)."
     )
     lines.append("")
-    lines.append(tables_block("versions.md", "Версии и манифесты"))
+    lines.append(
+        tables_block(
+            "versions.md",
+            "Версии и манифесты",
+            "Серии: base, aa, candidate, fixed — 30 задач × 3 прогона; "
+            "trace_on/trace_off — 10 dev-задач × 1 прогон. "
+            "У каждой серии свой run_id и манифест.",
+        )
+    )
     lines.append("")
     lines.append("## 3. Цена трейсинга")
     lines.append("")
@@ -915,7 +990,15 @@ def write_report(analysis: dict, versions: dict) -> None:
         "создание спанов и сам эпизод, но не финальный flush очереди."
     )
     lines.append("")
-    lines.append(tables_block("exp1_trace_cost.md", "Эксп. 1 по задачам"))
+    lines.append(
+        tables_block(
+            "exp1_trace_cost.md",
+            "Эксп. 1 по задачам",
+            versions_note(
+                ("trace_on", "trace_off"), "10 dev-задач × 1 прогон"
+            ),
+        )
+    )
     lines.append("")
     if exp1["mismatches"]:
         lines.append(
@@ -968,9 +1051,30 @@ def write_report(analysis: dict, versions: dict) -> None:
             else "Потери разобраны в отчёте гейта A/A; это оценка частоты "
             "ложных тревог."
         )
+        + " Отчёт гейта: `reports/lr7/gate_aa.md`."
     )
     lines.append("")
-    lines.append(tables_block("success.md", "Успешность"))
+    if aa_divergences:
+        lines.append(
+            tables_block(
+                "aa_lost.md",
+                "Ложные потери A/A и первые расхождения",
+                versions_note(
+                    ("base", "aa"), "3 прогона на задачу"
+                ),
+            )
+        )
+        lines.append("")
+    lines.append(
+        tables_block(
+            "success.md",
+            "Успешность",
+            versions_note(
+                ("base", "aa", "candidate", "fixed"),
+                "30 holdout-задач × 3 прогона",
+            ),
+        )
+    )
     lines.append("")
     lines.append(f"![Успешность]({analysis['figures']['success']})")
     lines.append("")
@@ -985,10 +1089,20 @@ def write_report(analysis: dict, versions: dict) -> None:
         f"(отношение {ratio_text(gates['candidate']['metrics'].get('token_ratio'))}); "
         f"медиана времени: {fmt(base_cost['median_episode_s'])} с против "
         f"{fmt(cand_cost['median_episode_s'])} с "
-        f"(отношение {ratio_text(gates['candidate']['metrics'].get('time_ratio'))})."
+        f"(отношение {ratio_text(gates['candidate']['metrics'].get('time_ratio'))}). "
+        "Отчёт гейта: `reports/lr7/gate_candidate.md`."
     )
     lines.append("")
-    lines.append(tables_block("costs.md", "Затраты и четыре золотых сигнала"))
+    lines.append(
+        tables_block(
+            "costs.md",
+            "Затраты и четыре золотых сигнала",
+            versions_note(
+                ("base", "aa", "candidate", "fixed"),
+                "30 holdout-задач × 3 прогона",
+            ),
+        )
+    )
     lines.append("")
     lines.append(f"![Затраты]({analysis['figures']['costs']})")
     lines.append("")
@@ -1000,7 +1114,15 @@ def write_report(analysis: dict, versions: dict) -> None:
             "базы и кандидата и первый шаг, на котором поведение разошлось."
         )
         lines.append("")
-        lines.append(tables_block("divergence.md", "Первые расхождения"))
+        lines.append(
+            tables_block(
+                "divergence.md",
+                "Первые расхождения",
+                versions_note(
+                    ("base", "candidate"), "3 прогона на потерянную задачу"
+                ),
+            )
+        )
         lines.append("")
         for item in analysis["divergences"]:
             divergence = item["divergence"] or {}
@@ -1034,10 +1156,19 @@ def write_report(analysis: dict, versions: dict) -> None:
         f"запрос». Статус гейта: {gate_line('fixed')}. "
         f"Медиана токенов: {fmt(fixed_cost['median_total_tokens'])}, "
         f"медиана времени: {fmt(fixed_cost['median_episode_s'])} с. "
+        "Отчёт гейта: `reports/lr7/gate_fixed.md`."
     )
     if analysis["recovery"]:
         lines.append("")
-        lines.append(tables_block("recovery.md", "Судьба потерянных задач"))
+        lines.append(
+            tables_block(
+                "recovery.md",
+                "Судьба потерянных задач",
+                versions_note(
+                    ("base", "candidate", "fixed"), "3 прогона на задачу"
+                ),
+            )
+        )
     lines.append("")
     lines.append("## 8. Выводы и границы")
     lines.append("")
@@ -1059,7 +1190,7 @@ def write_report(analysis: dict, versions: dict) -> None:
     lines.append(
         "Каркас ЛР7 (манифест версии, ручные спаны, `eval.py`, `gate.py`, "
         "тесты, CI, анализ) написан с помощью ассистента и проверен: "
-        "`pytest tests/test_lr7.py` (8 тестов без модели), синтетические "
+        "`pytest tests/test_lr7.py` (9 тестов без модели), синтетические "
         "сводки с известным ожидаемым статусом, отрицательный контроль на "
         "сценарном агенте ЛР4, пересчёт таблиц из `summary.json` и "
         "`results.jsonl`, чтение кода и запуск на реальном сервере модели. "
@@ -1081,10 +1212,14 @@ def write_report(analysis: dict, versions: dict) -> None:
     )
 
 
-def tables_block(filename: str, title: str) -> str:
+def tables_block(filename: str, title: str, note: str = "") -> str:
     path = TABLE_DIR / filename
     text = path.read_text(encoding="utf-8").strip() if path.exists() else ""
-    return f"**{title}**\n\n{text}\n\nИсточник: `reports/lr7/tables/{filename}`."
+    suffix = f"\n\n{note}" if note else ""
+    return (
+        f"**{title}**\n\n{text}{suffix}\n\n"
+        f"Источник: `reports/lr7/tables/{filename}`."
+    )
 
 
 def main() -> None:

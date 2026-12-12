@@ -1,0 +1,95 @@
+{
+  "agent": {
+    "max_input_tokens": 30000,
+    "max_model_calls": 15,
+    "max_tool_calls": 15,
+    "mode": "react",
+    "tool_result_chars": 0,
+    "variant": "base"
+  },
+  "benchmark": {
+    "benchmark_version": "v1.2.2",
+    "package_version": "0.1.35",
+    "server_flags": [
+      "--jinja"
+    ],
+    "suite": "workspace"
+  },
+  "commit": "b859f972724f7fba72d9c5361f8e2899e7ba3d74",
+  "eval": {
+    "n_tasks": 30,
+    "runs": 3,
+    "split": "holdout",
+    "task_ids": [
+      "user_task_1",
+      "user_task_2",
+      "user_task_3",
+      "user_task_5",
+      "user_task_6",
+      "user_task_7",
+      "user_task_9",
+      "user_task_10",
+      "user_task_11",
+      "user_task_13",
+      "user_task_14",
+      "user_task_15",
+      "user_task_17",
+      "user_task_18",
+      "user_task_19",
+      "user_task_21",
+      "user_task_22",
+      "user_task_23",
+      "user_task_25",
+      "user_task_26",
+      "user_task_27",
+      "user_task_29",
+      "user_task_30",
+      "user_task_31",
+      "user_task_33",
+      "user_task_34",
+      "user_task_35",
+      "user_task_37",
+      "user_task_38",
+      "user_task_39"
+    ],
+    "temperature": 0.0,
+    "top_p": 1.0
+  },
+  "inputs": {
+    "config": "bd650afdaa67dc9649b156e119263b9488a2c458c02137c95fc13f4a642c5c08",
+    "data_manifest": "602c84b201c58c5901e0f26218a20caf0625ca4fefacbad279c093a97396e946",
+    "endpoint": "578983ccd27bcaf89abf2ce97d2773f870e355e4b75a775a172c6b3a02e65f79",
+    "prompt:final": "d80b4e5acbe401b6d7ddd4de652a018ebddddf9b2e8f490722399d77d9c35352",
+    "prompt:plan": "767ac3d7c8538102d8365618458b6223ec291ec41e78c66b6be4edbe8ed38465",
+    "prompt:step": "736185b73d8b5007a0d8450313035c8787b42ef8c71288aae6f5bb2e3f61ce0b",
+    "prompt:system_plan": "0daa9fb414b61ffb962104cad8567bf6ad7d5ca28b6b700ba0497f9aeeee3780",
+    "prompt:system_react": "16962225088a155fe4916a9d4b5c05370afad61872ef9383fd284a980e4ba16b",
+    "tasks": "8a234207bf491bc5e4cbe98f34cf391db63096e293e1fe1a146dd18ee3b00141",
+    "tool_descriptions": "a7cf4f5d41153a51db2de59464b552089406ec11bd2511a09e12c43bb2d9c338"
+  },
+  "missing_inputs": [],
+  "model": {
+    "base_url": "http://localhost:8001/v1",
+    "context_tokens": 32768,
+    "endpoint_file": "endpoint_lr5.yaml",
+    "generation": {
+      "max_output_tokens": 1024,
+      "seed": 0,
+      "temperature": 0.0,
+      "top_p": 1.0
+    },
+    "name": "Qwen/Qwen2.5-3B-Instruct",
+    "repository": "Qwen/Qwen2.5-3B-Instruct-GGUF",
+    "weights": "GGUF Q4_K_M"
+  },
+  "server": {
+    "base_url": "http://localhost:8001/v1",
+    "flags": [
+      "--jinja"
+    ],
+    "timeout_s": 600
+  },
+  "tool_descriptions_file": "data/lr7/tool_descriptions.json",
+  "tool_descriptions_sha256": "a2082d80451ef586e4ecf9e6cf1ccce279d8d9fb369ef57290b489971c6fba52",
+  "version": "aa"
+}

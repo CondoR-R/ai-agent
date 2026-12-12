@@ -91,6 +91,10 @@ def cost_metrics(summary: dict) -> dict:
         if str(episode.get("stop_reason", "")).startswith("max_")
         or episode.get("stop_reason") == "context_limit"
     )
+    total_tool_calls = sum(tool_calls)
+    total_tool_errors = sum(
+        int(episode.get("n_tool_errors") or 0) for episode in episodes
+    )
     return {
         "n_episodes": len(episodes),
         "median_total_tokens": _median(total_tokens),
@@ -101,8 +105,10 @@ def cost_metrics(summary: dict) -> dict:
         "median_tool_calls": _median(tool_calls),
         "median_context_fill_tokens": _median(context_fill),
         "max_context_fill_tokens": max(context_fill) if context_fill else None,
-        "n_tool_errors": sum(
-            int(episode.get("n_tool_errors") or 0) for episode in episodes
+        "n_tool_calls": total_tool_calls,
+        "n_tool_errors": total_tool_errors,
+        "tool_error_rate": (
+            total_tool_errors / total_tool_calls if total_tool_calls else None
         ),
         "n_limit_stops": limit_stops,
     }
@@ -349,9 +355,11 @@ def _trace_link(summary: dict, task_id: str, run_idx: int) -> str:
     return f"[{trace_id}]({url})"
 
 
-def _fmt(value: float | int | None, digits: int = 1) -> str:
+def _fmt(value: float | int | str | None, digits: int = 1) -> str:
     if value is None:
         return "—"
+    if isinstance(value, str):
+        return value
     if isinstance(value, int):
         return str(value)
     return f"{value:.{digits}f}"
@@ -359,6 +367,12 @@ def _fmt(value: float | int | None, digits: int = 1) -> str:
 
 def _fmt_ratio(value: float | None) -> str:
     return "—" if value is None else f"{value:.2f}".replace(".", ",")
+
+
+def _fmt_pct(value: float | None) -> str:
+    if value is None:
+        return "—"
+    return f"{value * 100:.1f}%".replace(".", ",")
 
 
 def _outcomes_text(outcomes: list[bool]) -> str:
@@ -471,6 +485,13 @@ def format_report(base: dict, candidate: dict, result: dict) -> str:
             "ошибки инструментов, всего",
             base_cost["n_tool_errors"],
             cand_cost["n_tool_errors"],
+            None,
+        ),
+        (
+            "Ошибки",
+            "доля ошибок инструментов",
+            _fmt_pct(base_cost.get("tool_error_rate")),
+            _fmt_pct(cand_cost.get("tool_error_rate")),
             None,
         ),
         (
