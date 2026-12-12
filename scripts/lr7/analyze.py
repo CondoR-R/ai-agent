@@ -1174,7 +1174,7 @@ def write_report(analysis: dict, versions: dict) -> None:
         lines.append(
             "Для каждой потерянной защищаемой задачи ниже указаны трейсы "
             "базы и кандидата и первый шаг, на котором поведение разошлось. "
-            "Ссылки ведут на сохранённые JSON-трейсы: trace_id в MLflow "
+            "Указаны пути к сохранённым JSON-трейсам: trace_id в MLflow "
             "мог совпасть между сериями из-за общего PRNG, а файлы в "
             "`runs/*/traces/` уникальны."
         )
@@ -1193,7 +1193,7 @@ def write_report(analysis: dict, versions: dict) -> None:
             divergence = item["divergence"] or {}
             if divergence.get("kind") == "tool_result":
                 detail = (
-                    f"результат инструмента "
+                    f"Результат инструмента "
                     f"{divergence.get('base_result_chars', '—')} → "
                     f"{divergence.get('candidate_result_chars', '—')} "
                     f"символов, кандидат — префикс базы: "
@@ -1201,17 +1201,20 @@ def write_report(analysis: dict, versions: dict) -> None:
                 )
             else:
                 detail = (
-                    f"база: `{divergence.get('base', '—')}`; кандидат: "
+                    f"База: `{divergence.get('base', '—')}`; кандидат: "
                     f"`{divergence.get('candidate', '—')}`"
                 )
+            explanation = divergence.get("explanation") or ""
+            if explanation:
+                explanation = explanation[0].upper() + explanation[1:]
             lines.append(
                 f"- `{item['task_id']}`: шаг {divergence.get('step', '—')}, "
                 f"тип `{divergence.get('kind', '—')}`. {detail}. "
-                f"{divergence.get('explanation', '')}"
+                f"{explanation}"
             )
         lines.append("")
         lines.append(
-            "Первое расхождение — обычно спана `TOOL`: у кандидата тот же "
+            "Первое расхождение обычно происходит в спане `TOOL`: у кандидата тот же "
             "вызов вернул более короткий результат, поэтому уже следующий "
             "спан `CHAT_MODEL` получил другой контекст. Это и есть место "
             "поломки; статус спана при этом остаётся успешным, потому что "

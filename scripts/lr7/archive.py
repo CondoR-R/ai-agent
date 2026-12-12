@@ -53,6 +53,13 @@ def main() -> None:
         "его сдают отдельно или по ссылке. Все числа отчёта пересчитываются "
         "из `eval/*/summary.json` и `runs/*/results.jsonl`."
     )
+    lines.append("")
+    lines.append(
+        "В `mlflow.db` могли остаться совпадающие trace_id разных серий "
+        "(общий PRNG до фикса); первичными считаются полные JSON-трейсы "
+        "в `runs/*/traces/`, они уникальны и содержат шаги, вызовы и "
+        "результаты инструментов."
+    )
     MANIFEST.write_text("\n".join(lines) + "\n", encoding="utf-8")
     print(f"готово: {ARCHIVE} ({size_mb:.1f} МиБ), {digest}")
 
