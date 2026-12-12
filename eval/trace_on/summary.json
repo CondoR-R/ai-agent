@@ -2,6 +2,7 @@
   "version": "trace_on",
   "manifest": "eval/trace_on/manifest.json",
   "manifest_sha256": "6f57e54dd0d4d6c7d33a2ca6c675bd8b8a821ee6d7e4dfc8a008ebe8a01fdfcb",
+  "run_dir": "runs/lr7-experiment5-2026-12-11_19-18-05-445ad7",
   "commit": "97377e1c5f53f70055c68e74bcfa0bd84be5313d",
   "suite": "workspace",
   "benchmark_version": "v1.2.2",

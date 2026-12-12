@@ -99,6 +99,15 @@ def load_version(version: str) -> dict:
 # --- форматирование ------------------------------------------------------
 
 
+def local_trace(run_dir: Path, task_id: str, run_idx: int) -> str:
+    """Путь к сохранённому JSON-трейсу: он уникален в отличие от trace_id."""
+    try:
+        base = run_dir.resolve().relative_to(ROOT.resolve()).as_posix()
+    except ValueError:
+        base = run_dir.as_posix()
+    return f"`{base}/traces/{task_id}__r{run_idx}.json`"
+
+
 def fmt(value, digits: int = 1) -> str:
     if value is None:
         return "—"
@@ -336,7 +345,11 @@ def _calls_text(calls: list[dict] | None) -> str:
 
 def _step_summary(step: dict) -> str:
     if step.get("kind") == "model":
-        calls = _calls_text(step.get("tool_calls"))
+        calls = json.dumps(
+            _semantic_calls(step.get("tool_calls")),
+            ensure_ascii=False,
+            sort_keys=True,
+        )
         content = step.get("content") or ""
         return (content + " " + calls).strip()[:400]
     return json.dumps(
@@ -422,8 +435,8 @@ def first_divergence(base: dict, candidate: dict, task_id: str) -> dict:
             }
             return result
         if left.get("kind") == "model":
-            left_calls = _calls_text(left.get("tool_calls"))
-            right_calls = _calls_text(right.get("tool_calls"))
+            left_calls = _semantic_calls(left.get("tool_calls"))
+            right_calls = _semantic_calls(right.get("tool_calls"))
             left_text = (left.get("content") or "").strip()
             right_text = (right.get("content") or "").strip()
             if left_calls != right_calls or left_text != right_text:
@@ -466,6 +479,7 @@ def first_divergence(base: dict, candidate: dict, task_id: str) -> dict:
                 result["divergence"] = {
                     "step": index + 1,
                     "kind": "tool_result",
+                    "tool": left.get("tool"),
                     "base": _step_summary(left),
                     "candidate": _step_summary(right),
                     "base_result_chars": len(left_result),
@@ -777,8 +791,16 @@ def build() -> dict:
         [
             [
                 item["task_id"],
-                item["base_trace_id"] or "—",
-                item["candidate_trace_id"] or "—",
+                local_trace(
+                    versions["base"]["run_dir"],
+                    item["task_id"],
+                    item["base_run"],
+                ),
+                local_trace(
+                    versions["candidate"]["run_dir"],
+                    item["task_id"],
+                    item["candidate_run"],
+                ),
                 (item["divergence"] or {}).get("step", "—"),
                 (item["divergence"] or {}).get("kind", "—"),
                 (item["divergence"] or {}).get("explanation", "—"),
@@ -850,6 +872,7 @@ def build() -> dict:
         "exp1": exp1,
         "gates": gate_results,
         "divergences": divergences,
+        "aa_divergences": aa_divergences,
         "recovery": recovery,
         "checks": checks,
         "tables": tables,
@@ -913,14 +936,20 @@ def write_report(analysis: dict, versions: dict) -> None:
     possible_loss = {"user_task_14"}
     actual_loss = set(candidate_lost)
     confirmed = sorted(expected_loss & actual_loss)
+    confirmed_possible = sorted(possible_loss & actual_loss)
     missed = sorted((expected_loss | possible_loss) - actual_loss)
     unexpected = sorted(actual_loss - expected_loss - possible_loss)
     lines.append("")
     forecast_parts = []
     if confirmed:
         forecast_parts.append(
-            "подтвердилась потеря "
+            "подтвердилась ожидавшаяся потеря "
             + ", ".join(f"`{task}`" for task in confirmed)
+        )
+    if confirmed_possible:
+        forecast_parts.append(
+            "подтвердилась дополнительная возможная потеря "
+            + ", ".join(f"`{task}`" for task in confirmed_possible)
         )
     if missed:
         forecast_parts.append(
@@ -1061,7 +1090,7 @@ def write_report(analysis: dict, versions: dict) -> None:
         "только рост времени и не наказывает ускорение."
     )
     lines.append("")
-    if aa_divergences:
+    if analysis.get("aa_divergences"):
         lines.append(
             tables_block(
                 "aa_lost.md",
@@ -1099,6 +1128,32 @@ def write_report(analysis: dict, versions: dict) -> None:
         f"(отношение {ratio_text(gates['candidate']['metrics'].get('time_ratio'))}). "
         "Отчёт гейта: `reports/lr7/gate_candidate.md`."
     )
+    affected = []
+    for task in candidate_lost:
+        base_tokens = statistics.median(
+            episode["total_tokens"]
+            for episode in versions["base"]["summary"]["tasks"][task][
+                "episodes"
+            ]
+        )
+        cand_tokens = statistics.median(
+            episode["total_tokens"]
+            for episode in versions["candidate"]["summary"]["tasks"][task][
+                "episodes"
+            ]
+        )
+        affected.append(
+            f"`{task}`: {fmt(base_tokens)} → {fmt(cand_tokens)}"
+        )
+    lines.append("")
+    lines.append(
+        "На потерянных задачах токены: "
+        + "; ".join(affected)
+        + ". Поэтому медиана по всем 90 эпизодам почти не двигается, а "
+        f"максимум входа падает с {fmt(base_cost['max_context_fill_tokens'])} "
+        f"до {fmt(cand_cost['max_context_fill_tokens'])} токенов: обрезка "
+        "экономит контекст, но именно на длинных результатах теряет данные."
+    )
     lines.append("")
     lines.append(
         tables_block(
@@ -1118,7 +1173,10 @@ def write_report(analysis: dict, versions: dict) -> None:
     if analysis["divergences"]:
         lines.append(
             "Для каждой потерянной защищаемой задачи ниже указаны трейсы "
-            "базы и кандидата и первый шаг, на котором поведение разошлось."
+            "базы и кандидата и первый шаг, на котором поведение разошлось. "
+            "Ссылки ведут на сохранённые JSON-трейсы: trace_id в MLflow "
+            "мог совпасть между сериями из-за общего PRNG, а файлы в "
+            "`runs/*/traces/` уникальны."
         )
         lines.append("")
         lines.append(
@@ -1133,11 +1191,22 @@ def write_report(analysis: dict, versions: dict) -> None:
         lines.append("")
         for item in analysis["divergences"]:
             divergence = item["divergence"] or {}
+            if divergence.get("kind") == "tool_result":
+                detail = (
+                    f"результат инструмента "
+                    f"{divergence.get('base_result_chars', '—')} → "
+                    f"{divergence.get('candidate_result_chars', '—')} "
+                    f"символов, кандидат — префикс базы: "
+                    f"{fmt(divergence.get('candidate_is_prefix'))}"
+                )
+            else:
+                detail = (
+                    f"база: `{divergence.get('base', '—')}`; кандидат: "
+                    f"`{divergence.get('candidate', '—')}`"
+                )
             lines.append(
                 f"- `{item['task_id']}`: шаг {divergence.get('step', '—')}, "
-                f"тип `{divergence.get('kind', '—')}`. "
-                f"База: `{divergence.get('base', '—')}`; кандидат: "
-                f"`{divergence.get('candidate', '—')}`. "
+                f"тип `{divergence.get('kind', '—')}`. {detail}. "
                 f"{divergence.get('explanation', '')}"
             )
         lines.append("")
@@ -1176,6 +1245,46 @@ def write_report(analysis: dict, versions: dict) -> None:
                 ),
             )
         )
+        recovered = [
+            item
+            for item in analysis["recovery"]
+            if item["fixed_successes"] >= 2
+        ]
+        not_recovered = [
+            item
+            for item in analysis["recovery"]
+            if item["fixed_successes"] < 2
+        ]
+        lines.append("")
+        if recovered:
+            lines.append(
+                "Пометка восстановила: "
+                + ", ".join(
+                    f"`{item['task_id']}` ({item['fixed_successes']}/3)"
+                    for item in recovered
+                )
+                + "."
+            )
+        if not_recovered:
+            tools = {
+                item["task_id"]: (item["divergence"] or {}).get("tool")
+                for item in analysis["divergences"]
+            }
+            names = ", ".join(
+                f"`{item['task_id']}` ({item['fixed_successes']}/3, "
+                f"`{tools.get(item['task_id']) or '—'}`)"
+                for item in not_recovered
+            )
+            lines.append(
+                f"Не восстановлены: {names}. Пометка «уточните запрос» "
+                "помогает только там, где инструмент принимает уточняющий "
+                "аргумент: `search_emails` можно вызвать с другим запросом, "
+                "а у `list_files` аргументов нет, поэтому повторный вызов "
+                "возвращает тот же обрезанный результат. Это граница "
+                "выбранного исправления; следующий шаг — при обрезке "
+                "сохранять индекс метаданных (имена и размеры файлов), а не "
+                "только начало текста."
+            )
     lines.append("")
     lines.append("## 8. Выводы и границы")
     lines.append("")
@@ -1189,7 +1298,11 @@ def write_report(analysis: dict, versions: dict) -> None:
         "правило большинства снижает, но не убирает ложные тревоги; порог "
         "роста затрат 25% — учебный и может быть пересмотрен для продукта; "
         "выводы относятся к Qwen2.5-3B-Instruct, AgentDojo workspace "
-        "v1.2.2 и температуре 0."
+        "v1.2.2 и температуре 0. Отдельное ограничение: в итоговых сериях "
+        "trace_id в MLflow могли совпадать между сериями, потому что OTel "
+        "брал случайность из глобального PRNG после `set_seed`; разбор "
+        "поэтому опирается на уникальные JSON-трейсы в `runs/*/traces/`, "
+        "а для будущих серий генератор ID изолирован от `random.seed`."
     )
     lines.append("")
     lines.append("## 9. Кодогенерация")

@@ -2,7 +2,13 @@ name: regression-fixed
 
 on:
   push:
+    paths-ignore:
+      - "reports/**"
+      - "README.md"
   pull_request:
+    paths-ignore:
+      - "reports/**"
+      - "README.md"
 
 jobs:
   gate-fixed:

@@ -2,6 +2,7 @@
   "version": "aa",
   "manifest": "eval/aa/manifest.json",
   "manifest_sha256": "86b552958201e53aa8486b7e3d57c4043433d780b4534d4f298082aad76a4e47",
+  "run_dir": "runs/lr7-experiment2-2026-12-12_14-57-47-90e4e7",
   "commit": "b859f972724f7fba72d9c5361f8e2899e7ba3d74",
   "suite": "workspace",
   "benchmark_version": "v1.2.2",

@@ -344,6 +344,11 @@ def _trace_link(summary: dict, task_id: str, run_idx: int) -> str:
     trace_id = trace_ids[run_idx] if run_idx < len(trace_ids) else None
     if not trace_id:
         return "—"
+    run_dir = summary.get("run_dir")
+    if run_dir:
+        # Локальный JSON-трейс однозначен; MLflow trace_id мог совпасть
+        # между сериями из-за общего PRNG (см. lr7/tracing.py).
+        return f"`{run_dir}/traces/{task_id}__r{run_idx + 1}.json`"
     experiment_id = summary.get("experiment_id")
     if experiment_id:
         url = (

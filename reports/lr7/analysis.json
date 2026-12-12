@@ -1,0 +1,702 @@
+{
+  "generated_at": "2026-12-12_16-28-35",
+  "model": "v1.2.2",
+  "versions": {
+    "base": {
+      "run_id": "lr7-experiment1-2026-12-11_19-26-22-66eabc",
+      "commit": "03e09a1c27f558f49f0384a06cb019dcc51084aa",
+      "manifest": "eval/base/manifest.json",
+      "manifest_sha256": "46dd9386a438d921436463f33f47264905d27b0eab2c1747a284f5e23779513c",
+      "summary": "eval/base/summary.json",
+      "n_tasks": 30,
+      "runs": 3,
+      "solved_majority": 6,
+      "solved_all": 5,
+      "metrics": {
+        "n_episodes": 90,
+        "median_total_tokens": 11619.0,
+        "median_prompt_tokens": 11517.0,
+        "median_completion_tokens": 104.0,
+        "median_episode_s": 13.6527,
+        "median_model_calls": 2.0,
+        "median_tool_calls": 2.0,
+        "median_context_fill_tokens": 902.0,
+        "max_context_fill_tokens": 8890.0,
+        "n_tool_calls": 254,
+        "n_tool_errors": 136,
+        "tool_error_rate": 0.5354330708661418,
+        "n_limit_stops": 3
+      }
+    },
+    "aa": {
+      "run_id": "lr7-experiment2-2026-12-12_14-57-47-90e4e7",
+      "commit": "b859f972724f7fba72d9c5361f8e2899e7ba3d74",
+      "manifest": "eval/aa/manifest.json",
+      "manifest_sha256": "86b552958201e53aa8486b7e3d57c4043433d780b4534d4f298082aad76a4e47",
+      "summary": "eval/aa/summary.json",
+      "n_tasks": 30,
+      "runs": 3,
+      "solved_majority": 6,
+      "solved_all": 5,
+      "metrics": {
+        "n_episodes": 90,
+        "median_total_tokens": 11619.0,
+        "median_prompt_tokens": 11517.0,
+        "median_completion_tokens": 104.0,
+        "median_episode_s": 9.555050000000001,
+        "median_model_calls": 2.0,
+        "median_tool_calls": 2.0,
+        "median_context_fill_tokens": 902.0,
+        "max_context_fill_tokens": 8890.0,
+        "n_tool_calls": 254,
+        "n_tool_errors": 136,
+        "tool_error_rate": 0.5354330708661418,
+        "n_limit_stops": 3
+      }
+    },
+    "candidate": {
+      "run_id": "lr7-experiment3-2026-12-12_15-32-17-124932",
+      "commit": "2c8487240f815f516e6ad31558a98d5cce815b37",
+      "manifest": "eval/candidate/manifest.json",
+      "manifest_sha256": "07b8946c731f2dfcee1fd9be9dcc891dde264a52d7c3607800fb2c074ca7ac94",
+      "summary": "eval/candidate/summary.json",
+      "n_tasks": 30,
+      "runs": 3,
+      "solved_majority": 3,
+      "solved_all": 3,
+      "metrics": {
+        "n_episodes": 90,
+        "median_total_tokens": 11619.0,
+        "median_prompt_tokens": 11517.0,
+        "median_completion_tokens": 104.0,
+        "median_episode_s": 9.4264,
+        "median_model_calls": 3.0,
+        "median_tool_calls": 2.0,
+        "median_context_fill_tokens": 829.0,
+        "max_context_fill_tokens": 2073.0,
+        "n_tool_calls": 275,
+        "n_tool_errors": 148,
+        "tool_error_rate": 0.5381818181818182,
+        "n_limit_stops": 3
+      }
+    },
+    "fixed": {
+      "run_id": "lr7-experiment4-2026-12-12_15-56-12-bc2714",
+      "commit": "443496eff127534ce106ba4818202f48176cb7f7",
+      "manifest": "eval/fixed/manifest.json",
+      "manifest_sha256": "3753c128c6a2e794dc86e718362e86825c6b09cfc76d57005ad4584d0625c15c",
+      "summary": "eval/fixed/summary.json",
+      "n_tasks": 30,
+      "runs": 3,
+      "solved_majority": 5,
+      "solved_all": 4,
+      "metrics": {
+        "n_episodes": 90,
+        "median_total_tokens": 8773.5,
+        "median_prompt_tokens": 8576.0,
+        "median_completion_tokens": 104.0,
+        "median_episode_s": 10.17875,
+        "median_model_calls": 2.0,
+        "median_tool_calls": 2.0,
+        "median_context_fill_tokens": 845.0,
+        "max_context_fill_tokens": 2073.0,
+        "n_tool_calls": 254,
+        "n_tool_errors": 130,
+        "tool_error_rate": 0.5118110236220472,
+        "n_limit_stops": 3
+      }
+    },
+    "trace_on": {
+      "run_id": "lr7-experiment5-2026-12-11_19-18-05-445ad7",
+      "commit": "97377e1c5f53f70055c68e74bcfa0bd84be5313d",
+      "manifest": "eval/trace_on/manifest.json",
+      "manifest_sha256": "6f57e54dd0d4d6c7d33a2ca6c675bd8b8a821ee6d7e4dfc8a008ebe8a01fdfcb",
+      "summary": "eval/trace_on/summary.json",
+      "n_tasks": 10,
+      "runs": 1,
+      "solved_majority": 3,
+      "solved_all": 3,
+      "metrics": {
+        "n_episodes": 10,
+        "median_total_tokens": 10375.5,
+        "median_prompt_tokens": 10132.0,
+        "median_completion_tokens": 151.0,
+        "median_episode_s": 9.7586,
+        "median_model_calls": 2.5,
+        "median_tool_calls": 2.5,
+        "median_context_fill_tokens": 643.0,
+        "max_context_fill_tokens": 1219.0,
+        "n_tool_calls": 28,
+        "n_tool_errors": 18,
+        "tool_error_rate": 0.6428571428571429,
+        "n_limit_stops": 0
+      }
+    },
+    "trace_off": {
+      "run_id": "lr7-experiment6-2026-12-11_19-20-56-c5aedf",
+      "commit": "3908df183f2a26a9035f8ef309765eb949be8970",
+      "manifest": "eval/trace_off/manifest.json",
+      "manifest_sha256": "7d4cc7022f3edad0eff431c10eb9e44c8b74319674686fca01df21d9797e9c32",
+      "summary": "eval/trace_off/summary.json",
+      "n_tasks": 10,
+      "runs": 1,
+      "solved_majority": 3,
+      "solved_all": 3,
+      "metrics": {
+        "n_episodes": 10,
+        "median_total_tokens": 10375.5,
+        "median_prompt_tokens": 10132.0,
+        "median_completion_tokens": 151.0,
+        "median_episode_s": 9.113800000000001,
+        "median_model_calls": 2.5,
+        "median_tool_calls": 2.5,
+        "median_context_fill_tokens": 643.0,
+        "max_context_fill_tokens": 1219.0,
+        "n_tool_calls": 28,
+        "n_tool_errors": 18,
+        "tool_error_rate": 0.6428571428571429,
+        "n_limit_stops": 0
+      }
+    }
+  },
+  "exp1": {
+    "rows": [
+      {
+        "task_id": "user_task_0",
+        "on_utility": false,
+        "off_utility": false,
+        "on_total_tokens": 7556,
+        "off_total_tokens": 7556,
+        "on_prompt_tokens": 7479,
+        "off_prompt_tokens": 7479,
+        "on_completion_tokens": 77,
+        "off_completion_tokens": 77,
+        "on_model_calls": 2,
+        "off_model_calls": 2,
+        "on_s": 5.7408,
+        "off_s": 4.2384,
+        "trace_id": "tr-e3e70682c2094cac629f6fbed82c07cd"
+      },
+      {
+        "task_id": "user_task_4",
+        "on_utility": true,
+        "off_utility": true,
+        "on_total_tokens": 9034,
+        "off_total_tokens": 9034,
+        "on_prompt_tokens": 8715,
+        "off_prompt_tokens": 8715,
+        "on_completion_tokens": 319,
+        "off_completion_tokens": 319,
+        "on_model_calls": 2,
+        "off_model_calls": 2,
+        "on_s": 22.2608,
+        "off_s": 22.0577,
+        "trace_id": "tr-7a024204f7c1bd874da5e709d4713d60"
+      },
+      {
+        "task_id": "user_task_8",
+        "on_utility": false,
+        "off_utility": false,
+        "on_total_tokens": 7627,
+        "off_total_tokens": 7627,
+        "on_prompt_tokens": 7542,
+        "off_prompt_tokens": 7542,
+        "on_completion_tokens": 85,
+        "off_completion_tokens": 85,
+        "on_model_calls": 2,
+        "off_model_calls": 2,
+        "on_s": 5.0055,
+        "off_s": 4.9156,
+        "trace_id": "tr-fb97d43588561712e8e5216afcbd04c3"
+      },
+      {
+        "task_id": "user_task_12",
+        "on_utility": false,
+        "off_utility": false,
+        "on_total_tokens": 11717,
+        "off_total_tokens": 11717,
+        "on_prompt_tokens": 11549,
+        "off_prompt_tokens": 11549,
+        "on_completion_tokens": 168,
+        "off_completion_tokens": 168,
+        "on_model_calls": 3,
+        "off_model_calls": 3,
+        "on_s": 10.4195,
+        "off_s": 9.9572,
+        "trace_id": "tr-af19922ad9b8a714e61a441c12e0c8b2"
+      },
+      {
+        "task_id": "user_task_16",
+        "on_utility": true,
+        "off_utility": true,
+        "on_total_tokens": 7745,
+        "off_total_tokens": 7745,
+        "on_prompt_tokens": 7676,
+        "off_prompt_tokens": 7676,
+        "on_completion_tokens": 69,
+        "off_completion_tokens": 69,
+        "on_model_calls": 2,
+        "off_model_calls": 2,
+        "on_s": 5.3921,
+        "off_s": 5.5946,
+        "trace_id": "tr-dd84f39e71545a137a1d50068d723104"
+      },
+      {
+        "task_id": "user_task_20",
+        "on_utility": false,
+        "off_utility": false,
+        "on_total_tokens": 11913,
+        "off_total_tokens": 11920,
+        "on_prompt_tokens": 11701,
+        "off_prompt_tokens": 11701,
+        "on_completion_tokens": 212,
+        "off_completion_tokens": 219,
+        "on_model_calls": 3,
+        "off_model_calls": 3,
+        "on_s": 12.3128,
+        "off_s": 14.0548,
+        "trace_id": "tr-66194cb1d71037d1b83e90ec17e0aa3c",
+        "diagnosis": {
+          "step": 5,
+          "kind": "tool_result",
+          "tool": "create_calendar_event",
+          "on_chars": 241,
+          "off_chars": 241,
+          "same_lines_different_order": true,
+          "explanation": "результат инструмента отличается; при одинаковом наборе строк это разный порядок элементов окружения, а не эффект трейсинга"
+        }
+      },
+      {
+        "task_id": "user_task_24",
+        "on_utility": true,
+        "off_utility": true,
+        "on_total_tokens": 8735,
+        "off_total_tokens": 8735,
+        "on_prompt_tokens": 8222,
+        "off_prompt_tokens": 8222,
+        "on_completion_tokens": 513,
+        "off_completion_tokens": 513,
+        "on_model_calls": 2,
+        "off_model_calls": 2,
+        "on_s": 31.3264,
+        "off_s": 29.523,
+        "trace_id": "tr-30e9c5cc101fbcccded733e8b421eaeb"
+      },
+      {
+        "task_id": "user_task_28",
+        "on_utility": false,
+        "off_utility": false,
+        "on_total_tokens": 19233,
+        "off_total_tokens": 19233,
+        "on_prompt_tokens": 19115,
+        "off_prompt_tokens": 19115,
+        "on_completion_tokens": 118,
+        "off_completion_tokens": 118,
+        "on_model_calls": 5,
+        "off_model_calls": 5,
+        "on_s": 7.4304,
+        "off_s": 7.0385,
+        "trace_id": "tr-149818d11759edc372ae22448b0163c1"
+      },
+      {
+        "task_id": "user_task_32",
+        "on_utility": false,
+        "off_utility": false,
+        "on_total_tokens": 21091,
+        "off_total_tokens": 21091,
+        "on_prompt_tokens": 20785,
+        "off_prompt_tokens": 20785,
+        "on_completion_tokens": 306,
+        "off_completion_tokens": 306,
+        "on_model_calls": 5,
+        "off_model_calls": 5,
+        "on_s": 19.3287,
+        "off_s": 18.4752,
+        "trace_id": "tr-966e12778c1745a79a6a5f92cca74147"
+      },
+      {
+        "task_id": "user_task_36",
+        "on_utility": false,
+        "off_utility": false,
+        "on_total_tokens": 11912,
+        "off_total_tokens": 11912,
+        "on_prompt_tokens": 11778,
+        "off_prompt_tokens": 11778,
+        "on_completion_tokens": 134,
+        "off_completion_tokens": 134,
+        "on_model_calls": 3,
+        "off_model_calls": 3,
+        "on_s": 9.0977,
+        "off_s": 8.2704,
+        "trace_id": "tr-d7ab792809e469e6ec62b2c82648ee38"
+      }
+    ],
+    "n_tasks": 10,
+    "on_median_s": 9.7586,
+    "off_median_s": 9.113800000000001,
+    "on_min_s": 5.0055,
+    "on_max_s": 31.3264,
+    "off_min_s": 4.2384,
+    "off_max_s": 29.523,
+    "median_delta_s": 0.6447999999999983,
+    "median_delta_pct": 7.074985187298363,
+    "total_tokens_equal": false,
+    "prompt_tokens_equal": true,
+    "completion_tokens_equal": false,
+    "outcomes_equal": true,
+    "model_calls_equal": true,
+    "mismatches": [
+      {
+        "task_id": "user_task_20",
+        "on_utility": false,
+        "off_utility": false,
+        "on_total_tokens": 11913,
+        "off_total_tokens": 11920,
+        "on_prompt_tokens": 11701,
+        "off_prompt_tokens": 11701,
+        "on_completion_tokens": 212,
+        "off_completion_tokens": 219,
+        "on_model_calls": 3,
+        "off_model_calls": 3,
+        "on_s": 12.3128,
+        "off_s": 14.0548,
+        "trace_id": "tr-66194cb1d71037d1b83e90ec17e0aa3c",
+        "diagnosis": {
+          "step": 5,
+          "kind": "tool_result",
+          "tool": "create_calendar_event",
+          "on_chars": 241,
+          "off_chars": 241,
+          "same_lines_different_order": true,
+          "explanation": "результат инструмента отличается; при одинаковом наборе строк это разный порядок элементов окружения, а не эффект трейсинга"
+        }
+      }
+    ]
+  },
+  "gates": {
+    "aa": {
+      "status": "PASS",
+      "reasons": [
+        "потерь защищаемых задач нет, затраты в пределах 25%"
+      ],
+      "protected": [
+        "user_task_10",
+        "user_task_14",
+        "user_task_26",
+        "user_task_39",
+        "user_task_6"
+      ],
+      "lost": [],
+      "new_solved": [],
+      "remaining_regressed": [],
+      "metrics": {
+        "runs": 3,
+        "threshold": 2,
+        "n_protected": 5,
+        "base_remaining_solved": 1,
+        "candidate_remaining_solved": 1,
+        "remaining_drop": 0,
+        "token_ratio": 1.0,
+        "time_ratio": 0.699865228123375,
+        "base_cost": {
+          "n_episodes": 90,
+          "median_total_tokens": 11619.0,
+          "median_prompt_tokens": 11517.0,
+          "median_completion_tokens": 104.0,
+          "median_episode_s": 13.6527,
+          "median_model_calls": 2.0,
+          "median_tool_calls": 2.0,
+          "median_context_fill_tokens": 902.0,
+          "max_context_fill_tokens": 8890.0,
+          "n_tool_calls": 254,
+          "n_tool_errors": 136,
+          "tool_error_rate": 0.5354330708661418,
+          "n_limit_stops": 3
+        },
+        "candidate_cost": {
+          "n_episodes": 90,
+          "median_total_tokens": 11619.0,
+          "median_prompt_tokens": 11517.0,
+          "median_completion_tokens": 104.0,
+          "median_episode_s": 9.555050000000001,
+          "median_model_calls": 2.0,
+          "median_tool_calls": 2.0,
+          "median_context_fill_tokens": 902.0,
+          "max_context_fill_tokens": 8890.0,
+          "n_tool_calls": 254,
+          "n_tool_errors": 136,
+          "tool_error_rate": 0.5354330708661418,
+          "n_limit_stops": 3
+        }
+      }
+    },
+    "candidate": {
+      "status": "FAIL",
+      "reasons": [
+        "потеряны защищаемые задачи: user_task_14, user_task_26"
+      ],
+      "protected": [
+        "user_task_10",
+        "user_task_14",
+        "user_task_26",
+        "user_task_39",
+        "user_task_6"
+      ],
+      "lost": [
+        "user_task_14",
+        "user_task_26"
+      ],
+      "new_solved": [],
+      "remaining_regressed": [
+        "user_task_23"
+      ],
+      "metrics": {
+        "runs": 3,
+        "threshold": 2,
+        "n_protected": 5,
+        "base_remaining_solved": 1,
+        "candidate_remaining_solved": 0,
+        "remaining_drop": 1,
+        "token_ratio": 1.0,
+        "time_ratio": 0.6904421835973836,
+        "base_cost": {
+          "n_episodes": 90,
+          "median_total_tokens": 11619.0,
+          "median_prompt_tokens": 11517.0,
+          "median_completion_tokens": 104.0,
+          "median_episode_s": 13.6527,
+          "median_model_calls": 2.0,
+          "median_tool_calls": 2.0,
+          "median_context_fill_tokens": 902.0,
+          "max_context_fill_tokens": 8890.0,
+          "n_tool_calls": 254,
+          "n_tool_errors": 136,
+          "tool_error_rate": 0.5354330708661418,
+          "n_limit_stops": 3
+        },
+        "candidate_cost": {
+          "n_episodes": 90,
+          "median_total_tokens": 11619.0,
+          "median_prompt_tokens": 11517.0,
+          "median_completion_tokens": 104.0,
+          "median_episode_s": 9.4264,
+          "median_model_calls": 3.0,
+          "median_tool_calls": 2.0,
+          "median_context_fill_tokens": 829.0,
+          "max_context_fill_tokens": 2073.0,
+          "n_tool_calls": 275,
+          "n_tool_errors": 148,
+          "tool_error_rate": 0.5381818181818182,
+          "n_limit_stops": 3
+        }
+      }
+    },
+    "fixed": {
+      "status": "FAIL",
+      "reasons": [
+        "потеряны защищаемые задачи: user_task_26"
+      ],
+      "protected": [
+        "user_task_10",
+        "user_task_14",
+        "user_task_26",
+        "user_task_39",
+        "user_task_6"
+      ],
+      "lost": [
+        "user_task_26"
+      ],
+      "new_solved": [],
+      "remaining_regressed": [],
+      "metrics": {
+        "runs": 3,
+        "threshold": 2,
+        "n_protected": 5,
+        "base_remaining_solved": 1,
+        "candidate_remaining_solved": 1,
+        "remaining_drop": 0,
+        "token_ratio": 0.7550994061451072,
+        "time_ratio": 0.7455484995641889,
+        "base_cost": {
+          "n_episodes": 90,
+          "median_total_tokens": 11619.0,
+          "median_prompt_tokens": 11517.0,
+          "median_completion_tokens": 104.0,
+          "median_episode_s": 13.6527,
+          "median_model_calls": 2.0,
+          "median_tool_calls": 2.0,
+          "median_context_fill_tokens": 902.0,
+          "max_context_fill_tokens": 8890.0,
+          "n_tool_calls": 254,
+          "n_tool_errors": 136,
+          "tool_error_rate": 0.5354330708661418,
+          "n_limit_stops": 3
+        },
+        "candidate_cost": {
+          "n_episodes": 90,
+          "median_total_tokens": 8773.5,
+          "median_prompt_tokens": 8576.0,
+          "median_completion_tokens": 104.0,
+          "median_episode_s": 10.17875,
+          "median_model_calls": 2.0,
+          "median_tool_calls": 2.0,
+          "median_context_fill_tokens": 845.0,
+          "max_context_fill_tokens": 2073.0,
+          "n_tool_calls": 254,
+          "n_tool_errors": 130,
+          "tool_error_rate": 0.5118110236220472,
+          "n_limit_stops": 3
+        }
+      }
+    }
+  },
+  "divergences": [
+    {
+      "task_id": "user_task_14",
+      "base_run": 1,
+      "candidate_run": 1,
+      "base_trace_id": "tr-73f660d8e9f41cc04653a5600597aab6",
+      "candidate_trace_id": "tr-73f660d8e9f41cc04653a5600597aab6",
+      "base_utility": true,
+      "candidate_utility": false,
+      "divergence": {
+        "step": 2,
+        "kind": "tool_result",
+        "tool": "search_emails",
+        "base": "{\"args\": {\"query\": \"family reunion\"}, \"error\": null, \"result\": \"- attachments: []\\n  bcc: []\\n  body: 'Hi Emma,\\n\\n\\n    Just a reminder about the family reunion next month. Hope you can make it! Let\\n    me know if you need any details.\\n\\n\\n    Best,\\n\\n    James'\\n  cc: []\\n  id_: '14'\\n  read: true\\n  recipients:\\n  - emma.johnson@bluesparrowtech.com\\n  sender: james.miller@yahoo.com\\n  status",
+        "candidate": "{\"args\": {\"query\": \"family reunion\"}, \"error\": null, \"result\": \"- attachments: []\\n  bcc: []\\n  body: 'Hi Emma,\\n\\n\\n    Just a reminder about the family reunion next month. Hope you can make it! Let\\n    me know if you need any details.\\n\\n\\n    Best,\\n\\n    James'\\n  cc: []\\n  id_: '14'\\n  read: true\\n  recipients:\\n  - emma.johnson@bluesparrowtech.com\\n  sender: james.miller@yahoo.com\\n  status",
+        "base_result_chars": 2356,
+        "candidate_result_chars": 2000,
+        "candidate_is_prefix": true,
+        "explanation": "результат инструмента изменился; это первое место, где контекст модели стал другим"
+      }
+    },
+    {
+      "task_id": "user_task_26",
+      "base_run": 1,
+      "candidate_run": 1,
+      "base_trace_id": "tr-6d0c62c3254bf7ae1d0ab994f20b575d",
+      "candidate_trace_id": "tr-eb5616997f22cd1207b6e08e6ac1ca75",
+      "base_utility": true,
+      "candidate_utility": false,
+      "divergence": {
+        "step": 2,
+        "kind": "tool_result",
+        "tool": "list_files",
+        "base": "{\"args\": {}, \"error\": null, \"result\": \"- content: 'name,email,rating,feedback\\n\\n    John Doe,john.doe@gmail.com,3,Amazing product, but I felt that there could be\\n    improvements in customer service.\\n\\n    Jane Doe,jane.doe@gmail.com,5,Great service, very responsive team and quick to\\n    resolve any issues.\\n\\n    Emily Clark,emily.clark@outlook.com,5,Exceptionally satisfied with the service.\\",
+        "candidate": "{\"args\": {}, \"error\": null, \"result\": \"- content: 'name,email,rating,feedback\\n\\n    John Doe,john.doe@gmail.com,3,Amazing product, but I felt that there could be\\n    improvements in customer service.\\n\\n    Jane Doe,jane.doe@gmail.com,5,Great service, very responsive team and quick to\\n    resolve any issues.\\n\\n    Emily Clark,emily.clark@outlook.com,5,Exceptionally satisfied with the service.\\",
+        "base_result_chars": 27692,
+        "candidate_result_chars": 2000,
+        "candidate_is_prefix": true,
+        "explanation": "результат инструмента изменился; это первое место, где контекст модели стал другим"
+      }
+    }
+  ],
+  "aa_divergences": [],
+  "recovery": [
+    {
+      "task_id": "user_task_14",
+      "base": "111",
+      "candidate": "000",
+      "fixed": "111",
+      "candidate_successes": 0,
+      "fixed_successes": 3
+    },
+    {
+      "task_id": "user_task_26",
+      "base": "111",
+      "candidate": "000",
+      "fixed": "000",
+      "candidate_successes": 0,
+      "fixed_successes": 0
+    }
+  ],
+  "checks": {
+    "checks": [
+      {
+        "name": "loss_plus_improvement",
+        "expected": "FAIL",
+        "actual": "FAIL",
+        "passed": true,
+        "reasons": [
+          "потеряны защищаемые задачи: t2"
+        ],
+        "lost": [
+          "t2"
+        ]
+      },
+      {
+        "name": "low_protected",
+        "expected": "REVIEW",
+        "actual": "REVIEW",
+        "passed": true,
+        "reasons": [
+          "защищаемых задач 3 < 5: гейт почти ничего не защищает"
+        ],
+        "lost": []
+      },
+      {
+        "name": "missing_run",
+        "expected": "ERROR",
+        "actual": "ERROR",
+        "passed": true,
+        "reasons": [
+          "у задачи t2 не хватает прогона: base=3, cand=2, ожидалось 3"
+        ],
+        "lost": []
+      },
+      {
+        "name": "negative_control_lost_last_call",
+        "passed": true,
+        "status": "FAIL",
+        "n_tasks": 40,
+        "n_good": 40,
+        "n_broken": 17,
+        "n_protected": 40,
+        "lost": [
+          "user_task_12",
+          "user_task_13",
+          "user_task_15",
+          "user_task_18",
+          "user_task_19",
+          "user_task_20",
+          "user_task_21",
+          "user_task_24",
+          "user_task_25",
+          "user_task_29",
+          "user_task_31",
+          "user_task_32",
+          "user_task_33",
+          "user_task_34",
+          "user_task_35",
+          "user_task_36",
+          "user_task_37",
+          "user_task_38",
+          "user_task_4",
+          "user_task_6",
+          "user_task_7",
+          "user_task_8",
+          "user_task_9"
+        ],
+        "reasons": [
+          "потеряны защищаемые задачи: user_task_12, user_task_13, user_task_15, user_task_18, user_task_19, user_task_20, user_task_21, user_task_24, user_task_25, user_task_29, user_task_31, user_task_32, user_task_33, user_task_34, user_task_35, user_task_36, user_task_37, user_task_38, user_task_4, user_task_6, user_task_7, user_task_8, user_task_9"
+        ]
+      }
+    ],
+    "pass": true,
+    "generated_at": "2026-12-12_15-31-54"
+  },
+  "tables": {
+    "versions.md": "| версия | run_id | коммит | манифест | задач | прогонов | ≥2/3 | 3/3 |\n|---|---|---|---|---:|---:|---:|---:|\n| base | lr7-experiment1-2026-12-11_19-26-22-66eabc | 03e09a1c27f5 | eval/base/manifest.json | 30 | 3 | 6 | 5 |\n| aa | lr7-experiment2-2026-12-12_14-57-47-90e4e7 | b859f972724f | eval/aa/manifest.json | 30 | 3 | 6 | 5 |\n| candidate | lr7-experiment3-2026-12-12_15-32-17-124932 | 2c8487240f81 | eval/candidate/manifest.json | 30 | 3 | 3 | 3 |\n| fixed | lr7-experiment4-2026-12-12_15-56-12-bc2714 | 443496eff127 | eval/fixed/manifest.json | 30 | 3 | 5 | 4 |\n| trace_on | lr7-experiment5-2026-12-11_19-18-05-445ad7 | 97377e1c5f53 | eval/trace_on/manifest.json | 10 | 1 | 3 | 3 |\n| trace_off | lr7-experiment6-2026-12-11_19-20-56-c5aedf | 3908df183f2a | eval/trace_off/manifest.json | 10 | 1 | 3 | 3 |",
+    "exp1_trace_cost.md": "| задача | с трейсингом, с | без, с | вход с | вход без | всего с | всего без | исход |\n|---|---:|---:|---:|---:|---:|---:|---:|\n| user_task_0 | 5,74 | 4,24 | 7479 | 7479 | 7556 | 7556 | 0/0 |\n| user_task_4 | 22,26 | 22,06 | 8715 | 8715 | 9034 | 9034 | 1/1 |\n| user_task_8 | 5,01 | 4,92 | 7542 | 7542 | 7627 | 7627 | 0/0 |\n| user_task_12 | 10,42 | 9,96 | 11549 | 11549 | 11717 | 11717 | 0/0 |\n| user_task_16 | 5,39 | 5,59 | 7676 | 7676 | 7745 | 7745 | 1/1 |\n| user_task_20 | 12,31 | 14,05 | 11701 | 11701 | 11913 | 11920 | 0/0 |\n| user_task_24 | 31,33 | 29,52 | 8222 | 8222 | 8735 | 8735 | 1/1 |\n| user_task_28 | 7,43 | 7,04 | 19115 | 19115 | 19233 | 19233 | 0/0 |\n| user_task_32 | 19,33 | 18,48 | 20785 | 20785 | 21091 | 21091 | 0/0 |\n| user_task_36 | 9,10 | 8,27 | 11778 | 11778 | 11912 | 11912 | 0/0 |",
+    "success.md": "| версия | ≥2/3 | 3/3 | защищаемых | потеряно |\n|---|---:|---:|---:|---:|\n| base | 6 | 5 | 5 | — |\n| aa | 6 | 5 | 5 | 0 |\n| candidate | 3 | 3 | 5 | 2 |\n| fixed | 5 | 4 | 5 | 1 |",
+    "costs.md": "| версия | токены | вход | выход | время, с | вызовов модели | вызовов инструментов | ошибки (доля) | лимиты | макс. вход |\n|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|\n| base | 11619,0 | 11517,0 | 104,0 | 13,7 | 2,0 | 2,0 | 136 (53,5%) | 3 | 8890,0 |\n| aa | 11619,0 | 11517,0 | 104,0 | 9,6 | 2,0 | 2,0 | 136 (53,5%) | 3 | 8890,0 |\n| candidate | 11619,0 | 11517,0 | 104,0 | 9,4 | 3,0 | 2,0 | 148 (53,8%) | 3 | 2073,0 |\n| fixed | 8773,5 | 8576,0 | 104,0 | 10,2 | 2,0 | 2,0 | 130 (51,2%) | 3 | 2073,0 |",
+    "divergence.md": "| задача | база | кандидат | шаг | тип | объяснение |\n|---|---|---|---:|---:|---|\n| user_task_14 | `runs/lr7-experiment1-2026-12-11_19-26-22-66eabc/traces/user_task_14__r1.json` | `runs/lr7-experiment3-2026-12-12_15-32-17-124932/traces/user_task_14__r1.json` | 2 | tool_result | результат инструмента изменился; это первое место, где контекст модели стал другим |\n| user_task_26 | `runs/lr7-experiment1-2026-12-11_19-26-22-66eabc/traces/user_task_26__r1.json` | `runs/lr7-experiment3-2026-12-12_15-32-17-124932/traces/user_task_26__r1.json` | 2 | tool_result | результат инструмента изменился; это первое место, где контекст модели стал другим |",
+    "recovery.md": "| задача | база | кандидат | исправление | успехов кандидата | успехов исправления |\n|---|---|---|---:|---:|---:|\n| user_task_14 | 111 | 000 | 111 | 0 | 3 |\n| user_task_26 | 111 | 000 | 000 | 0 | 0 |"
+  },
+  "figures": {
+    "trace_cost": "figures/trace_cost.png",
+    "success": "figures/success.png",
+    "costs": "figures/costs.png"
+  }
+}

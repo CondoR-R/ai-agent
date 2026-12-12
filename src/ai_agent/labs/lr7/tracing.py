@@ -2,7 +2,13 @@
 
 from __future__ import annotations
 
+import os
 from contextlib import contextmanager
+
+# OTel по умолчанию берёт trace/span id из глобального random, который
+# set_seed() делает одинаковым в каждом процессе. В итоге разные серии
+# получали совпадающие trace_id и перезаписывали трейсы друг друга.
+os.environ.setdefault("MLFLOW_TRACE_USE_ISOLATED_RANDOM_ID_GENERATOR", "true")
 
 import mlflow
 from mlflow.entities import SpanType
@@ -14,6 +20,9 @@ EXPERIMENT = "lr7"
 
 
 def setup_tracking(experiment: str = EXPERIMENT) -> str:
+    os.environ.setdefault(
+        "MLFLOW_TRACE_USE_ISOLATED_RANDOM_ID_GENERATOR", "true"
+    )
     mlflow.set_tracking_uri(files.MLFLOW_TRACKING_URI)
     existing = mlflow.get_experiment_by_name(experiment)
     if existing is None:

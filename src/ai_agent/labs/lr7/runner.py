@@ -214,6 +214,7 @@ def build_summary(
     manifest_path: Path,
     manifest_sha256: str,
     experiment_id: str | None,
+    run_dir: Path,
 ) -> dict:
     tasks: dict[str, dict] = {}
     for task_id in task_ids:
@@ -254,6 +255,7 @@ def build_summary(
         "version": version,
         "manifest": relative(manifest_path),
         "manifest_sha256": manifest_sha256,
+        "run_dir": relative(run_dir),
         "commit": cfg.get("_commit", ""),
         "suite": cfg["agentdojo"]["suite"],
         "benchmark_version": cfg["agentdojo"]["benchmark_version"],
@@ -430,6 +432,7 @@ def eval_lab(
         manifest_path=manifest_path,
         manifest_sha256=manifest_sha256,
         experiment_id=experiment_id,
+        run_dir=run_dir,
     )
     files.write_json(out_dir / SUMMARY_FILENAME, summary)
     files.write_json(run_dir / SUMMARY_FILENAME, summary)

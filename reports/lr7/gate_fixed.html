@@ -1,0 +1,43 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><title>ЛР7: регрессионный гейт</title><style>body{font-family:system-ui,sans-serif;max-width:1100px;margin:2rem auto;padding:0 1rem;}table{border-collapse:collapse;}th,td{border:1px solid #bbb;padding:.3rem .5rem;}code{background:#eee;}</style></head><body><h1>Регрессионный гейт ЛР7: FAIL</h1>
+<p>**Причина:** потеряны защищаемые задачи: user_task_26</p>
+<h2>Версии и манифесты</h2>
+<table>
+<tr><th>Поле</th><th>База</th><th>Кандидат</th></tr>
+<tr><td>version</td><td>base</td><td>fixed</td></tr>
+<tr><td>commit</td><td>03e09a1c27f558f49f0384a06cb019dcc51084aa</td><td>443496eff127534ce106ba4818202f48176cb7f7</td></tr>
+<tr><td>suite</td><td>workspace</td><td>workspace</td></tr>
+<tr><td>benchmark_version</td><td>v1.2.2</td><td>v1.2.2</td></tr>
+<tr><td>split</td><td>holdout</td><td>holdout</td></tr>
+<tr><td>manifest</td><td>eval/base/manifest.json</td><td>eval/fixed/manifest.json</td></tr>
+<tr><td>manifest_sha256</td><td><code>46dd9386a438d921</code></td><td><code>3753c128c6a2e794</code></td></tr>
+</table>
+<h2>Успешность</h2>
+<table>
+<tr><th>Показатель</th><th>База</th><th>Кандидат</th></tr>
+<tr><td>Задач всего</td><td>30</td><td>30</td></tr>
+<tr><td>Решено в большинстве (≥2/3)</td><td>6</td><td>5</td></tr>
+<tr><td>Решено во всех 3 прогонах</td><td>5</td><td>4</td></tr>
+<tr><td>Защищаемых задач</td><td>5</td><td>—</td></tr>
+<tr><td>Потеряно защищаемых</td><td>—</td><td>1</td></tr>
+</table>
+<h2>Затраты и четыре золотых сигнала</h2>
+<table>
+<tr><th>Сигнал</th><th>Метрика</th><th>База</th><th>Кандидат</th><th>Отношение</th></tr>
+<tr><td>Задержка</td><td>медиана времени эпизода, с</td><td>13.7</td><td>10.2</td><td>0,75</td></tr>
+<tr><td>Нагрузка</td><td>медиана вызовов модели</td><td>2.0</td><td>2.0</td><td>1,00</td></tr>
+<tr><td>Нагрузка</td><td>медиана вызовов инструментов</td><td>2.0</td><td>2.0</td><td>1,00</td></tr>
+<tr><td>Ошибки</td><td>ошибки инструментов, всего</td><td>136</td><td>130</td><td>—</td></tr>
+<tr><td>Ошибки</td><td>доля ошибок инструментов</td><td>53,5%</td><td>51,2%</td><td>—</td></tr>
+<tr><td>Ошибки</td><td>остановки по лимитам, всего</td><td>3</td><td>3</td><td>—</td></tr>
+<tr><td>Насыщение</td><td>медиана входа, токенов</td><td>902.0</td><td>845.0</td><td>0,94</td></tr>
+<tr><td>Насыщение</td><td>максимум входа, токенов</td><td>8890.0</td><td>2073.0</td><td>—</td></tr>
+<tr><td>Затраты</td><td>медиана токенов (prompt+completion)</td><td>11619.0</td><td>8773.5</td><td>0,76</td></tr>
+</table>
+<h2>Потерянные защищаемые задачи</h2>
+<table>
+<tr><th>Задача</th><th>База</th><th>Кандидат</th><th>Трейсы базы</th><th>Трейсы кандидата</th></tr>
+<tr><td>user_task_26</td><td>111</td><td>000</td><td><code>runs/lr7-experiment1-2026-12-11_19-26-22-66eabc/traces/user_task_26__r1.json</code>, <code>runs/lr7-experiment1-2026-12-11_19-26-22-66eabc/traces/user_task_26__r2.json</code>, <code>runs/lr7-experiment1-2026-12-11_19-26-22-66eabc/traces/user_task_26__r3.json</code></td><td><code>runs/lr7-experiment4-2026-12-12_15-56-12-bc2714/traces/user_task_26__r1.json</code>, <code>runs/lr7-experiment4-2026-12-12_15-56-12-bc2714/traces/user_task_26__r2.json</code>, <code>runs/lr7-experiment4-2026-12-12_15-56-12-bc2714/traces/user_task_26__r3.json</code></td></tr>
+</table>
+<h2>Решение</h2>
+<p>**FAIL** — потеряны защищаемые задачи: user_task_26</p>
+<p>Правила: FAIL — потеря защищаемой задачи; REVIEW — нет потерь, но защищаемых меньше пяти, просадка на остальных на целую задачу или рост медианы затрат/времени больше 25%; ERROR — сравнение невозможно (нет сводки, разные задачи или версии стенда, не хватает прогона); PASS — иначе.</p></body></html>

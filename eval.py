@@ -3,6 +3,11 @@
 
 from __future__ import annotations
 
+import os
+
+# Уникальные trace_id между сериями: см. lr7/tracing.py.
+os.environ.setdefault("MLFLOW_TRACE_USE_ISOLATED_RANDOM_ID_GENERATOR", "true")
+
 import argparse
 from pathlib import Path
 
